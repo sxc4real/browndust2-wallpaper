@@ -106,6 +106,7 @@
               @char-offset-change="charOffsetX = $event.x; charOffsetY = $event.y"
               @bg-offset-change="bgOffsetX = $event.x; bgOffsetY = $event.y"
               @subtitle="l2dSubtitle = $event"
+              @prefab-state="prefabState = $event"
             />
             <StaticPreview
               v-else-if="currentSkin && currentSkin.type === 'static' && currentSkin.asset"
@@ -150,8 +151,9 @@
                 </div>
                 <div v-if="currentSkin.type === 'spine'" class="l2d-switch-row">
                   <div class="l2d-switch-txt" style="width:100%">
-                    <small v-if="spineInteractive" style="color:#4a6fa5">✓ 该皮肤支持拖拽互动：拖动角色播放 drag 反应动画</small>
-                    <small v-else style="opacity:.75">该皮肤无拖拽动画，互动模式下点击可切换表情</small>
+                    <small v-if="spineHasPrefabInteract" style="color:#4a6fa5">✓ 官方 Prefab 热区互动：分部位点击 / 拖拽 / 长按 / 道具</small>
+                    <small v-else-if="spineInteractive" style="color:#4a6fa5">✓ 互动模式：点击角色触发表情 / 动作与语音</small>
+                    <small v-else style="opacity:.75">互动模式下点击可触发待机反馈或切换表情</small>
                   </div>
                 </div>
                 <div class="l2d-switch-row adjust-row" title="选择拖动/滚轮的作用对象：拖动移动、滚轮缩放，只影响所选项">
@@ -173,7 +175,7 @@
                   <span class="l2d-switch-ico" :class="{ on: showHitAreas }">
                     <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
                   </span>
-                  <div class="l2d-switch-txt">交互区域<small>开启时导出的壁纸带点击互动</small></div>
+                  <div class="l2d-switch-txt">交互区域<small>显示/隐藏热区提示框（导出同步默认状态）</small></div>
                   <span class="l2d-switch" :class="{ on: showHitAreas }" :title="showHitAreas ? '隐藏交互区域' : '显示交互区域'" @click="showHitAreas = !showHitAreas"></span>
                 </div>
                 <div v-if="currentSkin.type === 'spine' && spineHasLogin" class="l2d-switch-row">
@@ -185,6 +187,52 @@
                     <small>login 入场播一次再回待机</small>
                   </div>
                   <span class="l2d-switch" :class="{ on: introOn }" :title="introOn ? '关闭开场动画' : '开启开场动画'" @click="introOn = !introOn"></span>
+                </div>
+                <div
+                  v-if="prefabState && (prefabState.stages.length > 1 || prefabState.tools.length > 1 || prefabState.gauge || prefabState.clickHint)"
+                  class="l2d-prefab-sec"
+                >
+                  <div v-if="prefabState.stages.length > 1" class="l2d-prefab-row">
+                    <div class="l2d-prefab-head">
+                      <span>阶段切换</span>
+                      <span class="l2d-prefab-badge">{{ prefabState.stage }}/{{ prefabState.stages.length }}</span>
+                    </div>
+                    <div class="l2d-prefab-seg" role="group" aria-label="阶段切换">
+                      <button
+                        v-for="s in prefabState.stages"
+                        :key="'ps' + s"
+                        class="l2d-prefab-chip seg"
+                        :class="{ active: prefabState.stage === s }"
+                        @click="selectPrefabStage(s)"
+                      >阶段 {{ s }}</button>
+                    </div>
+                  </div>
+                  <div v-if="prefabState.tools.length > 1" class="l2d-prefab-row">
+                    <div class="l2d-prefab-head"><span>互动道具</span></div>
+                    <div class="l2d-prefab-tools" role="group" aria-label="互动道具">
+                      <button
+                        v-for="t in prefabState.tools"
+                        :key="'pt' + t.id"
+                        class="l2d-prefab-chip tool"
+                        :class="{ active: prefabState.tool === t.id }"
+                        @click="selectPrefabTool(t.id)"
+                      ><span class="tool-dot" aria-hidden="true">◆</span>{{ t.label }}</button>
+                    </div>
+                  </div>
+                  <div v-if="prefabState.gauge" class="l2d-prefab-gauge">
+                    <span class="gauge-lbl">✦ 兴奋</span>
+                    <div class="l2d-gauge-track">
+                      <div class="l2d-gauge-fill" :style="{ width: Math.min(100, Math.max(0, ((prefabState.gauge.score - prefabState.gauge.min) / Math.max(1, prefabState.gauge.max - prefabState.gauge.min)) * 100)) + '%' }"></div>
+                    </div>
+                    <span class="gauge-val">{{ prefabState.gauge.score }}%</span>
+                  </div>
+                  <div v-if="prefabState.clickHint" class="l2d-prefab-gauge">
+                    <span class="gauge-lbl">✦ 连点</span>
+                    <div class="l2d-gauge-track">
+                      <div class="l2d-gauge-fill" :style="{ width: Math.min(100, Math.max(0, (prefabState.clickHint.count / Math.max(1, prefabState.clickHint.max)) * 100)) + '%' }"></div>
+                    </div>
+                    <span class="gauge-val">{{ prefabState.clickHint.count }}/{{ prefabState.clickHint.max }}</span>
+                  </div>
                 </div>
                 <div class="l2d-subtitle-a" :class="{ empty: !l2dSubtitle }">
                   <span v-if="l2dSubtitle" class="l2d-subtitle-a-who">{{ selectedShip ? selectedShip.name : '' }} · {{ currentSkin ? currentSkin.name : '' }}</span>
@@ -977,19 +1025,22 @@ const interactionMode = ref(false)
 const l2dSubtitle = ref('')
 const l2dPanelCollapsed = ref(false)
 const showHitAreas = ref(false)
-// 支持拖拽互动（drag/drag_ex/ex 动画）的 spine 皮肤清单：
-// 由骨架动画扫描得出，这些皮肤互动模式下拖拽会触发 drag 反应动画；
-// 不在名单内的 spine 皮肤无 drag 动画，互动模式下点击切换表情。
-const SPINE_INTERACTIVE = new Set([
-  'z15_2', 'yilisi_2_doa', 'kaiersheng_3', 'qiannai_2_doa', 'huali_2',
-  'bojiateli_2', 'aimudeng_4', 'fulangxisike_2', 'jianye_5', 'paidi_2_doa',
-  'haixiao_3_doa', 'haichou_2', 'telinida_2', 'zhuzi_2_doa', 'hongseshanmai_2',
-  'weikesibao_2', 'weikesibao_3', 'molisen_3', 'molici_2', 'laimuhao_2',
-  'alabama_3', 'na_2_doa', 'xiangdi_2_doa', 'gaoxiong_6', 'niaohai_3',
-])
+const prefabState = ref(null)
+function selectPrefabStage(s) {
+  previewEl.value?.selectPrefabStage?.(s)
+}
+function selectPrefabTool(id) {
+  previewEl.value?.selectPrefabTool?.(id)
+}
+const spineHasPrefabInteract = computed(() => {
+  const sk = currentSkin.value
+  return !!(sk && sk.type === 'spine' && sk.asset && sk.asset.interact)
+})
 const spineInteractive = computed(() => {
   const sk = currentSkin.value
-  return !!sk && sk.type === 'spine' && SPINE_INTERACTIVE.has(sk.painting)
+  if (!sk || sk.type !== 'spine') return false
+  if (sk.asset && sk.asset.interact) return true
+  return animOptions.value.some((o) => /^(_face\d+|mix\d+_|motion\d*)/.test(o.value))
 })
 // spine 是否有 login 动画（决定「开场动画」按钮是否显示/导出是否带该属性）
 const spineHasLogin = computed(() => {
@@ -1208,6 +1259,7 @@ watch(
   currentSkinKey,
   (newKey, oldKey) => {
     l2dSubtitle.value = ''
+    prefabState.value = null
     loadWpPresets()
     if (oldKey) {
       skinBgPrefs.set(oldKey, {
@@ -2197,7 +2249,7 @@ async function doExport() {
       animation: animation.value,
       intro: introOn.value,
       voice: voiceEnabled.value,
-      interact: showHitAreas.value,
+      interact: true,
       showHitAreas: showHitAreas.value,
       presets: wpPresets.value,
     })
@@ -2242,7 +2294,7 @@ async function doApply() {
       animation: animation.value,
       intro: introOn.value,
       voice: voiceEnabled.value,
-      interact: showHitAreas.value,
+      interact: true,
       showHitAreas: showHitAreas.value,
       presets: wpPresets.value,
     })
@@ -2719,6 +2771,8 @@ onBeforeUnmount(() => {
   transform: translateY(-50%);
   z-index: 6;
   width: 252px;
+  max-height: calc(100% - 28px);
+  overflow-y: auto;
   background: linear-gradient(165deg, rgba(24, 34, 58, 0.78), rgba(10, 14, 24, 0.66));
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
@@ -2788,6 +2842,134 @@ onBeforeUnmount(() => {
 
 .l2d-panel-a.collapsed .l2d-panel-a-body {
   display: none;
+}
+
+.l2d-prefab-sec {
+  margin-top: 6px;
+  padding: 8px 6px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.l2d-prefab-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.l2d-prefab-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(240, 235, 227, 0.72);
+}
+
+.l2d-prefab-badge {
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(244, 178, 198, 0.14);
+  border: 1px solid rgba(244, 178, 198, 0.28);
+  color: #ffdbe8;
+}
+
+.l2d-prefab-seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.36);
+}
+
+.l2d-prefab-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.l2d-prefab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 11px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.l2d-prefab-chip.seg {
+  flex: 1 1 auto;
+  justify-content: center;
+  border-color: transparent;
+  background: transparent;
+}
+
+.l2d-prefab-chip:hover {
+  border-color: rgba(244, 178, 198, 0.5);
+  background: rgba(244, 178, 198, 0.14);
+}
+
+.l2d-prefab-chip.active {
+  background: linear-gradient(120deg, rgba(74, 111, 165, 0.92), rgba(133, 205, 202, 0.88));
+  border-color: transparent;
+  color: #fff;
+  font-weight: 600;
+}
+
+.l2d-prefab-chip.tool.active {
+  background: linear-gradient(135deg, #ffd088, #ff8ba8);
+  border-color: transparent;
+  color: #210e09;
+  font-weight: 600;
+}
+
+.l2d-prefab-chip .tool-dot {
+  font-size: 9px;
+  opacity: 0.72;
+}
+
+.l2d-prefab-gauge {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  color: #f7dce8;
+}
+
+.l2d-prefab-gauge .gauge-lbl {
+  font-weight: 600;
+  color: #f5adc4;
+}
+
+.l2d-prefab-gauge .gauge-val {
+  min-width: 32px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.l2d-gauge-track {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.l2d-gauge-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #b87aff, #f274b8, #ffc27a);
+  transition: width 0.16s ease;
 }
 
 /* 分段控件：拖拽 / 互动 */

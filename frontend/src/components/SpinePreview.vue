@@ -8,10 +8,16 @@
     <template v-if="showHitAreas && hitAreas.length">
       <div
         v-for="a in hitAreas"
-        :key="a.label"
+        :key="a.key || a.label"
         class="spine-hit-overlay"
+        :class="[a.subKind ? 'kind-' + a.subKind : (a.kind ? 'kind-' + a.kind : ''), a.shape === 1 ? 'is-ellipse' : '']"
         :style="a.style"
-      >{{ a.label }}</div>
+      >
+        <span class="hit-pill">
+          <span v-if="a.glyph" class="hit-glyph" aria-hidden="true">{{ a.glyph }}</span>
+          <span class="hit-text">{{ a.label }}</span>
+        </span>
+      </div>
     </template>
   </div>
 </template>
@@ -24,6 +30,44 @@ import '../../../templates/wallpaper-layout.js'
 import '../../../templates/shared/bd2-interact.js' // BD2 互动引擎（与壁纸模板同一份）
 
 const WL = window.WallpaperLayout
+
+// 按 .skel 二进制头选择对应的 Spine 运行时（4.1 历史资产 / 4.2 2026-11+ 新资产）。
+// 用 window.__bd2SpineRuntimes + 串行加载链缓存 4.1 与 4.2 两个 UMD 命名空间，切换皮肤不互相覆盖。
+let spineRt = window.spine
+const skelBufCache = new Map()
+
+function detectSkelVersion(buf) {
+  const head = new Uint8Array(buf, 0, Math.min(64, buf.byteLength))
+  let s = ''
+  for (let i = 0; i < head.length; i++) s += String.fromCharCode(head[i])
+  return /4\.2\.\d+/.test(s) ? '4.2' : '4.1'
+}
+
+function loadSpineRuntime(ver) {
+  const key = ver === '4.2' ? '4.2' : '4.1'
+  const cache = (window.__bd2SpineRuntimes = window.__bd2SpineRuntimes || {})
+  if (!cache['4.1'] && window.spine) cache['4.1'] = window.spine
+  if (cache[key]) return Promise.resolve(cache[key])
+  const chain = window.__bd2SpineLoadChain || Promise.resolve()
+  const next = chain.then(() => new Promise((resolve, reject) => {
+    if (cache[key]) { resolve(cache[key]); return }
+    const prev = window.spine
+    const s = document.createElement('script')
+    s.src = key === '4.2' ? '/vendor/spine-webgl-4.2.js' : '/vendor/spine-webgl-4.1.js'
+    s.onload = () => {
+      cache[key] = window.spine
+      window.spine = prev || cache['4.1'] || window.spine
+      resolve(cache[key])
+    }
+    s.onerror = () => {
+      window.spine = prev
+      reject(new Error(`加载 Spine ${key} 运行时失败`))
+    }
+    document.head.appendChild(s)
+  }))
+  window.__bd2SpineLoadChain = next.catch(() => {})
+  return next
+}
 
 // ===== BD2 贴图 alpha 上传开关（与导出模板 templates/wallpaper_spine.html 一致，铁律 5）=====
 // true = BD2 贴图是直通 alpha（RGB 未乘 A），texImage2D 时由浏览器预乘；
@@ -67,7 +111,7 @@ const props = defineProps({
   // 隐藏骨架内置默认背景（当外部已选用自定义扩图/场景背景/纯色等样式时，避免重叠出现两个背景）
   hideDefaultBg: { type: Boolean, default: false },
 })
-const emit = defineEmits(['ready', 'error', 'animations', 'scaleChange', 'panChange', 'subtitle', 'bgScaleChange', 'charOffsetChange', 'bgOffsetChange'])
+const emit = defineEmits(['ready', 'error', 'animations', 'scaleChange', 'panChange', 'subtitle', 'bgScaleChange', 'charOffsetChange', 'bgOffsetChange', 'prefab-state'])
 
 const wrapRef = ref(null)
 const hitAreas = ref([]) // [{label, style, kind}] 部位提示框（head/body/drag）
@@ -172,6 +216,10 @@ let bd2Profile = null      // detect(动画名) 结果缓存（随皮肤加载�
 let bd2FullPlaying = false // mix/motion 整段演出播放中（complete 回待机）
 let bd2IdleAfter = ''      // 演出结束回退的待机动画名
 let bd2ChainNext = null    // 链式续播目标（演出实测 chainNext；null=播完回待机）
+let prefabInteractData = null
+let prefabCtrl = null
+let prefabPointerActive = false
+const prefabState = ref(null)
 // 多章约会皮阶段骨架（asset.skel_sets，2026-10 dating22 起）：每章场景是独立
 // 骨架，全部预载但只渲染当前阶段；引擎按章节行走规则跨阶段推进，切幕由
 // syncActivePhase 完成（换渲染骨架 + 按新场景重新取景）。
@@ -223,9 +271,17 @@ function syncActivePhase(animName) {
   const ph = animPhaseMap[animName]
   if (!ph || ph === activePhase) return
   activePhase = ph
+  const owner = skelLayerOfAnim(animName)
+  if (owner && owner.skeleton && owner.state) {
+    owner.state.update(0)
+    owner.state.apply(owner.skeleton)
+    owner.skeleton.updateWorldTransform()
+  }
+  markMaskSlots()
   boundsCache = charCenterCache = null // 新场景重新取景（旧边界是上一阶段的）
   applyCharacterFit()
   computeBounds()
+  applyLayout()
 }
 
 // 阶段感知的合并 profile：全部骨架动画名取并集（阶段间动画名天然不重），
@@ -254,16 +310,97 @@ function ensureBd2Profile() {
       const sk = new owner.skeleton.constructor(owner.skeleton.data)
       return { state: st, skeleton: sk }
     })
+    if (prefabCtrl && prefabInteractData && prefabInteractData.groups) {
+      const idleToGroup = {}
+      for (const [gid, g] of Object.entries(prefabInteractData.groups)) {
+        if (g && g.idle) idleToGroup[g.idle] = Number(gid)
+      }
+      const map = {}
+      for (const [anim, targetIdle] of Object.entries(bd2Profile.motionTargets || {})) {
+        if (idleToGroup[targetIdle] != null) map[anim] = idleToGroup[targetIdle]
+      }
+      prefabCtrl.setMotionTargets(map)
+    }
   }
   return bd2Profile
 }
+
+async function initPrefabInteract() {
+  prefabInteractData = null
+  if (prefabCtrl) { prefabCtrl.dispose(); prefabCtrl = null }
+  prefabState.value = null
+  emit('prefab-state', null)
+  const rel = props.skin && props.skin.asset && props.skin.asset.interact
+  if (!rel || !window.BD2Interact || !window.BD2Interact.createPrefabController) return
+  try {
+    const res = await fetch(`${assetUrl(props.skin.asset.dir)}/${rel}`)
+    if (!res.ok) return
+    const data = await res.json()
+    if (disposed || !data || !Array.isArray(data.points) || !data.points.length) return
+    prefabInteractData = data
+    prefabCtrl = window.BD2Interact.createPrefabController(data, {
+      getLayers: () => layers,
+      isActiveSkel: (l) => isActiveSkel(l),
+      playFull: (name, loop, opts) => playFullPhase(name, loop, opts),
+      onStateChange: (st) => {
+        prefabState.value = st
+        emit('prefab-state', st)
+      },
+      onVoice: (_pointKey, mood, meta) => {
+        const now = Date.now()
+        const minGap = meta && meta.phase === 'motion' ? 250 : 500
+        if (voiceShipId && voiceEnabled.value && now - bd2VoiceAt > minGap) {
+          const pool = (meta && Array.isArray(meta.moods) && meta.moods.length) ? meta.moods : [mood]
+          const cue = window.BD2Interact.cueForMood(voiceCues, pool)
+            || (voicePick && (voicePick.touch_1 || voicePick.touch_head)) || null
+          if (cue) { playVoiceCue(cue); bd2VoiceAt = now }
+        }
+      },
+      onSfx: (_pointKey, meta) => {
+        const now = Date.now()
+        if (sfxPool && voiceEnabled.value && now - bd2SfxAt > 120) {
+          const clip = window.BD2Interact.sfxForPool(sfxPool, meta && meta.cats, meta && meta.anim)
+          if (clip) { playSfxClip(clip); bd2SfxAt = now }
+        }
+      },
+      onEffect: (cx, cy, mood) => {
+        const cv = canvasRef.value
+        if (!cv || !wrapRef.value) return
+        const rect = cv.getBoundingClientRect()
+        window.BD2Interact.spawnEffect(wrapRef.value, cx - rect.left, cy - rect.top, mood)
+      },
+    })
+  } catch (e) {
+    console.warn('[spine-render] interact.json 加载失败:', e.message || e)
+  }
+}
+
+function selectPrefabStage(s) {
+  if (!prefabCtrl) return
+  prefabCtrl.setStage(s)
+  boundsCache = charCenterCache = null
+  applyCharacterFit()
+  computeBounds()
+  applyLayout()
+}
+
+function selectPrefabTool(id) {
+  if (prefabCtrl) prefabCtrl.setTool(id)
+}
 let bd2MotionCdUntil = 0   // 整身动作冷却
 let bd2VoiceAt = 0         // 语音节流
+let bd2SfxAt = 0           // SFX 动作音效节流
 let voiceCues = []         // 已解码 cue 名数组（mood 引擎按区域情绪过滤）
+let sfxPool = null         // 通用 + 角色动作音效池
 const subtitleText = ref('')
 watch(subtitleText, (t) => emit('subtitle', t))
-// 语音关闭时清字幕
-watch(voiceEnabled, (on) => { if (!on) subtitleText.value = '' })
+// 语音关闭时清字幕并停当前音效
+watch(voiceEnabled, (on) => {
+  if (!on) {
+    subtitleText.value = ''
+    if (sfxAudio) { sfxAudio.pause(); sfxAudio = null }
+  }
+})
 // 互动 cue → 语音基础名映射
 const VOICE_BASE = { touch_head: 'touch_head', touch_body: 'touch_1', touch_special: 'touch_2', login: 'login', home: 'home' }
 const VOICE_FALLBACK = {
@@ -311,23 +448,33 @@ async function loadLayer(cfg) {
   const texMap = {}
   // BD2 贴图按 BD2_PREMULTIPLY_UPLOAD 上传（默认 false = 预乘 alpha 原样上传，见开关注释）。
   gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, BD2_PREMULTIPLY_UPLOAD)
-  for (const p of pages) texMap[p] = new spine.GLTexture(gl, images[p])
+  for (const p of pages) texMap[p] = new spineRt.GLTexture(gl, images[p])
 
-  // Spine 4.1：TextureAtlas 构造器不再接收 pageLoader；解析后逐页绑定 GLTexture
+  // Spine 4.1/4.2：TextureAtlas 构造器不接收 pageLoader；解析后逐页绑定 GLTexture
   //（page.name = atlas 声明的贴图文件名；setTexture 自动应用页头 filter/repeat）。
-  const atlas = new spine.TextureAtlas(atlasText)
+  const atlas = new spineRt.TextureAtlas(atlasText)
   atlas.pages.forEach((page) => page.setTexture(texMap[page.name] || null))
-  const loader = new spine.AtlasAttachmentLoader(atlas)
-  const skelBuf = await (await fetch(`${base}/${cfg.skel}`)).arrayBuffer()
-  const data = new spine.SkeletonBinary(loader).readSkeletonData(new Uint8Array(skelBuf))
-  const skeleton = new spine.Skeleton(data)
+  const loader = new spineRt.AtlasAttachmentLoader(atlas)
+  let skelBuf = skelBufCache.get(`${base}/${cfg.skel}`)
+  if (!skelBuf) {
+    skelBuf = await (await fetch(`${base}/${cfg.skel}`)).arrayBuffer()
+    skelBufCache.set(`${base}/${cfg.skel}`, skelBuf)
+  }
+  const data = new spineRt.SkeletonBinary(loader).readSkeletonData(new Uint8Array(skelBuf))
+  const skeleton = new spineRt.Skeleton(data)
+  if (spineRt.Physics) {
+    const _origUwt = skeleton.updateWorldTransform
+    skeleton.updateWorldTransform = function (physics) {
+      return _origUwt.call(this, physics === undefined ? spineRt.Physics.update : physics)
+    }
+  }
   // 选 skin：优先 default，但有些碧蓝皮肤的 default skin 是简略版（如
   // 阿罗芒什·足尖弓矢 default 只有脚部，skin "1"/"2" 才是完整全身）。
   // 比较各 skin 的附件数量，选可见部件最多的，保证预览显示完整角色。
   skeleton.setSkin(bestSkin(data))
   skeleton.setSlotsToSetupPose()
   skeleton.updateWorldTransform()
-  const state = new spine.AnimationState(new spine.AnimationStateData(data))
+  const state = new spineRt.AnimationState(new spineRt.AnimationStateData(data))
   return { skeleton, state, data, name: cfg.skel }
 }
 
@@ -339,10 +486,11 @@ function bestSkin(data) {
   let bestCount = -1
   for (const sk of skins) {
     let count = 0
-    const skel = new spine.Skeleton(data)
+    const skel = new spineRt.Skeleton(data)
     skel.setSkin(sk)
     skel.setSlotsToSetupPose()
-    skel.updateWorldTransform()
+    if (spineRt.Physics) skel.updateWorldTransform(spineRt.Physics.update)
+    else skel.updateWorldTransform()
     for (const slot of skel.slots) {
       const att = slot.getAttachment()
       if (!att) continue
@@ -417,9 +565,13 @@ function playAnimation(name) {
       }
       l.state.setAnimation(1, name, false)
     } else {
-      // 常规动作：替换 track 0，循环播放；同时清掉 track 1 的表情残留
+      // 常规动作：清掉 track 1 叠加残余并复位插槽后切入目标动画，防止跨阶段/跨动画残留附件重影
       l.state.clearTrack(1)
+      l.skeleton.setSlotsToSetupPose()
       l.state.setAnimation(0, name, true)
+      l.state.update(0)
+      l.state.apply(l.skeleton)
+      l.skeleton.updateWorldTransform()
     }
   }
 }
@@ -454,6 +606,7 @@ function hasPrefixAnim(n, prefix) {
   return n.some((a) => a === prefix || a.startsWith(prefix))
 }
 function isInteractiveSkin() {
+  if (prefabCtrl || (bd2Profile && bd2Profile.bd2)) return true
   const n = animNames()
   if (hasPrefixAnim(n, 'drag') && hasPrefixAnim(n, 'ex')) return true
   if (TOUCH_ANIMS.some((t) => n.includes(t)) || n.includes('login')) return true
@@ -533,9 +686,12 @@ function enterInteract(state) {
 // 注意：loop=true 的循环动画每圈结束也会触发 complete（如 touch_special_normal
 // 待机循环），必须排除——否则循环待机一圈就被切回 normal。
 function onInteractComplete(entry) {
-  if (!entry || entry.trackIndex !== 0) return
-  if (entry.loop) return // 循环动画每圈 complete 不处理（ex/normal 由 spine 自动续圈）
+  if (!entry || entry.loop) return // 循环动画每圈 complete 不处理（ex/normal 由 spine 自动续圈）
   const name = entry.animation ? entry.animation.name : ''
+  if (prefabCtrl && name && (entry.trackIndex === 0 || entry.trackIndex === 1)) {
+    if (prefabCtrl.onComplete(entry.trackIndex, name)) return
+  }
+  if (entry.trackIndex !== 0) return
   // BD2 mix/motion 整段演出播完 → 链式续播或平滑淡入待机循环
   if (bd2FullPlaying && /^(motion|mix\d+_|_face)/.test(name)) {
     bd2FullPlaying = false
@@ -605,8 +761,10 @@ function playRuleAction() {
 
 // ---- 互动语音（与 L2D 共用 cue 系统） ----
 async function loadVoiceStatus() {
+  sfxPool = null
   try {
     const vs = await bridge.voiceStatus(props.skin.painting || '')
+    if (vs && vs.ok && vs.sfx) sfxPool = vs.sfx
     if (vs && vs.ok && vs.shipId && vs.cues.length) {
       voiceShipId = vs.shipId
       voicePick = vs.pick || {}
@@ -620,6 +778,21 @@ async function loadVoiceStatus() {
 }
 
 let voiceAudio = null
+let sfxAudio = null
+
+function playSfxClip(clip) {
+  if (!clip || !voiceEnabled.value) return
+  try {
+    if (sfxAudio) {
+      sfxAudio.pause()
+      sfxAudio = null
+    }
+    const a = new Audio(assetUrl(`sfx/${clip}.wav`))
+    a.volume = 0.72
+    a.play().catch(() => { if (sfxAudio === a) sfxAudio = null })
+    sfxAudio = a
+  } catch (e) { /* 无音效不影响互动 */ }
+}
 
 function playVoiceCue(cue, text) {
   if (!voiceShipId || !cue) return
@@ -689,11 +862,11 @@ function layerBounds(l) {
     if (slot.color && slot.color.a < 0.01) continue
     if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
     if (isBgPanelSlot(slot) || slot._maskPanel) continue // 背景网格/画幅遮罩不参与取景
-    const isRegion = att instanceof spine.RegionAttachment
-    if (!isRegion && !(att instanceof spine.MeshAttachment) && !(att instanceof spine.BoundingBoxAttachment)) continue
+    const isRegion = att instanceof spineRt.RegionAttachment
+    if (!isRegion && !(att instanceof spineRt.MeshAttachment) && !(att instanceof spineRt.BoundingBoxAttachment)) continue
     const len = isRegion ? 8 : att.worldVerticesLength
     if (!len) continue
-    const verts = spine.Utils.newFloatArray(len)
+    const verts = spineRt.Utils.newFloatArray(len)
     if (isRegion) att.computeWorldVertices(slot, verts, 0, 2)
     else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
     for (let j = 0; j < len; j += 2) {
@@ -719,12 +892,12 @@ function contentFrame() {
       if (slot.color && slot.color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
       if (isBgPanelSlot(slot) || slot._maskPanel) continue // 背景网格/画幅遮罩不参与取景
-      const isRegion = att instanceof spine.RegionAttachment
-      const isMesh = att instanceof spine.MeshAttachment
+      const isRegion = att instanceof spineRt.RegionAttachment
+      const isMesh = att instanceof spineRt.MeshAttachment
       if (!isRegion && !isMesh) continue
       const len = isRegion ? 8 : att.worldVerticesLength
       if (!len) continue
-      const verts = spine.Utils.newFloatArray(len)
+      const verts = spineRt.Utils.newFloatArray(len)
       if (isRegion) att.computeWorldVertices(slot, verts, 0, 2)
       else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
       const b = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity }
@@ -910,12 +1083,12 @@ function denseAreaFrame() {
       if (slot.color && slot.color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
       if (isBgPanelSlot(slot) || slot._maskPanel) continue // 背景网格/画幅遮罩不参与取景
-      const isRegion = att instanceof spine.RegionAttachment
-      const isMesh = att instanceof spine.MeshAttachment
+      const isRegion = att instanceof spineRt.RegionAttachment
+      const isMesh = att instanceof spineRt.MeshAttachment
       if (!isRegion && !isMesh) continue
       const len = isRegion ? 8 : att.worldVerticesLength
       if (!len) continue
-      const verts = spine.Utils.newFloatArray(len)
+      const verts = spineRt.Utils.newFloatArray(len)
       if (isRegion) att.computeWorldVertices(slot, verts, 0, 2)
       else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
       const b = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity }
@@ -1132,6 +1305,11 @@ function updateInteractiveOverlay() {
   const ch = canvas.clientHeight
   if (!cw || !ch || !renderer) { hitAreas.value = []; return }
 
+  if (prefabCtrl) {
+    hitAreas.value = prefabCtrl.getOverlayItems(boxToScreen, cw, ch)
+    return
+  }
+
   const areas = []
   const names = animNames()
   let exprShown = false // 数字表情区只显示一个（脸上的），避免同皮肤出现多个表情框
@@ -1164,7 +1342,7 @@ function updateInteractiveOverlay() {
         minY: Math.min(...main.map((b) => b.minY)),
         maxY: Math.max(...main.map((b) => b.maxY)),
       }
-      areas.push({ label: '拖拽/点击', kind: '__all__', ...boxToScreen(box, cw, ch) })
+      areas.push({ label: '轻触 / 滑动', glyph: '✦', kind: '__all__', subKind: 'touch', ...boxToScreen(box, cw, ch) })
     }
   }
   // BD2 互动为顺序播放（点击任意位置推进序列），已无分区显示
@@ -1185,27 +1363,28 @@ function isBgLayer(l) {
 function isBgPanelSlot(slot) {
   const cache = slot._bp
   if (cache !== undefined) return cache
-  const nm = ((slot.data && slot.data.name) || '').toLowerCase().trim()
-  slot._bp = nm === 'bk' || nm === 'bg' || nm.indexOf('b_bg') === 0 || nm.indexOf('bg_') === 0 || nm.indexOf('bg-') === 0
+  const nm = ((slot.data && slot.data.name) || '').toLowerCase().trim().replace(/^id\d+_/, '')
+  slot._bp = nm === 'bk' || nm === 'bg' || nm.indexOf('b_bg') === 0 || nm.indexOf('bg_') === 0 || nm.indexOf('bg-') === 0 || nm.indexOf('bg ') === 0 || nm.indexOf('bg(') === 0
   return slot._bp
 }
 
 // 「画幅遮罩」插槽：约会皮骨架里贴在场景四周/外圈的巨型暗色面板（游戏用于
 // 不同宽高比的画幅外遮盖），如 FR 边框（dating15/11）、BK2/3/4 三块围板
 //（dating13）、black1-4 四侧板（dating9）、black glow side_re*（dating19）、
-// hit_cut_BG1-5（dating21）。它们把取景包围盒撑到场景的 4~14 倍，角色被挤小、
+// hit_cut_BG1-5（dating21）、ID2_BG_front*（dating22）。它们把取景包围盒撑到场景的 4~14 倍，角色被挤小、
 // 画面只剩黑边框。判定 = 名字命中 + 面积 ≥ 全部附件面积中位数 8 倍（双门槛，
 // 避免误伤 black_wings_l/r 翅膀、blackdress_N 裙等同名身体部件）。
 // 命中者不参与取景（layerBounds/contentFrame/denseAreaFrame 跳过），照常渲染
 // ——相机收进场景后它们在视野外，不会入画。与模板 wallpaper_spine.html 同步。
 function isMaskSlotName(nm) {
-  nm = (nm + '').toLowerCase().trim()
+  nm = (nm + '').toLowerCase().trim().replace(/^id\d+_/, '')
   if (nm === 'fr' || /^fr\s*\(\d+\)$/.test(nm)) return true // FR / fr (1013) 画幅边框
   if (nm.indexOf('bk') === 0) return true // BK / BK4 / BK _type2 围板
   if (nm === 'black' || /^black\d/.test(nm)) return true // black / black2-4 侧板
   if (nm === 'black_all' || nm === 'black_blur') return true
   if (nm.indexOf('black glow') === 0) return true // black glow side_re* 侧板
   if (nm.indexOf('hit_cut_bg') === 0) return true // hit_cut_BG1-5 四侧板
+  if (nm.indexOf('bg_front') === 0) return true // ID2_BG_front* 四侧围板
   return false
 }
 
@@ -1222,12 +1401,12 @@ function markMaskSlots() {
       if (slot.color && slot.color.a < 0.01) continue
       if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
       if (isBgPanelSlot(slot)) continue
-      const isRegion = att instanceof spine.RegionAttachment
-      const isMesh = att instanceof spine.MeshAttachment
+      const isRegion = att instanceof spineRt.RegionAttachment
+      const isMesh = att instanceof spineRt.MeshAttachment
       if (!isRegion && !isMesh) continue
       const len = isRegion ? 8 : att.worldVerticesLength
       if (!len) continue
-      const verts = spine.Utils.newFloatArray(len)
+      const verts = spineRt.Utils.newFloatArray(len)
       if (isRegion) att.computeWorldVertices(slot, verts, 0, 2)
       else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
       let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
@@ -1350,6 +1529,7 @@ function render() {
           if (l.charBaseY !== undefined) l.skeleton.y = l.charBaseY
         }
         l.state.update(delta)
+        if (prefabCtrl && prefabCtrl.flushPending) prefabCtrl.flushPending()
         l.state.apply(l.skeleton)
         l.skeleton.updateWorldTransform()
       } catch (e) {
@@ -1433,7 +1613,7 @@ function drawBg(img) {
   if (!bgTexCache || bgTexCache._img !== img) {
     // 独立背景 PNG 是直通 alpha：恒原样上传（不预乘），与 BD2_PREMULTIPLY_UPLOAD 无关
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false)
-    bgTexCache = new spine.GLTexture(gl, img)
+    bgTexCache = new spineRt.GLTexture(gl, img)
     bgTexCache._img = img
   }
   // 背景【世界空间锚定】：绘制在取景框（computeBounds 的背景图 cover 矩形）上，
@@ -1464,11 +1644,17 @@ function drawBg(img) {
     renderer.camera.zoom || 1,
   )
   // 直通 alpha 混合（透明区透出下层），画完恢复（角色 drawSkeleton 用自身混合）。
-  // Spine 4.1 blend 三参：setBlendMode(srcColor, srcAlpha, dst) = blendFuncSeparate；
-  // 直通 alpha = (SRC_ALPHA, ONE, ONE_MINUS_SRC_ALPHA)；预乘 = (ONE, ONE, ONE_MINUS_SRC_ALPHA)。
-  renderer.batcher.setBlendMode(gl.SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  // 4.1 setBlendMode 接 3 个 GL 枚举；4.2 接 (BlendMode, premultipliedAlpha) 2 参。
+  const setBlend = (pma) => {
+    if (spineRt.Physics && spineRt.BlendMode) {
+      renderer.batcher.setBlendMode(spineRt.BlendMode.Normal, !!pma)
+    } else {
+      renderer.batcher.setBlendMode(pma ? gl.ONE : gl.SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+    }
+  }
+  setBlend(false)
   renderer.drawTexture(bgTexCache, cx - w / 2 + bgOff.x, cy - h / 2 + bgOff.y, w, h)
-  renderer.batcher.setBlendMode(gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA)
+  setBlend(true)
 }
 
 watch(
@@ -1648,6 +1834,12 @@ function tryBd2Interact(e) {
       || (voicePick && (voicePick.touch_1 || voicePick.touch_head)) || null
     if (cue) { playVoiceCue(cue); bd2VoiceAt = now }
   }
+  if (sfxPool && voiceEnabled.value && now - bd2SfxAt > 140) {
+    const zn = react.zone && react.zone.name
+    const cats = (zn === 'leg' || zn === 'skirt') ? ['cloth_soft', 'cloth_short'] : ['cloth_soft', 'wobble']
+    const clip = window.BD2Interact.sfxForPool(sfxPool, cats, react.anim)
+    if (clip) { playSfxClip(clip); bd2SfxAt = now }
+  }
   // 特效：直接在鼠标落点（CSS 像素，相对包裹层）绽放
   window.BD2Interact.spawnEffect(wrapRef.value, e.clientX - rect.left, e.clientY - rect.top, react.zone.moods[0])
   return true
@@ -1674,6 +1866,20 @@ function onCanvasDown(e) {
   // 注意：纯表情皮肤 isInteractiveSkin() 为 false 但同样需要互动（点击切表情），
   // 所以这里不 gate isInteractiveSkin——互动模式一律走互动逻辑，未命中区域再按皮肤类型分流。
   if (props.interactionMode) {
+    if (prefabCtrl) {
+      const rect = canvasRef.value.getBoundingClientRect()
+      const wp = unrotateWorldPoint(
+        ...(() => {
+          const p = screenToWorld(e.clientX - rect.left, e.clientY - rect.top)
+          return [p.x, p.y]
+        })(),
+      )
+      if (prefabCtrl.onDown(wp.x, wp.y, e.clientX, e.clientY)) {
+        prefabPointerActive = true
+        canvasRef.value.style.cursor = 'grabbing'
+      }
+      return
+    }
     // ★ BD2 拟官方互动优先（idle/motion/_faceN 动画集）：分区命中 → 表情+语音+特效。
     //   非 bd2 皮肤或点击在角色框外 → false 落到下方旧逻辑。
     if (tryBd2Interact(e)) {
@@ -1840,10 +2046,17 @@ function enableInteraction() {
     }
   }
   loadVoiceStatus()
-  loadHitAreas() // 拉取精确交互区域数据（nagami 数据集，失败静默降级）
+  if (!prefabCtrl) loadHitAreas() // 拉取精确交互区域数据（nagami 数据集，失败静默降级）
 }
 
 function onMove(e) {
+  if (prefabPointerActive && prefabCtrl) {
+    const rect = canvasRef.value.getBoundingClientRect()
+    const p = screenToWorld(e.clientX - rect.left, e.clientY - rect.top)
+    const wp = unrotateWorldPoint(p.x, p.y)
+    prefabCtrl.onMove(wp.x, wp.y, e.clientX, e.clientY)
+    return
+  }
   if (!drag) return
   drag.lastX = e.clientX
   drag.lastY = e.clientY
@@ -1879,7 +2092,17 @@ function onMove(e) {
   })
 }
 
-function onUp() {
+function onUp(e) {
+  if (prefabPointerActive && prefabCtrl) {
+    prefabPointerActive = false
+    const canvas = canvasRef.value
+    const rect = canvas.getBoundingClientRect()
+    const p = screenToWorld(e.clientX - rect.left, e.clientY - rect.top)
+    const wp = unrotateWorldPoint(p.x, p.y)
+    prefabCtrl.onUp(wp.x, wp.y)
+    canvas.style.cursor = 'grab'
+    return
+  }
   if (!drag) return
   const canvas = canvasRef.value
   const cw = canvas.clientWidth || 1
@@ -1915,8 +2138,22 @@ onMounted(async () => {
       canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, preserveDrawingBuffer: true }) ||
       canvas.getContext('experimental-webgl', { alpha: true })
     if (!gl) throw new Error('WebGL not supported')
-    renderer = new spine.SceneRenderer(canvas, gl, false)
     const cfgs = props.skin.asset.layers || []
+    const base = assetUrl(props.skin.asset.dir)
+    const firstSkelCfg = cfgs.find((c) => !c.bg && c.skel)
+    let targetVer = '4.1'
+    if (firstSkelCfg) {
+      const skelUrl = `${base}/${firstSkelCfg.skel}`
+      let buf = skelBufCache.get(skelUrl)
+      if (!buf) {
+        buf = await (await fetch(skelUrl)).arrayBuffer()
+        skelBufCache.set(skelUrl, buf)
+      }
+      targetVer = detectSkelVersion(buf)
+    }
+    spineRt = await loadSpineRuntime(targetVer)
+    if (disposed) return
+    renderer = new spineRt.SceneRenderer(canvas, gl, false)
     const loaded = await Promise.all(
       cfgs.map((c) => (c.bg ? loadBg(c) : loadLayer(c))),
     )
@@ -1925,6 +2162,7 @@ onMounted(async () => {
     layers = loaded
     buildPhaseMaps() // 阶段骨架映射（多章约会皮 skel_sets；无则空操作）
     await initBgSets() // 多阶段背景异步预载，在 computeBounds 之前就绪（保证与导出端取景一致）
+    await initPrefabInteract() // 加载 Prefab 官方互动热区与规则（interact.json，无则走旧版引擎）
     // 骨架层播放动画；背景图层无骨架，跳过
     const skelLayers = loaded.filter((l) => l.skeleton)
     // 互动皮肤：开场播 login（一次）→ 播完自动切 normal 循环；无 login 则直接
@@ -1972,6 +2210,13 @@ onMounted(async () => {
     emit('animations', anims)
     applyLayout()
     enableInteraction()
+    if (prefabCtrl && defaultIdle) {
+      prefabCtrl.init()
+      boundsCache = charCenterCache = null
+      applyCharacterFit()
+      computeBounds()
+      applyLayout()
+    }
     lastFrame = performance.now() / 1000
     emit('ready')
     raf = requestAnimationFrame(render)
@@ -1997,6 +2242,7 @@ onActivated(() => {
 onBeforeUnmount(() => {
   disposed = true
   paused = false
+  if (prefabCtrl) { prefabCtrl.dispose(); prefabCtrl = null }
   cancelAnimationFrame(raf)
   raf = 0
   window.removeEventListener('mousemove', onMove)
@@ -2022,6 +2268,8 @@ defineExpose({
       return null
     }
   },
+  selectPrefabStage,
+  selectPrefabTool,
 })
 </script>
 
@@ -2039,20 +2287,89 @@ defineExpose({
   user-select: none;
 }
 .spine-hit-overlay {
+  --hz-rgb: 244, 178, 198;
+  --hz-ink: #ffeef4;
   position: absolute;
-  border: 2px dashed rgba(74, 111, 165, 0.65);
-  background: rgba(74, 111, 165, 0.08);
-  border-radius: 8px;
-  color: #4a6fa5;
-  font-size: 11px;
-  font-weight: 600;
+  border: 1.5px solid rgba(var(--hz-rgb), 0.72);
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 50%, rgba(var(--hz-rgb), 0.03) 38%, rgba(var(--hz-rgb), 0.16) 100%);
+  box-shadow: 0 0 14px rgba(var(--hz-rgb), 0.14), inset 0 0 12px rgba(var(--hz-rgb), 0.12);
+  color: var(--hz-ink);
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding-bottom: 4px;
+  padding: 2px;
   pointer-events: none;
   box-sizing: border-box;
-  text-shadow: 0 1px 3px rgba(255, 255, 255, 0.7);
+  overflow: hidden;
+}
+.spine-hit-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 4px;
+  border-radius: inherit;
+  border: 1px solid rgba(var(--hz-rgb), 0.24);
+  pointer-events: none;
+}
+.spine-hit-overlay.kind-drag {
+  --hz-rgb: 255, 182, 108;
+  --hz-ink: #fff2dc;
+  background: linear-gradient(135deg, rgba(255, 182, 108, 0.15), rgba(255, 122, 162, 0.06) 55%, rgba(255, 182, 108, 0.16));
+  animation: bd2-hz-pulse 2.4s ease-in-out infinite;
+}
+.spine-hit-overlay.kind-longpress {
+  --hz-rgb: 116, 240, 212;
+  --hz-ink: #e2fff8;
+  box-shadow: 0 0 0 3px rgba(116, 240, 212, 0.1), inset 0 0 14px rgba(116, 240, 212, 0.15);
+}
+.spine-hit-overlay.kind-gyro {
+  --hz-rgb: 202, 168, 255;
+  --hz-ink: #f1e8ff;
+  border-style: dashed;
+}
+.spine-hit-overlay .hit-pill {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 6px);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(16, 11, 22, 0.88);
+  border: 1px solid rgba(var(--hz-rgb), 0.52);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+  color: var(--hz-ink);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spine-hit-overlay .hit-glyph {
+  color: rgb(var(--hz-rgb));
+  font-size: 11px;
+  flex-shrink: 0;
+}
+@keyframes bd2-hz-pulse {
+  0%, 100% { box-shadow: 0 0 12px rgba(var(--hz-rgb), 0.14), inset 0 0 10px rgba(var(--hz-rgb), 0.10); }
+  50% { box-shadow: 0 0 20px rgba(var(--hz-rgb), 0.28), inset 0 0 16px rgba(var(--hz-rgb), 0.20); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spine-hit-overlay.kind-drag { animation: none; }
+}
+@media (forced-colors: active) {
+  .spine-hit-overlay {
+    background: Canvas;
+    border-color: Highlight;
+    color: CanvasText;
+  }
+  .spine-hit-overlay .hit-pill {
+    background: Canvas;
+    color: ButtonText;
+    border: 1px solid ButtonText;
+  }
 }
 .spine-dbg {
   position: absolute;

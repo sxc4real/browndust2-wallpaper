@@ -496,7 +496,8 @@
       var m = {};
       for (var i = 0; i < skeleton.slots.length; i++) {
         var s = skeleton.slots[i];
-        m[s.data.name] = s.attachment ? s.attachment.name : null;
+        var vis = !s.color || s.color.a > 0.05;
+        m[s.data.name] = (vis && s.attachment) ? s.attachment.name : null;
       }
       return m;
     }
@@ -762,7 +763,8 @@
 
   function cueForMood(cues, moodKeys) {
     if (!cues) return null;
-    var pools = [];
+    if (!moodKeys) moodKeys = [];
+    if (Object.prototype.toString.call(moodKeys) !== '[object Array]') moodKeys = [moodKeys];
     if (Object.prototype.toString.call(cues) === '[object Array]') {
       var byMood = {};
       for (var i = 0; i < cues.length; i++) {
@@ -775,26 +777,50 @@
       }
       cues = byMood;
     }
+    var loosePool = [];
     for (var k = 0; k < moodKeys.length; k++) {
-      var mk = String(moodKeys[k]).toLowerCase();
-      var direct = null, loose = [];
+      var mk = String(moodKeys[k] || '').toLowerCase();
+      if (!mk) continue;
+      var direct = null;
       for (var g in cues) {
         if (!Object.prototype.hasOwnProperty.call(cues, g)) continue;
-        if (g.toLowerCase() === mk) direct = cues[g];
-        else if (g.toLowerCase().indexOf(mk) >= 0 || mk.indexOf(g.toLowerCase()) >= 0) loose = loose.concat(cues[g]);
+        var gl = g.toLowerCase();
+        if (gl === mk) direct = cues[g];
+        else if (gl.indexOf(mk) >= 0 || mk.indexOf(gl) >= 0) loosePool = loosePool.concat(cues[g]);
       }
-      if (direct && direct.length) pools.push(direct);
-      if (loose.length) pools.push(loose);
-      break; // 只看第一个候选 + 其宽松匹配；空了交给 fallback
+      if (direct && direct.length) {
+        return direct[Math.floor(Math.random() * direct.length)] || null;
+      }
+    }
+    if (loosePool.length) {
+      return loosePool[Math.floor(Math.random() * loosePool.length)] || null;
     }
     if (!pools.length) {
       var anyInt = [];
       for (var g2 in cues) if (Object.prototype.hasOwnProperty.call(cues, g2)) anyInt = anyInt.concat(cues[g2]);
-      if (anyInt.length) pools.push(anyInt);
+      if (anyInt.length) return anyInt[Math.floor(Math.random() * anyInt.length)] || null;
     }
-    if (!pools.length) return null;
-    var pool = pools[0];
-    return pool[Math.floor(Math.random() * pool.length)] || null;
+    return null;
+  }
+
+  function sfxForPool(sfxData, categories, animName) {
+    if (!sfxData) return null;
+    var custom = sfxData.custom;
+    if (animName && custom && custom.length) {
+      var lowAnim = String(animName).toLowerCase();
+      var exact = [];
+      for (var ci = 0; ci < custom.length; ci++) {
+        if (custom[ci].toLowerCase().indexOf(lowAnim) >= 0) exact.push(custom[ci]);
+      }
+      if (exact.length) return exact[Math.floor(Math.random() * exact.length)];
+    }
+    var pools = sfxData.pools || {};
+    var cats = Array.isArray(categories) ? categories : (categories ? [categories] : []);
+    for (var i = 0; i < cats.length; i++) {
+      var arr = pools[cats[i]];
+      if (arr && arr.length) return arr[Math.floor(Math.random() * arr.length)];
+    }
+    return null;
   }
 
   // ===== 点击特效 ============================================================
@@ -811,10 +837,12 @@
   var FX_GLYPHS = {
     Smile: '\u2661', Neutral: '\u2727',
     Sigh: '\u{1F4A7}', Surprise: '\u2727', Excitement: '\u2665',
+    Negative: '\u2726', Special: '\u2605', Pain: '\u2726', Angry: '\u2726',
   };
   var FX_COLORS = {
     Smile: '#ff8fb3', Neutral: '#ffe9a8', Sigh: '#8fc7ff',
     Surprise: '#ffd76e', Excitement: '#ff6f91',
+    Negative: '#b7a6ff', Special: '#ff9ce6', Pain: '#b7a6ff', Angry: '#ff8a8a',
   };
 
   var styleInjected = false;
@@ -895,10 +923,1128 @@
     };
   }
 
+  // ===== Prefab 真实热区与规则控制器（2026-11：illust_dating*.prefab）==========
+  // 直接消费 core/bd2_prefab.py 提取的 interact.json（groups + points）：
+  //   - 按阶段(group)与道具(tool)过滤热区，实时读取同名 SkeletonUtilityBone 的
+  //     worldX/worldY 跟随动画显隐（±4000 之外视为隐藏停车位）；
+  //   - 支持点击(touch)、连击(clickMax/clickReset/stopMix)、拖拽跟手变形(drag +
+  //     destinations/阈值推进)、长按(longPress)、陀螺仪/横拖(gyro)、兴奋度(gauge)、
+  //     隐藏点位解锁(unlocks)、阶段切换(nextStage)与自动皮肤切换(tools[].skin)。
+  //   - 与旧版 face/motion/无 interact.json 的皮肤完全正交，共存不冲突。
+
+  var TOOL_LABELS = {
+    0: '手', 1: '笔', 2: '按摩棒', 3: '鞭子',
+    4: '道具4', 5: '道具5', 6: '道具6', 7: '道具7',
+    8: '挤奶器', 9: '牛奶瓶', 10: '乳牛道具', 11: '精油', 12: '按摩贴',
+    13: '荧光模式', 14: '倾斜', 15: '蛋糕', 16: '狗狗',
+    17: '冰块', 18: '嘴巴', 19: '触手显示', 20: '触手隐藏',
+    21: '彩色魔法棒', 22: '半透明魔法棒', 23: '画笔', 24: '画笔',
+  };
+  var PREFAB_TOOL_OVERRIDES = {
+    illust_dating5: { 1: '笔', 2: '按摩棒', 3: '鞭子' },
+    illust_dating8: { 2: '按摩棒', 11: '精油', 12: '按摩贴' },
+    illust_dating9: { 8: '挤奶器', 9: '牛奶瓶', 10: '乳牛道具' },
+    illust_dating10: { 13: '荧光模式' },
+    illust_dating12: { 17: '冰块', 18: '嘴巴' },
+    illust_dating13: { 15: '蛋糕', 16: '狗狗' },
+    illust_dating14: { 19: '触手显示', 20: '触手隐藏' },
+    illust_dating16: { 21: '彩色魔法棒', 22: '半透明魔法棒' },
+    illust_dating17: { 23: '画笔', 24: '画笔' },
+  };
+  var PREFAB_MOODS = ['Smile', 'Neutral', 'Sigh', 'Surprise', 'Excitement', 'Negative', 'Special'];
+
+  function toolLabelFor(prefabName, toolId) {
+    var ov = PREFAB_TOOL_OVERRIDES[prefabName];
+    if (ov && ov[toolId]) return ov[toolId];
+    return TOOL_LABELS[toolId] || ('道具' + toolId);
+  }
+
+  function createPrefabController(data, host) {
+    host = host || {};
+    var groups = data.groups || {};
+    var points = data.points || [];
+    var stageIds = Object.keys(groups).map(Number).filter(Number.isFinite).sort(function (a, b) { return a - b; });
+    if (!stageIds.length) {
+      var seenG = {};
+      for (var pi = 0; pi < points.length; pi++) seenG[points[pi].group] = 1;
+      stageIds = Object.keys(seenG).map(Number).sort(function (a, b) { return a - b; });
+    }
+    var currentStage = stageIds[0] || 1;
+    var currentTool = 0;
+    var gaugeScore = null;
+    var gaugeTimer = null;
+    var unlockedUntil = {};   // pointKey -> timestamp ms
+    var clickProgress = {};   // uid -> { count, at }
+    var clickTimers = {};     // uid -> timer
+    var holdResetTimer = null;
+    var pendingNextStage = null;
+    var pendingLastAnim = null;
+    var activeSeqTrack = 0;
+    var queuedStage = null;
+    var queuedIdle = null;
+    var queuedTimer = null;
+    var fullPlaying = false;
+    var holdUntilStopMix = false;
+    var activeDrag = null;
+    var activeGyro = null;
+    var activeLongPress = null;
+    var dragFollow = null;
+    var wrappedSkels = new WeakSet();
+    var clickHint = null;     // { key, count, max, text }
+    var stageSpanCache = {};  // stageId -> { minY, maxY }
+    var motionTargets = {};   // animName -> targetGroupId（由宿主注入或实测）
+
+    function getLayers() { return (host.getLayers && host.getLayers()) || []; }
+    function isLayerActive(l) { return host.isActiveSkel ? host.isActiveSkel(l) : true; }
+    function normStem(name) { return String(name || '').replace(/\.skel$/i, ''); }
+
+    function layerForPoint(pt) {
+      var ls = getLayers();
+      if (pt && pt.skel) {
+        for (var i = 0; i < ls.length; i++) {
+          if (ls[i] && ls[i].skeleton && normStem(ls[i].name) === pt.skel) return ls[i];
+        }
+      }
+      for (var j = 0; j < ls.length; j++) {
+        if (ls[j] && ls[j].skeleton && isLayerActive(ls[j])) return ls[j];
+      }
+      return ls.find(function (l) { return l && l.skeleton; }) || null;
+    }
+
+    function hasAnimOnLayers(name) {
+      var ls = getLayers();
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.data || !l.data.animations) continue;
+        for (var k = 0; k < l.data.animations.length; k++) {
+          if (l.data.animations[k].name === name) return true;
+        }
+      }
+      return false;
+    }
+
+    function animDuration(name) {
+      var ls = getLayers();
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.data || !l.data.animations) continue;
+        for (var k = 0; k < l.data.animations.length; k++) {
+          if (l.data.animations[k].name === name) return l.data.animations[k].duration || 1.5;
+        }
+      }
+      return 1.5;
+    }
+
+    function wrapSkeletonTransform(skel) {
+      if (!skel || wrappedSkels.has(skel)) return;
+      wrappedSkels.add(skel);
+      var orig = skel.updateWorldTransform.bind(skel);
+      skel.updateWorldTransform = function () {
+        orig.apply(this, arguments);
+        if (!dragFollow || dragFollow.skeleton !== skel) return;
+        var bone = dragFollow.bone;
+        var target = { x: dragFollow.targetWorldX, y: dragFollow.targetWorldY };
+        var local = bone.parent && bone.parent.worldToLocal ? bone.parent.worldToLocal(target) : target;
+        bone.x = local.x;
+        bone.y = local.y;
+        orig.apply(this, arguments);
+      };
+    }
+
+    function stageTools(stageNo) {
+      var g = groups[String(stageNo)];
+      var map = {};
+      if (g && Array.isArray(g.tools)) {
+        for (var i = 0; i < g.tools.length; i++) map[g.tools[i].id] = 1;
+      }
+      for (var k = 0; k < points.length; k++) {
+        if (points[k].group === stageNo) map[points[k].tool] = 1;
+      }
+      return Object.keys(map).map(Number).sort(function (a, b) { return a - b; });
+    }
+
+    function defaultToolFor(stageNo) {
+      var ts = stageTools(stageNo);
+      if (ts.indexOf(0) >= 0) return 0;
+      return ts.length ? ts[0] : 0;
+    }
+
+    function currentIdleName() {
+      var g = groups[String(currentStage)];
+      return (g && g.idle) || ('idle' + currentStage);
+    }
+
+    function applyToolSkin(stageNo, toolId) {
+      var g = groups[String(stageNo)];
+      var skinName = '';
+      if (g && Array.isArray(g.tools)) {
+        for (var i = 0; i < g.tools.length; i++) {
+          if (g.tools[i].id === toolId && g.tools[i].skin) { skinName = g.tools[i].skin; break; }
+        }
+        if (!skinName) {
+          for (var j = 0; j < g.tools.length; j++) {
+            if (g.tools[j].id === 0 && g.tools[j].skin) { skinName = g.tools[j].skin; break; }
+          }
+        }
+      }
+      if (!skinName) return;
+      var ls = getLayers();
+      for (var k = 0; k < ls.length; k++) {
+        var l = ls[k];
+        if (!l || !l.skeleton || !l.data) continue;
+        if (l.data.findSkin && l.data.findSkin(skinName)) {
+          try {
+            l.skeleton.setSkinByName(skinName);
+            l.skeleton.setSlotsToSetupPose();
+            l.state.apply(l.skeleton);
+          } catch (e) {}
+        }
+      }
+    }
+
+    function stopGaugeTimer() {
+      if (gaugeTimer) { clearInterval(gaugeTimer); gaugeTimer = null; }
+    }
+
+    function startGaugeFor(stageNo) {
+      stopGaugeTimer();
+      var g = groups[String(stageNo)];
+      var cfg = g && g.gauge;
+      if (!cfg || !cfg.on) { gaugeScore = null; return; }
+      gaugeScore = cfg.start;
+      var rate = Math.abs(cfg.decayPerSec || 0);
+      if (rate > 0) {
+        gaugeTimer = setInterval(function () {
+          if (gaugeScore == null) return;
+          if (gaugeScore < cfg.decayMin || gaugeScore > cfg.decayMax) return;
+          var next = Math.max(cfg.min, Math.min(cfg.max, Math.round(gaugeScore - rate)));
+          if (next !== gaugeScore) {
+            gaugeScore = next;
+            emitState();
+          }
+        }, 1000);
+      }
+    }
+
+    function addGaugeScore(delta) {
+      if (gaugeScore == null || !delta) return;
+      var g = groups[String(currentStage)];
+      var cfg = g && g.gauge;
+      if (!cfg) return;
+      var next = Math.max(cfg.min, Math.min(cfg.max, Math.round(gaugeScore + delta)));
+      if (next !== gaugeScore) {
+        gaugeScore = next;
+        emitState();
+      }
+    }
+
+    function isMultiPoseOverlaySkin() {
+      if (/^illust_dating(6|11|12|13|14|16|17)\b/i.test(data.prefab || '')) return true;
+      var ls = getLayers();
+      var skelsWithIdles = 0;
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.skeleton || !l.data) continue;
+        var idleCnt = 0;
+        for (var k = 0; k < l.data.animations.length; k++) {
+          if (/^idle\d+$/i.test(l.data.animations[k].name)) idleCnt++;
+        }
+        if (idleCnt > 1) return true;
+        if (idleCnt === 1) skelsWithIdles++;
+      }
+      return skelsWithIdles === 1 && stageIds.length > 1;
+    }
+
+    function resetPointBones(skel) {
+      if (!skel || !skel.bones) return;
+      for (var i = 0; i < skel.bones.length; i++) {
+        var b = skel.bones[i];
+        if (b && b.data && /^point/i.test(b.data.name)) {
+          if (b.setToSetupPose) b.setToSetupPose();
+        }
+      }
+    }
+
+    function clearQueuedTransitions() {
+      if (queuedTimer) { clearTimeout(queuedTimer); queuedTimer = null; }
+      queuedStage = null;
+      queuedIdle = null;
+    }
+
+    function resetTimersAndTransient() {
+      if (holdResetTimer) { clearTimeout(holdResetTimer); holdResetTimer = null; }
+      clearQueuedTransitions();
+      Object.keys(clickTimers).forEach(function (k) { clearTimeout(clickTimers[k]); });
+      clickTimers = {};
+      clickProgress = {};
+      unlockedUntil = {};
+      cancelLongPress(false);
+      cancelDrag(false);
+      activeGyro = null;
+      pendingNextStage = null;
+      pendingLastAnim = null;
+      activeSeqTrack = 0;
+      fullPlaying = false;
+      holdUntilStopMix = false;
+      clickHint = null;
+    }
+
+    function clearOverlayTrack(mixDur) {
+      var ls = getLayers();
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.state) continue;
+        try {
+          if (mixDur > 0 && l.state.setEmptyAnimation) l.state.setEmptyAnimation(1, mixDur);
+          else l.state.clearTrack(1);
+        } catch (e) {}
+      }
+    }
+
+    function playOverlayAnim(animName, loop, mixDur) {
+      var ls = getLayers();
+      var ok = false;
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.skeleton || !l.state || !l.data) continue;
+        var has = false;
+        for (var k = 0; k < l.data.animations.length; k++) {
+          if (l.data.animations[k].name === animName) { has = true; break; }
+        }
+        if (!has) continue;
+        var entry = l.state.setAnimation(1, animName, !!loop);
+        if (entry && mixDur !== undefined) entry.mixDuration = mixDur;
+        ok = true;
+      }
+      return ok;
+    }
+
+    function playTrack0(animName, loop, opts) {
+      if (host.playFull) return host.playFull(animName, loop, opts);
+      return playFull(getLayers(), animName, loop, undefined, opts);
+    }
+
+    function setStage(stageNo) {
+      if (!groups[String(stageNo)] && stageIds.indexOf(stageNo) < 0) return;
+      resetTimersAndTransient();
+      currentStage = stageNo;
+      currentTool = defaultToolFor(stageNo);
+      startGaugeFor(stageNo);
+      var ls = getLayers();
+      for (var i = 0; i < ls.length; i++) {
+        var l = ls[i];
+        if (!l || !l.skeleton || !l.state) continue;
+        try { l.state.clearTrack(1); } catch (e) {}
+        if (l.skeleton.setSlotsToSetupPose) l.skeleton.setSlotsToSetupPose();
+        resetPointBones(l.skeleton);
+        if (l.state.data) l.state.data.defaultMix = 0;
+      }
+      applyToolSkin(stageNo, currentTool);
+      var idle = currentIdleName();
+      if (hasAnimOnLayers(idle)) playTrack0(idle, true, { cleanSwitch: true, smoothMs: 0 });
+      emitState();
+    }
+
+    function setTool(toolId) {
+      if (currentTool === toolId) return;
+      cancelDrag(false);
+      cancelLongPress(false);
+      activeGyro = null;
+      currentTool = toolId;
+      applyToolSkin(currentStage, toolId);
+      emitState();
+    }
+
+    function nextStageOf(pt, lastAnim) {
+      var mt = lastAnim ? motionTargets[lastAnim] : null;
+      if (mt != null && mt !== currentStage) return mt;
+      var idx = stageIds.indexOf(currentStage);
+      return idx >= 0 && idx + 1 < stageIds.length ? stageIds[idx + 1] : stageIds[0];
+    }
+
+    function setMotionTargets(map) {
+      motionTargets = map || {};
+    }
+
+    function emitState() {
+      if (!host.onStateChange) return;
+      var ts = stageTools(currentStage);
+      host.onStateChange({
+        prefab: data.prefab,
+        stage: currentStage,
+        stages: stageIds.slice(),
+        tool: currentTool,
+        tools: ts.map(function (id) { return { id: id, label: toolLabelFor(data.prefab, id) }; }),
+        idle: currentIdleName(),
+        gauge: groups[String(currentStage)] && groups[String(currentStage)].gauge
+          ? { score: gaugeScore, min: groups[String(currentStage)].gauge.min, max: groups[String(currentStage)].gauge.max }
+          : null,
+        clickHint: clickHint ? { count: clickHint.count, max: clickHint.max, text: clickHint.text } : null,
+      });
+    }
+
+    function isPointUnlocked(pt) {
+      if (!pt.hidden) return true;
+      var until = unlockedUntil[pt.key];
+      return Boolean(until && Date.now() < until);
+    }
+
+    function isPointInGauge(pt) {
+      if (!pt.gauge || gaugeScore == null) return true;
+      return gaugeScore >= pt.gauge.min && gaugeScore <= pt.gauge.max;
+    }
+
+    function pointWorldBox(pt) {
+      var layer = layerForPoint(pt);
+      if (!layer || !layer.skeleton) return null;
+      if (!isLayerActive(layer)) return null;
+      var sk = layer.skeleton;
+      var sx = sk.scaleX || 1;
+      var sy = sk.scaleY || 1;
+      var w = Math.abs(pt.rect.w * sx);
+      var h = Math.abs(pt.rect.h * sy);
+      // 陀螺仪点位在部分角色 prefab 里只是 1x1 或 40x40 标记点，放大点击范围方便桌面端横拖
+      if (pt.kind === 'gyro' && Math.max(w, h) < 120) {
+        w = Math.max(w, 160 * Math.abs(sx));
+        h = Math.max(h, 160 * Math.abs(sy));
+      }
+      var bone = pt.bone ? sk.findBone(pt.bone) : null;
+      var cx, cy;
+      if (bone) {
+        var relX = Math.abs((bone.worldX - sk.x) / sx);
+        var relY = Math.abs((bone.worldY - sk.y) / sy);
+        if (relX > 3800 || relY > 3800) return null; // 动画停到画外停车位
+        var off = pt.boneOffset || { dx: 0, dy: 0 };
+        cx = bone.worldX + off.dx * sx;
+        cy = bone.worldY + off.dy * sy;
+      } else {
+        cx = sk.x + (pt.rect.x + pt.rect.w / 2) * sx;
+        cy = sk.y + (pt.rect.y + pt.rect.h / 2) * sy;
+      }
+      return {
+        minX: cx - w / 2, maxX: cx + w / 2,
+        minY: cy - h / 2, maxY: cy + h / 2,
+        cx: cx, cy: cy, w: w, h: h,
+        shape: pt.rect.shape || 0,
+        layer: layer,
+        boneObj: bone,
+      };
+    }
+
+    function getVisibleZones() {
+      var out = [];
+      for (var i = 0; i < points.length; i++) {
+        var pt = points[i];
+        if (pt.group !== currentStage) continue;
+        if (pt.tool !== currentTool) continue;
+        // 空 gyro 传感器锚点（无任何可播动画且无阶段/好感度/解锁效果）仅用于手机陀螺仪倾角，桌面不显示死框
+        if (pt.kind === 'gyro') {
+          var hasPlayableGyro = (pt.mix && pt.mix.some(hasAnimOnLayers)) ||
+            (pt.motions && pt.motions.some(hasAnimOnLayers)) ||
+            pt.nextStage ||
+            (pt.unlocks && pt.unlocks.length) ||
+            (pt.gauge && pt.gauge.scores && pt.gauge.scores.length);
+          if (!hasPlayableGyro) continue;
+        }
+        if (!isPointUnlocked(pt)) continue;
+        if (!isPointInGauge(pt)) continue;
+        var box = pointWorldBox(pt);
+        if (!box) continue;
+        out.push({ point: pt, box: box });
+      }
+      return out;
+    }
+
+    function pointInBox(wx, wy, box) {
+      if (wx < box.minX || wx > box.maxX || wy < box.minY || wy > box.maxY) return false;
+      if (box.shape === 1) {
+        var rx = box.w / 2, ry = box.h / 2;
+        if (rx <= 0 || ry <= 0) return false;
+        var nx = (wx - box.cx) / rx, ny = (wy - box.cy) / ry;
+        return nx * nx + ny * ny <= 1;
+      }
+      return true;
+    }
+
+    function hitTest(wx, wy) {
+      var vis = getVisibleZones();
+      var hits = [];
+      for (var i = 0; i < vis.length; i++) {
+        if (pointInBox(wx, wy, vis[i].box)) hits.push(vis[i]);
+      }
+      if (!hits.length) return null;
+      // 栈序：非 gyro 优先于 gyro -> 已解锁的 nextStage 进阶点优先于普通热点 -> 小框优先
+      hits.sort(function (a, b) {
+        var ga = a.point.kind === 'gyro' ? 1 : 0;
+        var gb = b.point.kind === 'gyro' ? 1 : 0;
+        if (ga !== gb) return ga - gb;
+        var na = a.point.nextStage ? 1 : 0;
+        var nb = b.point.nextStage ? 1 : 0;
+        if (na !== nb) return nb - na;
+        return (a.box.w * a.box.h) - (b.box.w * b.box.h);
+      });
+      return hits[0];
+    }
+
+    function hashPointKey(str) {
+      var h = 2166136261;
+      var s = String(str || '');
+      for (var i = 0; i < s.length; i++) {
+        h ^= s.charCodeAt(i);
+        h = (h * 16777619) >>> 0;
+      }
+      return h >>> 0;
+    }
+
+    function stageVerticalSpan(stageNo) {
+      var k = String(stageNo);
+      if (stageSpanCache[k]) return stageSpanCache[k];
+      var minY = Infinity, maxY = -Infinity, cnt = 0;
+      for (var i = 0; i < points.length; i++) {
+        if (points[i].group !== stageNo) continue;
+        var b = pointWorldBox(points[i]);
+        if (!b) continue;
+        if (b.cy < minY) minY = b.cy;
+        if (b.cy > maxY) maxY = b.cy;
+        cnt++;
+      }
+      var res = (cnt >= 2 && maxY > minY) ? { minY: minY, maxY: maxY } : null;
+      if (res) stageSpanCache[k] = res;
+      return res;
+    }
+
+    function rotatePool(arr, idx) {
+      if (!arr || arr.length <= 1) return arr ? arr.slice() : ['Neutral'];
+      var off = idx % arr.length;
+      return arr.slice(off).concat(arr.slice(0, off));
+    }
+
+    function pointRelY(pt) {
+      var span = stageVerticalSpan(currentStage);
+      var box = pt ? pointWorldBox(pt) : null;
+      return (span && box) ? Math.max(0, Math.min(1, (box.cy - span.minY) / (span.maxY - span.minY))) : 0.5;
+    }
+
+    // 通用点位语义情绪映射（不依赖任何角色 ID，自动迁移到未来新角色）：
+    // 按 阶段序数 / 交互类型(nextStage/clickMax/gauge/drag/longPress/gyro) / 骨骼垂直部位 / 点位稳定哈希
+    // 决定唯一主情绪及回退序列，保证同一部位反馈稳定且随交互进展升温。
+    function moodsForPoint(pt, opts) {
+      opts = opts || {};
+      if (pt && Array.isArray(pt.voiceMoods) && pt.voiceMoods.length) return pt.voiceMoods;
+      var sIdx = stageIds.indexOf(currentStage);
+      var isLater = sIdx >= 1;
+      if (opts.phase === 'motion') {
+        return isLater
+          ? ['Excitement', 'Special', 'Surprise', 'Smile']
+          : ['Surprise', 'Excitement', 'Smile', 'Special'];
+      }
+      if (pt && pt.nextStage) {
+        if (opts.progressRatio != null && opts.progressRatio >= 0.7) {
+          return ['Surprise', 'Excitement', 'Special', 'Neutral'];
+        }
+        return ['Neutral', 'Surprise', 'Smile'];
+      }
+      if (pt && pt.gauge && pt.gauge.scores && pt.gauge.scores.length) {
+        var idx = Math.min(opts.step || 0, pt.gauge.scores.length - 1);
+        var sc = Number(pt.gauge.scores[idx]) || 0;
+        if (sc < 0) return ['Negative', 'Angry', 'Pain', 'Sigh'];
+        if (sc >= 15) return ['Excitement', 'Surprise', 'Smile'];
+      }
+      var relY = pointRelY(pt);
+      var h = hashPointKey(pt && (pt.key || pt.id || 'pt'));
+      if (pt && pt.kind === 'drag') {
+        return relY >= 0.55
+          ? ['Surprise', 'Sigh', 'Negative', 'Neutral']
+          : ['Sigh', 'Negative', 'Surprise', 'Neutral'];
+      }
+      if (pt && pt.longPress) {
+        return isLater
+          ? ['Excitement', 'Sigh', 'Surprise', 'Special']
+          : ['Sigh', 'Surprise', 'Smile', 'Excitement'];
+      }
+      if (pt && pt.kind === 'gyro') {
+        return ['Surprise', 'Negative', 'Sigh'];
+      }
+      if (pt && pt.clickMax > 1) {
+        return (opts.progressRatio != null && opts.progressRatio >= 0.5)
+          ? ['Surprise', 'Excitement', 'Sigh']
+          : ['Neutral', 'Smile', 'Surprise'];
+      }
+      if (relY >= 0.72) {
+        return rotatePool(isLater ? ['Smile', 'Surprise', 'Neutral'] : ['Smile', 'Neutral', 'Surprise'], h % 2);
+      }
+      if (relY >= 0.45) {
+        return rotatePool(isLater ? ['Excitement', 'Surprise', 'Sigh', 'Special'] : ['Surprise', 'Excitement', 'Sigh', 'Negative'], h);
+      }
+      if (relY >= 0.25) {
+        return rotatePool(isLater ? ['Excitement', 'Surprise', 'Neutral', 'Sigh'] : ['Neutral', 'Surprise', 'Excitement', 'Sigh'], h);
+      }
+      return rotatePool(isLater ? ['Negative', 'Surprise', 'Sigh', 'Smile'] : ['Neutral', 'Negative', 'Surprise'], h);
+    }
+
+    // 通用物理动作音效类别映射（丝袜/衣物摩擦/拍打/电击），与人声独立并行播放
+    function sfxCatsForPoint(pt, opts) {
+      opts = opts || {};
+      if (opts.phase === 'motion') return ['cloth_long', 'swish', 'cloth_soft'];
+      if (pt && pt.kind === 'drag') return ['cloth_long', 'swish', 'cloth_short'];
+      if (pt && pt.longPress) return ['cloth_long', 'skin_rub', 'cloth_soft'];
+      if (pt && pt.clickMax > 1 && pt.nextStage) return ['electric', 'cloth_short'];
+      if (pt && pt.clickMax > 1) return ['slap', 'cloth_short', 'wobble'];
+      if (pt && pt.kind === 'gyro') return ['swish', 'wobble', 'cloth_short'];
+      var relY = pointRelY(pt);
+      if (relY < 0.25) return ['cloth_soft', 'cloth_short', 'leather'];
+      if (relY >= 0.72) return ['cloth_soft', 'swish'];
+      return ['cloth_soft', 'wobble', 'skin_rub', 'cloth_short'];
+    }
+
+    function fireFeedback(pt, clientX, clientY, opts) {
+      var moodList = moodsForPoint(pt, opts);
+      var mood = moodList[0] || 'Neutral';
+      if (host.onVoice) {
+        host.onVoice(pt ? pt.key : '', mood, {
+          moods: moodList,
+          phase: (opts && opts.phase) || 'point',
+          step: (opts && opts.step) || 0,
+        });
+      }
+      if (host.onSfx) {
+        host.onSfx(pt ? pt.key : '', {
+          cats: sfxCatsForPoint(pt, opts),
+          anim: (opts && opts.anim) || (pt && pt.mix && pt.mix[0]) || '',
+          phase: (opts && opts.phase) || 'point',
+        });
+      }
+      if (host.onEffect && clientX != null && clientY != null) host.onEffect(clientX, clientY, mood);
+    }
+
+    function applyPointUnlocksAndGauge(pt, scoreIdx) {
+      if (pt.unlocks && pt.unlocks.length) {
+        var durMs = Math.max(6000, (pt.unlockDuration || 5) * 1000);
+        var exp = Date.now() + durMs;
+        for (var i = 0; i < pt.unlocks.length; i++) unlockedUntil[pt.unlocks[i]] = exp;
+      }
+      if (pt.gauge && pt.gauge.scores && pt.gauge.scores.length) {
+        var idx = Math.min(scoreIdx || 0, pt.gauge.scores.length - 1);
+        addGaugeScore(pt.gauge.scores[idx]);
+      }
+    }
+
+    function playSequence(anims, pt, allowStageAdvance) {
+      var seq = (anims || []).filter(hasAnimOnLayers);
+      if (!seq.length) {
+        if (allowStageAdvance && pt.nextStage) setStage(nextStageOf(pt, null));
+        return false;
+      }
+      if (holdResetTimer) { clearTimeout(holdResetTimer); holdResetTimer = null; }
+      clearQueuedTransitions();
+      var lastAnim = seq[seq.length - 1];
+      var nextStg = (allowStageAdvance && pt.nextStage) ? nextStageOf(pt, lastAnim) : null;
+      var hasMotionClip = false;
+      for (var mi = 0; mi < seq.length; mi++) {
+        if (/^motion/i.test(seq[mi])) { hasMotionClip = true; break; }
+      }
+      // BD2 真机机制：mix* 一律叠播在 Track 1（保留 Track 0 idle 基底）；
+      // 多姿势组共用同骨架的皮肤，连带 motion* 也走 Track 1，避免切 Track 0 时漏出 SetupPose 重影。
+      var useOverlayTrack = !hasMotionClip || isMultiPoseOverlaySkin();
+      fullPlaying = true;
+      pendingLastAnim = lastAnim;
+      pendingNextStage = nextStg;
+      activeSeqTrack = useOverlayTrack ? 1 : 0;
+      if (hasMotionClip && pt) fireFeedback(pt, null, null, { phase: 'motion', anim: lastAnim });
+
+      if (useOverlayTrack) {
+        var holdFinal = Boolean(holdUntilStopMix || nextStg != null);
+        var ls = getLayers();
+        var activeIdle = currentIdleName();
+        for (var j = 0; j < ls.length; j++) {
+          var l = ls[j];
+          if (!l || !l.skeleton || !l.state || !l.data) continue;
+          // 确保 Track 0 待机仍在运行（防冷启动未播 idle 时叠播空白）
+          if (!l.state.getCurrent(0) && l.data.animations.some(function (a) { return a.name === activeIdle; })) {
+            if (l.state.data) l.state.data.defaultMix = 0;
+            l.state.setAnimation(0, activeIdle, true);
+          }
+          if (l.state.data) l.state.data.defaultMix = 0.08;
+          var seqForLayer = [];
+          for (var si = 0; si < seq.length; si++) {
+            for (var a = 0; a < l.data.animations.length; a++) {
+              if (l.data.animations[a].name === seq[si]) { seqForLayer.push(seq[si]); break; }
+            }
+          }
+          if (!seqForLayer.length) continue;
+          var e0 = l.state.setAnimation(1, seqForLayer[0], false);
+          if (e0) e0.mixDuration = 0.08;
+          for (var s2 = 1; s2 < seqForLayer.length; s2++) {
+            var en = l.state.addAnimation(1, seqForLayer[s2], false, 0);
+            if (en) en.mixDuration = 0.08;
+          }
+          if (!holdFinal && l.state.addEmptyAnimation) {
+            l.state.addEmptyAnimation(1, 0.12, 0);
+          }
+        }
+        return true;
+      }
+
+      clearOverlayTrack(0.08);
+      playTrack0(seq[0], false, { cleanSwitch: true, smoothMs: 0.12 });
+      var ls0 = getLayers();
+      for (var i = 1; i < seq.length; i++) {
+        for (var j0 = 0; j0 < ls0.length; j0++) {
+          var l0 = ls0[j0];
+          if (!l0 || !l0.skeleton || !l0.data) continue;
+          var has = false;
+          for (var a0 = 0; a0 < l0.data.animations.length; a0++) {
+            if (l0.data.animations[a0].name === seq[i]) { has = true; break; }
+          }
+          if (has) {
+            var e = l0.state.addAnimation(0, seq[i], false, 0);
+            if (e) e.mixDuration = 0.12;
+          }
+        }
+      }
+      return true;
+    }
+
+    function uidOf(pt) { return pt.key + ':' + (pt.go || ''); }
+
+    function triggerTouch(pt, clientX, clientY) {
+      var uid = uidOf(pt);
+      var mixList = pt.mix || [];
+      var motions = pt.motions || [];
+
+      if (pt.clickMax > 0) {
+        var now = Date.now();
+        // 连点容错窗口：桌面鼠标手速比触屏略慢，至少给 1.5s / 原配置 1.8x
+        var resetMs = Math.max(1500, (pt.clickReset || 1) * 1800);
+        var prev = clickProgress[uid];
+        var count = (prev && now - prev.at <= resetMs) ? prev.count : 0;
+        var next = Math.min(count + 1, pt.clickMax);
+        var complete = next >= pt.clickMax;
+        clickProgress[uid] = { count: complete ? 0 : next, at: now };
+        if (clickTimers[uid]) { clearTimeout(clickTimers[uid]); delete clickTimers[uid]; }
+        clickHint = {
+          key: uid,
+          count: next,
+          max: pt.clickMax,
+          text: complete ? ('连点完成 ' + next + '/' + pt.clickMax) : ('连点 ' + next + '/' + pt.clickMax),
+        };
+        emitState();
+        fireFeedback(pt, clientX, clientY, { step: next - 1, progressRatio: next / pt.clickMax });
+        var anim = pt.randomMix
+          ? mixList[Math.floor(Math.random() * mixList.length)]
+          : mixList[Math.min(next - 1, Math.max(0, mixList.length - 1))];
+        var seq = [];
+        if (complete && pt.nextStage && motions.length) {
+          // 切阶段演出直入 motion*，避免先播 2s 前摇 + 1s stopMix 导致误触打断
+          holdUntilStopMix = false;
+          seq = motions.slice();
+        } else {
+          if (anim) seq.push(anim);
+          if (complete) {
+            holdUntilStopMix = false;
+            if (pt.stopMix) seq.push(pt.stopMix);
+            seq = seq.concat(motions);
+          } else {
+            holdUntilStopMix = Boolean(pt.stopMix);
+          }
+        }
+        applyPointUnlocksAndGauge(pt, next - 1);
+        playSequence(seq, pt, complete);
+        if (!complete) {
+          clickTimers[uid] = setTimeout(function () {
+            delete clickProgress[uid];
+            delete clickTimers[uid];
+            if (clickHint && clickHint.key === uid) {
+              clickHint = null;
+              emitState();
+            }
+            holdUntilStopMix = false;
+            if (pt.stopMix && hasAnimOnLayers(pt.stopMix)) {
+              playSequence([pt.stopMix], pt, false);
+            } else {
+              clearOverlayTrack(0.12);
+            }
+          }, resetMs);
+        }
+        return;
+      }
+
+      if (!pt.randomMix && mixList.length > 1) {
+        var now2 = Date.now();
+        var resetMs2 = Math.max(400, (pt.clickReset || 1.2) * 1000);
+        var prev2 = clickProgress[uid];
+        var step = (prev2 && now2 - prev2.at <= resetMs2) ? (prev2.count + 1) % mixList.length : 0;
+        clickProgress[uid] = { count: step, at: now2 };
+        var isEnd = step >= mixList.length - 1;
+        fireFeedback(pt, clientX, clientY, { step: step, progressRatio: (step + 1) / mixList.length });
+        applyPointUnlocksAndGauge(pt, step);
+        var seq2 = [mixList[step]];
+        if (isEnd) seq2 = seq2.concat(motions);
+        playSequence(seq2, pt, isEnd);
+        return;
+      }
+
+      fireFeedback(pt, clientX, clientY, { step: 0 });
+      var chosen = pt.randomMix && mixList.length
+        ? mixList[Math.floor(Math.random() * mixList.length)]
+        : mixList[0];
+      var seq3 = [];
+      if (chosen) seq3.push(chosen);
+      seq3 = seq3.concat(motions);
+      applyPointUnlocksAndGauge(pt, 0);
+      playSequence(seq3, pt, true);
+    }
+
+    function beginLongPress(pt, clientX, clientY) {
+      cancelLongPress(false);
+      clearQueuedTransitions();
+      var lp = pt.longPress;
+      var trimName = function (n) { return String(n || '').trim(); };
+      var startAnim = (pt.mix || []).map(trimName).find(hasAnimOnLayers);
+      var loopAnim = (lp.loops || []).map(trimName).find(hasAnimOnLayers);
+      fullPlaying = false;
+      pendingNextStage = null;
+      holdUntilStopMix = false;
+      if (startAnim || loopAnim) {
+        // BD2 真机机制：长按起始/循环段同属 mix* 叠播，必须在 Track 1 播，保持 Track 0 idle 基底不断
+        var ls = getLayers();
+        var activeIdle = currentIdleName();
+        for (var i = 0; i < ls.length; i++) {
+          var l = ls[i];
+          if (!l || !l.skeleton || !l.state || !l.data) continue;
+          if (!l.state.getCurrent(0) && l.data.animations.some(function (a) { return a.name === activeIdle; })) {
+            if (l.state.data) l.state.data.defaultMix = 0;
+            l.state.setAnimation(0, activeIdle, true);
+          }
+          if (l.state.data) l.state.data.defaultMix = 0.08;
+          var hasStart = startAnim && l.data.animations.some(function (a) { return a.name === startAnim; });
+          var hasLoop = loopAnim && l.data.animations.some(function (a) { return a.name === loopAnim; });
+          if (hasStart) {
+            var e0 = l.state.setAnimation(1, startAnim, false);
+            if (e0) e0.mixDuration = 0.08;
+            if (hasLoop) {
+              var e1 = l.state.addAnimation(1, loopAnim, true, 0);
+              if (e1) e1.mixDuration = 0.08;
+            }
+          } else if (hasLoop) {
+            var el = l.state.setAnimation(1, loopAnim, true);
+            if (el) el.mixDuration = 0.08;
+          }
+        }
+      }
+      fireFeedback(pt, clientX, clientY);
+      var rec = { pt: pt, clientX: clientX, clientY: clientY, timer: null };
+      rec.timer = setTimeout(function () {
+        if (activeLongPress !== rec) return;
+        activeLongPress = null;
+        var succ = (lp.successes || []).concat(pt.motions || []).map(trimName).find(hasAnimOnLayers);
+        applyPointUnlocksAndGauge(pt, 0);
+        if (succ) playSequence([succ], pt, true);
+        else if (pt.nextStage) {
+          clearOverlayTrack(0);
+          setStage(nextStageOf(pt, null));
+        } else {
+          clearOverlayTrack(0.15);
+        }
+      }, Math.max(150, (lp.threshold || 1) * 1000));
+      activeLongPress = rec;
+    }
+
+    function cancelLongPress(fromRelease) {
+      var rec = activeLongPress;
+      if (!rec) return;
+      clearTimeout(rec.timer);
+      activeLongPress = null;
+      if (!fromRelease) {
+        clearOverlayTrack(0.12);
+        return;
+      }
+      var pt = rec.pt;
+      var lp = pt.longPress;
+      var trimName = function (n) { return String(n || '').trim(); };
+      if (lp.type === 1) {
+        var shortAnim = (pt.mix || []).map(trimName).find(hasAnimOnLayers);
+        applyPointUnlocksAndGauge(pt, 0);
+        if (shortAnim) playSequence([shortAnim], pt, false);
+        else clearOverlayTrack(0.15);
+        return;
+      }
+      var failAnim = (lp.fails || []).map(trimName).find(hasAnimOnLayers);
+      if (failAnim) playSequence([failAnim], pt, false);
+      else clearOverlayTrack(0.15);
+    }
+
+    function startDragFollow(pt, box) {
+      if (!box || !box.boneObj || !box.layer) return;
+      wrapSkeletonTransform(box.layer.skeleton);
+      dragFollow = {
+        skeleton: box.layer.skeleton,
+        bone: box.boneObj,
+        baseX: box.boneObj.x,
+        baseY: box.boneObj.y,
+        baseWorldX: box.boneObj.worldX,
+        baseWorldY: box.boneObj.worldY,
+        targetWorldX: box.boneObj.worldX,
+        targetWorldY: box.boneObj.worldY,
+      };
+    }
+
+    function stopDragFollow() {
+      if (!dragFollow) return;
+      dragFollow.bone.x = dragFollow.baseX;
+      dragFollow.bone.y = dragFollow.baseY;
+      dragFollow = null;
+    }
+
+    function cancelDrag(fromRelease, wx, wy) {
+      var d = activeDrag;
+      if (!d) return;
+      activeDrag = null;
+      stopDragFollow();
+      if (!fromRelease || !d.engaged || d.resolved) return;
+      var pt = d.pt;
+      applyPointUnlocksAndGauge(pt, 0);
+      var rel = (pt.mix || []).slice(1).filter(hasAnimOnLayers);
+      if (rel.length) {
+        playOverlayAnim(rel[0], false, 0.08);
+        var ls = getLayers();
+        for (var i = 0; i < ls.length; i++) {
+          if (ls[i] && ls[i].state && ls[i].state.addEmptyAnimation) {
+            try { ls[i].state.addEmptyAnimation(1, 0.14, 0); } catch (e) {}
+          }
+        }
+      } else {
+        clearOverlayTrack(0.14);
+      }
+    }
+
+    function onDown(wx, wy, clientX, clientY) {
+      // 阶段切换演出（nextStage motion*）播放期间锁定热区，防止连点多余点击打断切换
+      if (pendingNextStage != null || queuedStage != null) return true;
+      var hit = hitTest(wx, wy);
+      if (!hit) return false;
+      var pt = hit.point;
+      if (pt.longPress && pt.longPress.type !== 0) {
+        beginLongPress(pt, clientX, clientY);
+        return true;
+      }
+      if (pt.kind === 'drag') {
+        activeDrag = {
+          pt: pt, box: hit.box,
+          startX: clientX, startY: clientY,
+          startWx: wx, startWy: wy,
+          engaged: false, resolved: false, engagedAt: 0,
+        };
+        return true;
+      }
+      if (pt.kind === 'gyro') {
+        activeGyro = { pt: pt, startX: clientX, clientY: clientY };
+        return true;
+      }
+      triggerTouch(pt, clientX, clientY);
+      return true;
+    }
+
+    function fireGyro(g, dirSign) {
+      var gpt = g.pt;
+      fireFeedback(gpt, g.startX, g.startY);
+      var gseq = [].concat(gpt.mix || []);
+      var gm = gpt.motions || [];
+      if (gm.length) gseq.push(dirSign < 0 ? gm[0] : (gm[1] || gm[0]));
+      applyPointUnlocksAndGauge(gpt, 0);
+      playSequence(gseq, gpt, true);
+    }
+
+    function onMove(wx, wy, clientX, clientY) {
+      if (activeGyro) {
+        if (Math.hypot(clientX - activeGyro.startX, clientY - activeGyro.startY) >= 28) {
+          var g = activeGyro;
+          activeGyro = null;
+          fireGyro(g, clientX - g.startX);
+        }
+        return true;
+      }
+      if (!activeDrag) return false;
+      var d = activeDrag;
+      var distPx = Math.hypot(clientX - d.startX, clientY - d.startY);
+      if (!d.engaged) {
+        if (distPx < 10) return true;
+        d.engaged = true;
+        d.engagedAt = Date.now();
+        fireFeedback(d.pt, d.startX, d.startY);
+        var beginMix = (d.pt.mix || []).find(hasAnimOnLayers);
+        if (beginMix) playOverlayAnim(beginMix, false, 0.08);
+        startDragFollow(d.pt, d.box);
+      }
+      if (dragFollow) {
+        dragFollow.targetWorldX = dragFollow.baseWorldX + (wx - d.startWx);
+        dragFollow.targetWorldY = dragFollow.baseWorldY + (wy - d.startWy);
+      }
+      if (!d.resolved) {
+        var pt = d.pt;
+        var hasMotionOrStage = (pt.motions && pt.motions.some(hasAnimOnLayers)) || pt.nextStage;
+        if (hasMotionOrStage) {
+          var hitDest = false;
+          if (pt.destinations && pt.destinations.length) {
+            var sk = d.box.layer.skeleton;
+            var sx = sk.scaleX || 1, sy = sk.scaleY || 1;
+            for (var i = 0; i < pt.destinations.length; i++) {
+              var dst = pt.destinations[i];
+              var db = dst.bone ? sk.findBone(dst.bone) : null;
+              var dcx = db ? db.worldX : (sk.x + (dst.x + dst.w / 2) * sx);
+              var dcy = db ? db.worldY : (sk.y + (dst.y + dst.h / 2) * sy);
+              var dw = Math.max(Math.abs(dst.w * sx), 80 * Math.abs(sx));
+              var dh = Math.max(Math.abs(dst.h * sy), 80 * Math.abs(sy));
+              if (Math.abs(wx - dcx) <= dw / 2 && Math.abs(wy - dcy) <= dh / 2) {
+                hitDest = true; break;
+              }
+            }
+          } else if (distPx >= 75 && Date.now() - d.engagedAt >= 100) {
+            hitDest = true;
+          }
+          if (hitDest) {
+            d.resolved = true;
+            stopDragFollow();
+            applyPointUnlocksAndGauge(pt, 0);
+            if ((pt.motions || []).some(hasAnimOnLayers)) {
+              playSequence(pt.motions || [], pt, true);
+            } else if (pt.nextStage) {
+              clearOverlayTrack(0);
+              setStage(nextStageOf(pt, null));
+            } else {
+              clearOverlayTrack(0.12);
+            }
+          }
+        }
+      }
+      return true;
+    }
+
+    function onUp(wx, wy) {
+      if (activeGyro) {
+        var g = activeGyro;
+        activeGyro = null;
+        fireGyro(g, 1);
+        return true;
+      }
+      if (activeLongPress) { cancelLongPress(true); return true; }
+      if (activeDrag) { cancelDrag(true, wx, wy); return true; }
+      return false;
+    }
+
+    function flushPending() {
+      if (queuedTimer) { clearTimeout(queuedTimer); queuedTimer = null; }
+      if (queuedStage != null) {
+        var target = queuedStage;
+        queuedStage = null;
+        queuedIdle = null;
+        setStage(target);
+        return true;
+      }
+      if (queuedIdle) {
+        var idle = queuedIdle;
+        queuedIdle = null;
+        var ls = getLayers();
+        for (var i = 0; i < ls.length; i++) {
+          var l = ls[i];
+          if (!l || !l.skeleton || !l.state) continue;
+          try { l.state.clearTrack(1); } catch (e) {}
+          if (l.skeleton.setSlotsToSetupPose) l.skeleton.setSlotsToSetupPose();
+          resetPointBones(l.skeleton);
+        }
+        applyToolSkin(currentStage, currentTool);
+        if (hasAnimOnLayers(idle)) playTrack0(idle, true, { cleanSwitch: true, smoothMs: 0.2 });
+        return true;
+      }
+      return false;
+    }
+
+    function onComplete(trackIndex, animName) {
+      if (!fullPlaying || trackIndex !== activeSeqTrack) return false;
+      if (pendingLastAnim && animName !== pendingLastAnim) return false;
+      fullPlaying = false;
+      pendingLastAnim = null;
+      var target = pendingNextStage;
+      pendingNextStage = null;
+      if (target != null) {
+        queuedStage = target;
+        if (queuedTimer) clearTimeout(queuedTimer);
+        queuedTimer = setTimeout(flushPending, 0);
+        return true;
+      }
+      if (holdUntilStopMix) return true;
+      // Track 1 序列在播放前已排队 addEmptyAnimation(1, 0.12, 0)，自动平滑淡回 Track 0 待机，无需重置 Track 0
+      if (activeSeqTrack === 1) return true;
+      queuedIdle = currentIdleName();
+      if (queuedTimer) clearTimeout(queuedTimer);
+      queuedTimer = setTimeout(flushPending, 0);
+      return true;
+    }
+
+    function getOverlayItems(boxToScreenFn, cw, ch) {
+      var vis = getVisibleZones();
+      var items = [];
+      for (var i = 0; i < vis.length; i++) {
+        var pt = vis[i].point;
+        var b = vis[i].box;
+        var proj = boxToScreenFn(b, cw, ch);
+        if (!proj || !proj.style) continue;
+        var subKind = pt.longPress ? 'longpress' : (pt.kind || 'touch');
+        var glyph = subKind === 'longpress' ? '◉' : (subKind === 'drag' ? '⇄' : (subKind === 'gyro' ? '◈' : '✦'));
+        var actionTag = pt.nextStage
+          ? '进阶'
+          : (subKind === 'longpress'
+            ? '长按'
+            : (subKind === 'drag' ? '滑动' : (subKind === 'gyro' ? '晃动' : (pt.clickMax ? '连点×' + pt.clickMax : '轻触'))));
+        items.push({
+          key: uidOf(pt),
+          glyph: glyph,
+          label: actionTag + ' ' + pt.id,
+          kind: pt.kind,
+          subKind: subKind,
+          shape: b.shape,
+          style: Object.assign({}, proj.style, b.shape === 1 ? { borderRadius: '999px' } : null),
+        });
+      }
+      return items;
+    }
+
+    function dispose() {
+      stopGaugeTimer();
+      resetTimersAndTransient();
+    }
+
+    return {
+      init: function () { setStage(stageIds[0] || 1); },
+      setStage: setStage,
+      setTool: setTool,
+      flushPending: flushPending,
+      setMotionTargets: setMotionTargets,
+      getStage: function () { return currentStage; },
+      getStages: function () { return stageIds.slice(); },
+      getTool: function () { return currentTool; },
+      getTools: function () {
+        return stageTools(currentStage).map(function (id) { return { id: id, label: toolLabelFor(data.prefab, id) }; });
+      },
+      getGauge: function () {
+        var g = groups[String(currentStage)];
+        return (g && g.gauge) ? { score: gaugeScore, min: g.gauge.min, max: g.gauge.max } : null;
+      },
+      getVisibleZones: getVisibleZones,
+      getOverlayItems: getOverlayItems,
+      onDown: onDown,
+      onMove: onMove,
+      onUp: onUp,
+      onComplete: onComplete,
+      dispose: dispose,
+    };
+  }
+
   window.BD2Interact = {
-    VERSION: 'v8-20261025', // 便于确认页面加载的引擎版本（调试 HUD 会显示）
+    VERSION: 'v9-20261130', // 便于确认页面加载的引擎版本（调试 HUD 会显示）
     detect: detect,
     computeMotionTargets: computeMotionTargets,
+    createPrefabController: createPrefabController,
     buildZones: buildZones,
     boxOf: boxOf,
     classify: classify,
@@ -907,6 +2053,7 @@
     resetMix: resetMix,
     playFull: playFull,
     cueForMood: cueForMood,
+    sfxForPool: sfxForPool,
     spawnEffect: spawnEffect,
     createOverlay: createOverlay,
     ZONES_DEFS: ZONE_DEFS,

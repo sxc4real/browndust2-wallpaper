@@ -8,12 +8,15 @@ from pathlib import Path
 
 from core.registry import ExporterPlugin
 from core.wallpaper import (
+    WALLPAPER_LAYOUT,
     bg_css_for_skin,
     export_defaults,
     generate_preview_image,
+    layout_storage_key,
     project_dir_name,
     project_json,
     render_template,
+    wallpaper_title,
 )
 
 
@@ -30,10 +33,12 @@ class WallpaperStaticExporter(ExporterPlugin):
         src_dir = Path(options["root"]) / "resources" / skin["asset"]["dir"]
         image = skin["asset"].get("image", "painting.png")
         shutil.copy2(src_dir / image, assets / image)
+        shutil.copy2(WALLPAPER_LAYOUT, proj / "wallpaper-layout.js")
 
         html = render_template(
             "wallpaper_static.html",
             IMAGE="assets/" + image,
+            LAYOUT_STORAGE_KEY=json.dumps(layout_storage_key(skin, "static"), ensure_ascii=False),
             BG_CSS=bg_css_for_skin(
                 skin, options.get("root"), options.get("bg", "monet"), options.get("bgColor")
             ),
@@ -43,7 +48,7 @@ class WallpaperStaticExporter(ExporterPlugin):
         (proj / "project.json").write_text(
             json.dumps(
                 project_json(
-                    f"{skin['ship']} · {skin['name']}",
+                    wallpaper_title(skin["ship"], skin["name"]),
                     scale=options.get("scale", 100),
                     offset_x=options.get("offsetX", 0),
                     offset_y=options.get("offsetY", 0),

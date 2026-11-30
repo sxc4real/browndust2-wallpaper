@@ -1,6 +1,6 @@
 """本地后端 API 服务：提供官方 CDN 下载等接口，供前端（浏览器/桌面）调用。
 
-启动: python backend_server.py [端口]   （默认 8766）
+启动: python backend_server.py [端口]   （默认 8860）
 """
 
 from __future__ import annotations
@@ -563,8 +563,9 @@ def _export_project(ship: str, bundle: str, name: str | None, options: dict) -> 
                 "voice": bool(opts.get("voice", True)),
                 "intro": bool(opts.get("intro", True)),
                 "interact": bool(opts.get("interact", True)),
-                # Spine 专属：显示交互区域（预览页打开则 WE 默认也打开）
+                # Spine 专属：显示交互区域 / 打开互动面板（预览页状态同步到 WE 默认值）
                 "showHitAreas": bool(opts.get("showHitAreas", False)),
+                "showInteractPanel": bool(opts.get("showInteractPanel", True)),
                 # 多预设（每个预设 = 动画 + 背景 + 构图，WE 里下拉切换）：
                 # 原样透传列表，导出器负责清洗/拷图/烘 PRESETS_JSON
                 "presets": opts.get("presets") or [],
@@ -797,25 +798,42 @@ def download_skin(skin: dict, cancel_event: threading.Event | None = None) -> di
                     print(f"[download] {painting} 静态提取失败: {e}")
     else:
         # spine 四族：主立绘 / 约会 / 尊爵 / 演出
+        # 2026-11 起官方把共享大包按角色拆成独立小包（Prefab 与 SkeletonData 分包）：
+        #   - 约会：Char/Datingillust/{base}.prefab + SkeletonData/{base}(_N)?/
+        #   - 尊爵：IllustSpecial/{painting}.prefab + SkeletonData/(specialillust|illust_special){num}(_N)?/
+        #   - 演出：CutScenes/Character/{char_id}/SkeletonData/{painting}/ + Texture/
+        #   - 主立绘：IllustSpine/illust_{painting}_* 或 SkeletonData/{painting}/
+        # 同时匹配两类规则以兼容新旧两版 catalog 清单。
         if painting.startswith("illust_dating"):
-            # 2026-10 起多章节约会皮按骨架拆分（illust_dating22_1/_2）：CDN 定位
-            # 与提取关键词都用基础名（分卷共享同一 prefab 与共享大包），落盘后
-            # _split_dating_parts 再按骨架前缀拆到独立目录。
             dating_base = re.sub(r"_(\d+)$", r"", painting)
             _emit_stage("正在定位约会立绘资源包", detail=painting)
-            targets = _resolve([re.compile(rf"^Char/Datingillust/{re.escape(dating_base)}\.prefab$", re.I)])
+            targets = _resolve([
+                re.compile(rf"^Char/Datingillust/{re.escape(dating_base)}\.prefab$", re.I),
+                re.compile(rf"^SkeletonData/{re.escape(dating_base)}(?:_\d+)?/", re.I),
+            ])
             keywords = [dating_base]
         elif painting.startswith("cutscene_"):
             _emit_stage("正在定位 Ultimate 演出资源包", detail=painting)
-            targets = _resolve([re.compile(rf"^SkeletonData/{re.escape(painting)}/", re.I)])
+            char_id = painting[len("cutscene_"):]
+            targets = _resolve([
+                re.compile(rf"(?:^|/)SkeletonData/{re.escape(painting)}(?:_\d+)?/", re.I),
+                re.compile(rf"^CutScenes/Character/{re.escape(char_id)}/Texture/", re.I),
+            ])
             keywords = None  # 独立小包全量提取
         elif painting.startswith("specialillust"):
             _emit_stage("正在定位尊爵立绘资源包", detail=painting)
-            targets = _resolve([re.compile(rf"IllustSpecial/{re.escape(painting)}\.prefab$", re.I)])
+            num = painting[len("specialillust"):]
+            targets = _resolve([
+                re.compile(rf"IllustSpecial/{re.escape(painting)}\.prefab$", re.I),
+                re.compile(rf"^SkeletonData/(?:specialillust|illust_special|illust_specia){re.escape(num)}(?:_\d+)?/", re.I),
+            ])
             keywords = [painting]
         else:
             _emit_stage("正在定位主立绘资源包", detail=painting)
-            targets = _resolve([re.compile(rf"^UI/Prefabs/Spine/IllustSpine/illust_{re.escape(painting)}_", re.I)])
+            targets = _resolve([
+                re.compile(rf"^UI/Prefabs/Spine/IllustSpine/illust_{re.escape(painting)}_", re.I),
+                re.compile(rf"(?:^|/)SkeletonData/{re.escape(painting)}/", re.I),
+            ])
             keywords = [painting]
         if not targets:
             return {"ok": False, "skin": skin, "downloaded": [],
@@ -858,6 +876,14 @@ def download_skin(skin: dict, cancel_event: threading.Event | None = None) -> di
                             )
             except Exception as e:  # noqa: BLE001
                 print(f"[voice] 语音包下载失败: {e}")
+        if config.get("voice_download"):
+            try:
+                from core import sfx as sfx_mod
+                sfx_mod.ensure_decoded(
+                    cdn=cdn, info=info, cancel_event=cancel_event, emit=_emit_stage
+                )
+            except Exception as e:  # noqa: BLE001
+                print(f"[sfx] 音效包下载失败: {e}")
 
     # 重建本地索引并刷新资源库
     _emit_stage("正在同步本地索引")
@@ -869,8 +895,17 @@ def download_skin(skin: dict, cancel_event: threading.Event | None = None) -> di
             "ok": False,
             "skin": skin,
             "downloaded": downloaded,
-            "error": "CDN 清单中未找到资源: " + ", ".join(paintings),
+            "error": "CDN 清单中未找到资源: " + painting,
         }
+    if stype == "spine" and not failed_items:
+        sp_dir = extracted_dir / "spine" / painting
+        if not list(sp_dir.glob("*.skel")):
+            return {
+                "ok": False,
+                "skin": skin,
+                "downloaded": downloaded,
+                "error": f"资源包中未提取到 Spine 骨架文件(.skel): {painting}",
+            }
     result: dict = {"ok": not failed_items, "skin": skin, "downloaded": downloaded}
     if failed_items:
         result["error"] = f"部分资源下载失败: {len(failed_items)} 个"
@@ -878,12 +913,16 @@ def download_skin(skin: dict, cancel_event: threading.Event | None = None) -> di
 
 
 def voice_status(painting: str) -> dict:
-    """查询某服装的互动语音状态：id、是否已解码、cue 列表与互动动作 pick。"""
+    """查询某服装的互动语音状态：id、是否已解码、cue 列表与互动动作 pick（含通用动作音效池）。"""
     try:
+        from core import sfx as sfx_mod
         from core import voice as voice_mod
         vid = voice_mod.resolve_id(painting)
+        if sfx_mod.find_cached_bundle() is not None:
+            sfx_mod.ensure_decoded()
+        sfx_pool = sfx_mod.sfx_pool_for_skin(painting, voice_id=vid)
         if not vid:
-            return {"ok": True, "shipId": None, "has": False, "cues": []}
+            return {"ok": True, "shipId": None, "has": False, "cues": [], "sfx": sfx_pool}
         cues = voice_mod.voice_cues(vid)
         if not cues:
             # bytes 已下载但未解码：即时补解码
@@ -899,6 +938,7 @@ def voice_status(painting: str) -> dict:
                 for b in ("touch_head", "touch_1", "touch_2", "login", "home")
             },
             "words": voice_mod.words_for(painting),
+            "sfx": sfx_pool,
         }
     except Exception as e:  # noqa: BLE001
         return {"ok": False, "error": str(e)[:120], "has": False, "cues": []}
@@ -963,6 +1003,11 @@ def voice_backfill() -> dict:
             continue
         if voice_mod.ensure_decoded(p, emit=lambda s_, d_="", **_: _emit_stage(s_, detail=d_)):
             ok_ids.append(p)
+    try:
+        from core import sfx as sfx_mod
+        sfx_mod.ensure_decoded(cdn=cdn, info=info, emit=lambda s_, d_="", **_: _emit_stage(s_, detail=d_))
+    except Exception as e:  # noqa: BLE001
+        print(f"[sfx] 音效补齐失败: {e}")
     return {"ok": True, "downloaded": len(ok_ids), "skipped": skipped, "ships": ok_ids}
 
 
@@ -1104,6 +1149,10 @@ class Handler(BaseHTTPRequestHandler):
                     "outputDir": str(dirs.output),
                     "inputDir": str(dirs.input),
                 })
+            elif self.path.startswith("/api/legacy-localstorage"):
+                _mig = Path(os.environ.get("APPDATA", str(Path.home()))) / "browndust2-wallpaper" / "migrated_5173.json"
+                _items = json.loads(_mig.read_text(encoding="utf-8")) if _mig.exists() else {}
+                self._send(200, {"ok": True, "items": _items})
             elif self.path.startswith("/api/config"):
                 self._send(200, get_config())
             else:
@@ -1313,10 +1362,10 @@ class Handler(BaseHTTPRequestHandler):
         pass
 
 
-def main(port: int = 8766) -> None:
+def main(port: int = 8860) -> None:
     """启动后端 API 服务。
 
-    注意：打包版/桌面版会以线程方式调用 main(8770) 传入端口，
+    注意：打包版/桌面版会以线程方式调用 main(8872) 传入端口，
     因此这里**不再**从 sys.argv 读端口（之前会被启动参数意外覆盖，
     导致前端连不上后端）。
     """
@@ -1327,5 +1376,5 @@ def main(port: int = 8766) -> None:
 
 
 if __name__ == "__main__":
-    _port = int(sys.argv[1]) if len(sys.argv) > 1 else 8766
+    _port = int(sys.argv[1]) if len(sys.argv) > 1 else 8860
     main(_port)

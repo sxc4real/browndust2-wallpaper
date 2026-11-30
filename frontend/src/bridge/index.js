@@ -7,7 +7,7 @@ const isPywebview = () => typeof window !== 'undefined' && !!window.pywebview
 // .env.development 的 VITE_DEV_RESOURCES 配置，换机器开发只需改 env 文件。
 const DEV_RESOURCES = import.meta.env.VITE_DEV_RESOURCES || ''
 // 打包版通过 .env.packaged 的 VITE_API_BASE 指向自己的后端端口，避免连到开发版后端
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8766'
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8860'
 
 const API_ACTIONS = {
   downloadSkin: { path: '/api/download', method: 'POST' },

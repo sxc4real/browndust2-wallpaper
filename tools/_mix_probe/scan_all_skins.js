@@ -2,8 +2,14 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..', '..');
-const spineSrc = fs.readFileSync(path.join(ROOT, 'templates/spine41/spine-webgl-4.1.js'), 'utf8');
-const spine = new Function(spineSrc + '\nreturn spine;')();
+const spine41Src = fs.readFileSync(path.join(ROOT, 'frontend/public/vendor/spine-webgl-4.1.js'), 'utf8');
+const spine42Src = fs.readFileSync(path.join(ROOT, 'frontend/public/vendor/spine-webgl-4.2.js'), 'utf8');
+const spine41 = new Function(spine41Src + '\nreturn spine;')();
+const spine42 = new Function(spine42Src + '\nreturn spine;')();
+function pickSpineRuntime(buf) {
+  const head = Buffer.from(buf.subarray(0, Math.min(64, buf.length))).toString('latin1');
+  return /4\.2\.\d+/.test(head) ? spine42 : spine41;
+}
 global.window = global;
 new Function(fs.readFileSync(path.join(ROOT, 'templates/shared/bd2-interact.js'), 'utf8'))();
 const BD2Interact = global.window.BD2Interact;
@@ -32,10 +38,14 @@ for (const d of dirs) {
   const skelFiles = isPhase ? phaseSkels : allSkels.filter(f => !f.includes('.skel.skel')).slice(0, 1);
   if (!skelFiles.length) continue;
   const datas = [];
+  const runtimes = [];
   try {
     for (const f of skelFiles) {
-      const bin = new spine.SkeletonBinary(mockLoader); bin.scale = 1;
-      datas.push(bin.readSkeletonData(new Uint8Array(fs.readFileSync(path.join(spineDir, d, f)))));
+      const buf = new Uint8Array(fs.readFileSync(path.join(spineDir, d, f)));
+      const sp = pickSpineRuntime(buf);
+      const bin = new sp.SkeletonBinary(mockLoader); bin.scale = 1;
+      datas.push(bin.readSkeletonData(buf));
+      runtimes.push(sp);
     }
   } catch (e) { console.log('[解析失败]', d, e.message); problems++; continue; }
   const names = [];
@@ -52,11 +62,12 @@ for (const d of dirs) {
   if (isPhase) { profile.animPhase = animPhase; profile.phases = datas.map((_, i) => String(i + 1)); }
   mixStyle++;
   // 实测 motion 终态（与宿主同路径：createState 按动画所属阶段出状态）
-  const stateCache = datas.map(data => new spine.AnimationStateData(data));
+  const stateCache = datas.map((data, idx) => new runtimes[idx].AnimationStateData(data));
   BD2Interact.computeMotionTargets(profile, (anim) => {
     const idx = isPhase ? (datas.findIndex(data => data.animations.some(a => a.name === anim)) || 0) : 0;
     const i = idx < 0 ? 0 : idx;
-    return { state: new spine.AnimationState(stateCache[i]), skeleton: new spine.Skeleton(datas[i]) };
+    const sp = runtimes[i];
+    return { state: new sp.AnimationState(stateCache[i]), skeleton: new sp.Skeleton(datas[i]) };
   });
   BD2Interact.resetMix();
   // 构建播放列表：用 decide 逐步走完一圈（loop 停留段是合法的 hold 待机）

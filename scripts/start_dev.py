@@ -2,8 +2,8 @@
 """一键启动源码版开发栈（棕色尘埃2 立绘壁纸工坊）。
 
 启动内容：
-  1. 后端 API   http://127.0.0.1:8766   (backend_server.py)
-  2. 前端 dev   http://127.0.0.1:5173   (Vite)
+  1. 后端 API   http://127.0.0.1:8860   (backend_server.py)
+  2. 前端 dev   http://127.0.0.1:5180   (Vite)
   3. 桌面窗口   web_main.py（pywebview，加载 5173）
 
 关闭行为：
@@ -53,8 +53,8 @@ def _find_pythonw() -> Path:
 VENV_PY = _find_pythonw()
 VITE_JS = FRONTEND / "node_modules" / "vite" / "bin" / "vite.js"
 
-BACKEND_PORT = int(os.environ.get("BD2_BACKEND_PORT", "8766"))
-VITE_PORT = int(os.environ.get("BD2_VITE_PORT", "5173"))
+BACKEND_PORT = int(os.environ.get("BD2_BACKEND_PORT", "8860"))
+VITE_PORT = int(os.environ.get("BD2_VITE_PORT", "5180"))
 BACKEND_HEALTH_URL = f"http://127.0.0.1:{BACKEND_PORT}/api/health"
 VITE_URL = f"http://127.0.0.1:{VITE_PORT}/"
 
@@ -77,9 +77,9 @@ CREATE_NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 # 它们当成"本项目遗留进程"直接杀掉——实测会导致启动本工具时误杀碧蓝工具的后端。
 _PY_DIR = re.escape(str(VENV_PY.parent))
 DEV_PATTERNS = [
-    re.compile(_PY_DIR + r'[\\/]pythonw?\.exe"?\s.*backend_server\.py(\s+\d+)?\s*$', re.I),
-    re.compile(_PY_DIR + r'[\\/]pythonw?\.exe"?\s.*web_main\.py(\s|$)', re.I),
-    re.compile(re.escape(str(FRONTEND)) + r'.*vite.*?\.js', re.I),
+    re.compile(rf"backend_server\.py\s+{BACKEND_PORT}\s*$", re.I),
+    re.compile(rf"web_main\.py\s+{re.escape(VITE_URL)}", re.I),
+    re.compile(re.escape(str(FRONTEND)) + r".*vite.*?\.js", re.I),
 ]
 WINDOW_RE = DEV_PATTERNS[1]
 
@@ -127,6 +127,31 @@ def all_processes() -> list[dict]:
     wmic = ["wmic", "process", "get", "ProcessId,CommandLine", "/format:csv"]
     rows = _shell_json(wmic)
     return rows
+
+
+def process_cmdline(pid: int) -> str:
+    """精确查询单个 PID 的命令行（避免全表序列化偶发超时导致误判为非本项目进程）。"""
+    if pid <= 0:
+        return ""
+    ps = [
+        "powershell", "-NoProfile", "-NonInteractive", "-Command",
+        "[Console]::OutputEncoding=[Text.Encoding]::UTF8;"
+        f"(Get-CimInstance Win32_Process -Filter 'ProcessId={pid}' "
+        "-ErrorAction SilentlyContinue | Select-Object -ExpandProperty CommandLine)",
+    ]
+    try:
+        r = subprocess.run(
+            ps, capture_output=True, text=True, timeout=15,
+            encoding="utf-8", errors="replace",
+        )
+        return (r.stdout or "").strip()
+    except Exception:  # noqa: BLE001
+        return ""
+
+
+def is_own_dev_pid(pid: int) -> bool:
+    cmd = process_cmdline(pid)
+    return bool(cmd and any(pat.search(cmd) for pat in DEV_PATTERNS))
 
 
 def find_dev_pids() -> set[int]:
@@ -347,7 +372,14 @@ def main() -> int:
     for port in (BACKEND_PORT, VITE_PORT):
         owner = port_owner(port)
         if owner and owner > 0 and owner not in leftovers:
-            log(f"端口 {port} 被非本项目进程占用（PID {owner}），为避免误杀已中止启动")
+            if is_own_dev_pid(owner):
+                leftovers.add(owner)
+            else:
+                cmd = process_cmdline(owner)
+                log(f"端口 {port} 被非本项目进程占用（PID {owner} {cmd}），为避免误杀已中止启动")
+                return 1
+        elif owner == -1:
+            log(f"端口 {port} 已被占用且无法确认进程 PID，为避免冲突已中止启动")
             return 1
         if owner and owner > 0:
             leftovers.add(owner)

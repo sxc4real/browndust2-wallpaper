@@ -6,7 +6,7 @@ export default defineConfig({
   base: './',
   server: {
     host: '127.0.0.1',
-    port: 5173,
+    port: 5180,
     strictPort: true,
     watch: {
       // 编辑器原子写产生的 *.tmpdir 临时目录会让 chokidar 在 Windows 上

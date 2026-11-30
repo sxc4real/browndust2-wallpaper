@@ -19,32 +19,42 @@
 <body>
 <div id="bg-layer"></div>
 <div id="stage"><img id="img" src="{{IMAGE}}" draggable="false" /></div>
+<script src="wallpaper-layout.js"></script>
 <script>
 // 与 StaticPreview.vue 的布局一致：图片 contain + translate(画布宽/高百分比) + scale(百分比)
 var SCALE = {{SCALE}};
 var OFFSET_X = {{OFFSET_X}};
 var OFFSET_Y = {{OFFSET_Y}};
-function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+var ALIGNMENT = "{{ALIGNMENT}}";
+var LAYOUT_STORAGE_KEY = {{LAYOUT_STORAGE_KEY}};
+var stage = document.getElementById('stage');
+var layoutControl = WallpaperLayout.layoutController(stage, {
+  scale: SCALE,
+  offsetX: OFFSET_X,
+  offsetY: OFFSET_Y,
+  alignment: ALIGNMENT,
+  storageKey: LAYOUT_STORAGE_KEY,
+  onChange: function (state) {
+    SCALE = state.scale;
+    OFFSET_X = state.offsetX;
+    OFFSET_Y = state.offsetY;
+    ALIGNMENT = state.alignment;
+    applyLayout();
+  }
+});
+SCALE = layoutControl.state.scale;
+OFFSET_X = layoutControl.state.offsetX;
+OFFSET_Y = layoutControl.state.offsetY;
+ALIGNMENT = layoutControl.state.alignment;
 function applyLayout() {
   var img = document.getElementById('img');
-  img.style.transform = 'translate(' + (clamp(OFFSET_X, -100, 100) / 100 * window.innerWidth) + 'px,' +
-    (clamp(OFFSET_Y, -100, 100) / 100 * window.innerHeight) + 'px) scale(' + clamp(SCALE, 20, 300) / 100 + ')';
+  img.style.transform = 'translate(' + (WallpaperLayout.clampOffset(OFFSET_X) / 100 * window.innerWidth) + 'px,' +
+    (WallpaperLayout.clampOffset(OFFSET_Y) / 100 * window.innerHeight) + 'px) scale(' + WallpaperLayout.clampScale(SCALE) / 100 + ')';
 }
 window.addEventListener('resize', applyLayout);
-var _initialPropsApplied = false;
 window.wallpaperPropertyListener = {
   applyUserProperties: function (properties) {
-    try {
-      // 首次全量推送以导出值为准，忽略（避免 WE 历史覆盖值污染布局）
-      if (!_initialPropsApplied) {
-        _initialPropsApplied = true;
-        return;
-      }
-      if (properties.scalectrl) SCALE = properties.scalectrl.value;
-      if (properties.offsetx) OFFSET_X = properties.offsetx.value;
-      if (properties.offsety) OFFSET_Y = properties.offsety.value;
-      applyLayout();
-    } catch (e) {}
+    try { layoutControl.applyUserProperties(properties); } catch (e) {}
   }
 };
 applyLayout();

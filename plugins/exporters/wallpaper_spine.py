@@ -11,14 +11,18 @@ from pathlib import Path
 from core.registry import ExporterPlugin
 from core.wallpaper import (
     BD2_INTERACT,
-    SPINE_RUNTIME,
+    SPINE_RUNTIME_41,
+    SPINE_RUNTIME_42,
     WALLPAPER_LAYOUT,
     bg_css_for_skin,
+    detect_skel_spine_version,
     export_defaults,
     generate_preview_image,
+    layout_storage_key,
     project_dir_name,
     project_json,
     render_template,
+    wallpaper_title,
 )
 
 
@@ -33,7 +37,6 @@ class WallpaperSpineExporter(ExporterPlugin):
         assets.mkdir(parents=True, exist_ok=True)
 
         src_dir = Path(options["root"]) / "resources" / skin["asset"]["dir"]
-        shutil.copy2(SPINE_RUNTIME, proj / "spine-webgl-4.1.js")
         shutil.copy2(WALLPAPER_LAYOUT, proj / "wallpaper-layout.js")
         # BD2 互动引擎（单源共享文件，与预览端同一份）
         shutil.copy2(BD2_INTERACT, proj / "bd2-interact.js")
@@ -60,6 +63,7 @@ class WallpaperSpineExporter(ExporterPlugin):
         bg_sets = []
         skel_sets = skin["asset"].get("skel_sets") or {}
         has_login = False
+        spine_ver = "4.1"
         # 全部阶段背景（bg_sets，Ultimate 每阶段一组）：拷贝并按组注入，模板运行时
         # 随当前动画切换显示（bgImages 仍是默认第一组，供单组/兼容路径）。
         # 若用户启用了自定义扩图/外部背景/非 auto 背景样式，则不注入骨架内置默认背景，避免重叠出现两个背景
@@ -86,6 +90,8 @@ class WallpaperSpineExporter(ExporterPlugin):
                 # 启用了自定义/扩图背景时，跳过骨架内置背景层（预设含 auto 时不跳）
                 continue
             skel = (src_dir / layer["skel"]).read_bytes()
+            if detect_skel_spine_version(skel) == "4.2":
+                spine_ver = "4.2"
             # 自动检测 login 动画：直接在 skel 二进制里搜动画名字符串
             # （比运行时解析轻量；碧蓝 skel 动画名以可读 ASCII 存储）
             if b"login" in skel:
@@ -103,9 +109,11 @@ class WallpaperSpineExporter(ExporterPlugin):
                 "textures": textures,
             })
 
-        # 互动语音：开关开启且本地有该船语音时复制进壁纸并注入运行时配置
+        # 互动语音与动作音效：开关开启且本地有对应资产时复制进壁纸并注入运行时配置
         voice_on = bool(options.get("voice", True))
         voice_cfg = None
+        sfx_cfg = None
+        ship_id = None
         if voice_on:
             try:
                 from core import voice as voice_mod
@@ -115,16 +123,34 @@ class WallpaperSpineExporter(ExporterPlugin):
                     voice_cfg = voice_mod.export_voice(ship_id, proj / "assets" / "voice")
             except Exception:  # noqa: BLE001
                 voice_cfg = None
+            try:
+                from core import sfx as sfx_mod
+                sfx_cfg = sfx_mod.export_sfx(skin.get("painting", ""), proj / "assets" / "sfx", voice_id=ship_id)
+            except Exception:  # noqa: BLE001
+                sfx_cfg = None
 
         # 开场动画：仅皮肤有 login 动画时提供（自动检测）；关闭时不播入场直接待机
         intro_on = bool(options.get("intro", True)) and has_login
         # 互动开关（点击/拖拽触发动画反应）
         interact_on = bool(options.get("interact", True))
 
-        # 交互区域/点击规则占位：BD2 拟官方互动由 bd2-interact.js 在运行时接管
-        # （预览与壁纸同源引擎），此 JSON 仅保留碧蓝模板接口兼容。
+        # 交互区域/点击规则：有 Prefab 提取结果（interact.json）时直接注入并开启 WE 热区调试开关；
+        # 其余皮肤由 bd2-interact.js 按骨架动画启发式接管。
         hit_areas = []
         interact_rules = []
+        prefab_interact = None
+        interact_rel = skin["asset"].get("interact")
+        interact_file = (src_dir / interact_rel) if interact_rel else (src_dir / "interact.json")
+        if interact_file.is_file():
+            try:
+                prefab_interact = json.loads(interact_file.read_text(encoding="utf-8"))
+                shutil.copy2(interact_file, assets / "interact.json")
+            except Exception:  # noqa: BLE001
+                prefab_interact = None
+        show_hit_areas = bool(options.get("showHitAreas", False))
+        show_interact_panel = bool(options.get("showInteractPanel", True))
+        # 互动面板已合并语音/互动/显示互动区域/调整位置及 Prefab 阶段道具，所有 Spine 壁纸均提供该开关
+        has_interact_panel = True
 
         # 背景图导出：官方(background) / 扩图导入(custom) / 临时超分(preview) 三处统一解析
         bg_image_opt = base_opts.get("bgImage")
@@ -184,16 +210,22 @@ class WallpaperSpineExporter(ExporterPlugin):
             ensure_ascii=False,
         )
 
+        runtime_src = SPINE_RUNTIME_42 if spine_ver == "4.2" else SPINE_RUNTIME_41
+        shutil.copy2(runtime_src, proj / runtime_src.name)
+
+        title = wallpaper_title(skin["ship"], skin["name"])
         bg_scale = max(30, min(300, int(base_opts.get("bgScale", 100) or 100)))
         html = render_template(
             "wallpaper_spine.html",
+            SPINE_RUNTIME_FILE=runtime_src.name,
             LAYERS_JSON=json.dumps(layers, ensure_ascii=False),
             SKEL_SETS_JSON=json.dumps(skel_sets, ensure_ascii=False),
             BG_IMAGES_JSON=json.dumps(bg_images, ensure_ascii=False),
             BG_SETS_JSON=json.dumps(bg_sets, ensure_ascii=False),
             PRESETS_JSON=presets_json,
+            LAYOUT_STORAGE_KEY=json.dumps(layout_storage_key(skin, "spine"), ensure_ascii=False),
             BG_SCALE=str(bg_scale),
-            TITLE=f"{skin['ship']} · {skin['name']}",
+            TITLE=title,
             BG_CSS=bg_css_for_skin(
                 skin,
                 base_opts["root"],
@@ -207,22 +239,26 @@ class WallpaperSpineExporter(ExporterPlugin):
                 offset_y=int(base_opts.get("offsetY", 0) or 0),
             ),
             VOICE_JSON=json.dumps(voice_cfg, ensure_ascii=False) if voice_cfg else "null",
+            SFX_JSON=json.dumps(sfx_cfg, ensure_ascii=False) if sfx_cfg else "null",
             VOICE="true" if voice_on else "false",
             INTRO="true" if intro_on else "false",
             INTERACT="true" if interact_on else "false",
             HIDE_DEFAULT_BG="true" if (custom_bg_active and not presets_need_default) else "false",
             HIT_AREAS_JSON=json.dumps(hit_areas, ensure_ascii=False),
             INTERACT_RULES_JSON=json.dumps(interact_rules, ensure_ascii=False),
+            PREFAB_INTERACT_JSON=json.dumps(prefab_interact, ensure_ascii=False) if prefab_interact else "null",
+            SHOW_HIT_AREAS="true" if show_hit_areas else "false",
+            SHOW_INTERACT_PANEL="true" if (show_interact_panel and has_interact_panel) else "false",
             **export_defaults(base_opts),
         )
         (proj / "index.html").write_text(html, encoding="utf-8")
         (proj / "project.json").write_text(
             json.dumps(
                 project_json(
-                    f"{skin['ship']} · {skin['name']}",
-                    scale=options.get("scale", 100),
-                    offset_x=options.get("offsetX", 0),
-                    offset_y=options.get("offsetY", 0),
+                    title,
+                    scale=base_opts.get("scale", 100),
+                    offset_x=base_opts.get("offsetX", 0),
+                    offset_y=base_opts.get("offsetY", 0),
                     # 角色水平/垂直偏移不再生成 WE 控件（用户需求）：预览调好的值
                     # 以内联 CHAR_OFFSET_X/Y 烘进 index.html，WE 侧不可再调
                     alignment=int(base_opts.get("alignment", 0) or 0),
@@ -231,7 +267,10 @@ class WallpaperSpineExporter(ExporterPlugin):
                     voice=voice_on,
                     intro=intro_on,
                     interact=bool(base_opts.get("interact", True)),
+                    interact_panel=show_interact_panel if has_interact_panel else None,
+                    hitareas=show_hit_areas if prefab_interact is not None else None,
                     presets=[p["name"] for p in wp_presets],
+                    spine=True,
                 ),
                 ensure_ascii=False,
                 indent=2,

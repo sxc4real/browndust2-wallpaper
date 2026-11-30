@@ -28,10 +28,10 @@ if not exist "frontend\node_modules\vite\bin\vite.js" (
     )
 )
 
-rem ===== 3) Start backend 8766 + Vite 5173 + window =====
+rem ===== 3) Start backend 8860 + Vite 5180 + window =====
 rem      Closing the app window makes start_dev.py auto-clean backend & Vite.
 rem      Pass --stop to shut the whole stack down manually.
-echo [dev] Starting dev stack (backend 8766 / Vite 5173 / window)...
+echo [dev] Starting dev stack (backend 8860 / Vite 5180 / window)...
 "%PY%" scripts\start_dev.py %*
 set "EXIT=%errorlevel%"
 

@@ -77,8 +77,12 @@
    utf-8 errors=replace）。cue 名 `CharXXXXXX_Int_{Mood}{N}_{variant}`，勿假设 48kHz。
 5. **共享大包永不清理**：`_bundle_paths` 只返回独立小包；`skin_files` 对共享包类型
    只返回提取产物目录。
-6. 碧蓝继承项：预览=导出同步、WE 属性首推跳过、run_tool 进程内加载、
-   验收验产物不验接口、前端 API 只走 VITE_API_BASE。（2026-08 已完成碧蓝遗留清理：
+6. 碧蓝继承项：预览=导出同步、WE 属性首推按布局 localStorage 状态恢复、run_tool 进程内加载、
+   验收验产物不验接口、前端 API 只走 VITE_API_BASE。布局用稳定皮肤身份键写 localStorage：
+   无本地值时首次 WE 推送恢复该壁纸路径保存的布局，已有本地值时首推不覆盖，后续 slider
+   覆盖并保存；三类壁纸均有「调整位置」开关，开启后只允许拖动位置（无滚轮），Spine
+   同时暂停互动并停当前语音。仅 Spine 动态壁纸提供 `targetfps`（默认 60，范围 15~200），
+   模型更新与绘制共用累计真实 delta 的限帧节奏。（2026-08 已完成碧蓝遗留清理：
    live2d 插件/模板/依赖、references/、wiki 同步工具与接口、鼠标追踪链路均已移除。）
 7. **BD2 互动引擎单源**：`templates/shared/bd2-interact.js` 同时被预览（SpinePreview.vue
    静态 import）与壁纸模板（`<script src="bd2-interact.js">`，导出器拷贝）加载——改动必须

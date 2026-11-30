@@ -245,6 +245,8 @@ def main():
                 # 默认背景层 = 组 1（default 动画/首阶段），预览/模板保持既有渲染路径
                 default_bg = bg_sets.get("1") or bg_sets[sorted(bg_sets)[0]]
                 asset["layers"].append({"bg": default_bg})
+            if (d / "interact.json").is_file():
+                asset["interact"] = "interact.json"
             local.append({
                 "ship": info["ship"], "bundle": info["bundle"], "name": info["name"],
                 "type": "spine", "painting": info.get("painting", d.name),

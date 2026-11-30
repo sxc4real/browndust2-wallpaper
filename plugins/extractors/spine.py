@@ -55,13 +55,30 @@ class SpineExtractor(ExtractorPlugin):
                     d = obj.read()
                 except Exception:
                     continue
-                if (getattr(d, "m_Name", "") or "").lower().endswith(".skel"):
-                    folder = c.rsplit("/", 1)[0] if "/" in c else ""
-                    raw_len = len(d.m_Script) if hasattr(d, "m_Script") else 0
-                    skel_folders.setdefault(folder, []).append((d.m_Name, raw_len))
+                nm_raw = getattr(d, "m_Name", "") or ""
+                if not nm_raw.lower().endswith(".skel"):
+                    continue
+                # 按 keywords 预筛：共享大包（datingillust 等）里装全部角色的骨架，
+                # 不先筛会把别的皮肤当成"次要骨架"拒掉（实测：提取 dating22 时
+                # 最大骨架是 dating12，导致本次目标全被拒、目录空壳）。
+                if keys and not any(k in nm_raw.lower() for k in keys):
+                    continue
+                folder = c.rsplit("/", 1)[0] if "/" in c else ""
+                raw_len = len(d.m_Script) if hasattr(d, "m_Script") else 0
+                skel_folders.setdefault(folder, []).append((nm_raw, raw_len))
 
         all_skels = [(nm, ln) for lst in skel_folders.values() for nm, ln in lst]
-        if len(all_skels) > 1:
+        # 合法多骨架（同一皮肤的分卷/阶段骨架）：全部 skel 都在【同一个无目录的 prefab
+        # 容器】里，且骨架干名共同以目录名开头（illust_dating22 → _1/_2）。共享大包
+        # 按关键词提取时就是这种形态——两套骨架都是该皮肤的组成部分，必须全部保留
+        # （预览靠 asset.skel_sets 只渲染当前阶段）。误判成"多骨架冲突"会拒掉
+        # 一半骨架、目录只剩空壳（2026-10 dating22 下载后"不显示"实测）。
+        single_folder = len(skel_folders) == 1 and "" in skel_folders
+        same_family = single_folder and all(
+            nm[: -len(".skel")] == dst.name or nm[: -len(".skel")].startswith(dst.name + "_")
+            for nm, _ in all_skels
+        )
+        if len(all_skels) > 1 and not same_family:
             dst_stem = dst.name
             main = next((nm for nm, _ in all_skels if nm[: -len(".skel")] == dst_stem), None)
             if main is None:
@@ -133,4 +150,10 @@ class SpineExtractor(ExtractorPlugin):
                     result["textures"].append(f"{name}.png")
             except Exception:  # noqa: BLE001
                 continue
+        try:
+            from core.bd2_prefab import extract_dating_interact
+            if extract_dating_interact(env, keywords, dst):
+                result["interact"] = "interact.json"
+        except Exception as e:  # noqa: BLE001
+            print(f"[spine] interact.json 提取跳过: {e}")
         return result

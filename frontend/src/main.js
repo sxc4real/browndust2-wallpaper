@@ -1,14 +1,11 @@
 import { createApp } from 'vue'
-import App from './App.vue'
-import router from './router'
 import './styles.css'
 import './themes/shoujo.css'
 import './themes/cyberpunk.css'
 import './themes/solarpunk.css'
-import { initTheme } from './utils/theme'
 
 // 运行时错误上报（排障用）：转发到后端 /api/log，同时显示在页面顶部
-const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8766'
+const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8860'
 function reportError(label, msg, stack) {
   const text = `${label}: ${msg}\n${stack || ''}`
   try {
@@ -26,5 +23,34 @@ function reportError(label, msg, stack) {
 window.addEventListener('error', (e) => reportError('JS错误', e.message, `${e.filename}:${e.lineno}:${e.colno}`))
 window.addEventListener('unhandledrejection', (e) => reportError('Promise错误', e.reason && e.reason.message ? e.reason.message : e.reason))
 
-createApp(App).use(router).mount('#app')
-initTheme()
+async function migrateLegacyStorage() {
+  try {
+    if (localStorage.getItem('__migrated_5173') === '1') return
+    const ctl = new AbortController()
+    const timer = setTimeout(() => ctl.abort(), 800)
+    const res = await fetch(`${API_BASE}/api/legacy-localstorage`, { signal: ctl.signal })
+    clearTimeout(timer)
+    if (!res.ok) return
+    const payload = await res.json()
+    const items = (payload && payload.items) || {}
+    for (const [k, v] of Object.entries(items)) {
+      const cur = localStorage.getItem(k)
+      if (cur === null || ((k.endsWith('_skin_favs') || k.includes('_wp_presets_')) && (cur === '[]' || !cur) && v && v !== '[]')) {
+        localStorage.setItem(k, String(v))
+      }
+    }
+    localStorage.setItem('__migrated_5173', '1')
+  } catch (e) { /* 离线/旧后端忽略，下次再试 */ }
+}
+
+async function bootstrap() {
+  await migrateLegacyStorage()
+  const [{ default: App }, { default: router }, { initTheme }] = await Promise.all([
+    import('./App.vue'),
+    import('./router'),
+    import('./utils/theme'),
+  ])
+  createApp(App).use(router).mount('#app')
+  initTheme()
+}
+bootstrap()

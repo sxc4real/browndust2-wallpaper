@@ -56,6 +56,7 @@
                 @scale-change="scale = $event"
                 @pan-change="offsetX = $event.x; offsetY = $event.y"
                 @subtitle="l2dSubtitle = $event"
+                @prefab-state="prefabState = $event"
               />
               <div v-else class="preview-placeholder">
                 <div class="preview-halo"></div>
@@ -148,6 +149,22 @@
                 :title="introOn ? '关闭开场动画' : '开启开场动画'"
                 @click="introOn = !introOn"
               >{{ introOn ? '🎬 开场' : '🎬 开场关' }}</span>
+            </div>
+            <div v-if="currentSkin.type === 'spine' && prefabState && (prefabState.stages.length > 1 || prefabState.tools.length > 1)" class="mode-toggle" style="margin-top: 6px; flex-wrap: wrap">
+              <span
+                v-for="s in prefabState.stages"
+                :key="'pvs' + s"
+                class="mode-pill"
+                :class="{ active: prefabState.stage === s }"
+                @click="previewEl?.selectPrefabStage?.(s)"
+              >阶段 {{ s }}</span>
+              <span
+                v-for="t in (prefabState.tools.length > 1 ? prefabState.tools : [])"
+                :key="'pvt' + t.id"
+                class="mode-pill"
+                :class="{ active: prefabState.tool === t.id }"
+                @click="previewEl?.selectPrefabTool?.(t.id)"
+              >◆ {{ t.label }}</span>
             </div>
 
             <div class="panel-title">多骨架分层</div>
@@ -292,6 +309,7 @@ const layersVisible = ref(true)
 const interactionMode = ref(false)
 const l2dSubtitle = ref('')
 const showHitAreas = ref(false)
+const prefabState = ref(null)
 const introOn = ref(true)
 const stageWrapRef = ref(null)
 const stageRef = ref(null)
@@ -329,7 +347,7 @@ const currentSkin = computed(() => ship.value?.skins[currentIndex.value] || null
 //（watch 注册时会立即求值一次 getter，必须放在 currentSkin 定义之后）
 watch(
   () => currentSkin.value && currentSkin.value.key,
-  () => { l2dSubtitle.value = '' },
+  () => { l2dSubtitle.value = ''; prefabState.value = null },
 )
 
 const bgCss = ref('')

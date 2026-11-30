@@ -14,7 +14,7 @@
      （{name}.png、{name}_2.png…，页名 = page.name，与导出器复制进 assets/ 的文件名一致）。
 
  与碧蓝航线 3.8 模板的差异（本模板的前身，仅作沿革记录）：
-   1) 运行时 3.8 → 4.1：<script src="spine-webgl-4.1.js">；
+   1) 运行时 3.8 → 4.1/4.2：按版本注入 spine-webgl-4.1.js / 4.2.js；
    2) Spine 4.1 移除 TextureAtlas 构造器的 pageLoader 参数：改为一律
       new spine.TextureAtlas(atlasText) 后 atlas.pages.forEach(page => page.setTexture(tex))，
       setTexture 会自动应用 atlas 页头的 filter/repeat 设置；
@@ -35,7 +35,7 @@
    - 预乘 alpha 原样上传：UNPACK_PREMULTIPLY_ALPHA_WEBGL=false（BD2_PREMULTIPLY_UPLOAD 开关）；
    - 动画选择/循环/开场（login 入场一次回待机）/点击互动（drag 状态机 + touch 轮换 +
      官方 config_client 规则 + 数字表情叠加）；
-   - wallpaperPropertyListener 属性接入：首推无条件跳过版式（铁律 4），只采纳用户偏好开关；
+   - wallpaperPropertyListener 属性接入：首次推送按存在字段恢复 WE 保存值；鼠标拖动布局恢复时优先 localStorage；
    - 16:9 布局单一事实来源 wallpaper-layout.js（spineCamera + 缩放/偏移/对齐语义）；
    - 取景三层链 computeBounds：背景层取景（横构图护栏 + 面积护栏）→ contentFrame（网格密度）
      → denseAreaFrame（面积过滤）→ 逐层兜底；BD2 立绘普遍竖长构图，无背景层分支时自动
@@ -48,13 +48,102 @@
   #bg-layer { position: fixed; inset: 0; z-index: 0; {{BG_CSS}} }
   #canvas { display: block; width: 100vw; height: 100vh; background: transparent; position: relative; z-index: 1; opacity: 0; transition: opacity .8s; }
   #canvas.ready { opacity: 1; }
+  #bd2-hit-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none; }
+  #bd2-dock-edge { display: none; }
+  #bd2-dock-handle {
+    position: fixed; top: 18px; right: 0; z-index: 19;
+    width: 12px; height: 38px; padding: 0; margin: 0;
+    border-radius: 7px 0 0 7px;
+    border: 1px solid rgba(255, 255, 255, 0.08); border-right: none;
+    background: rgba(16, 12, 22, 0.26); color: rgba(240, 226, 236, 0.55);
+    font: 11px/1 -apple-system, "Microsoft YaHei", sans-serif; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity .18s ease, width .18s ease, background .18s ease, border-color .18s ease;
+  }
+  #bd2-dock-handle.visible { opacity: 0.18; pointer-events: auto; }
+  #bd2-dock-handle.visible:hover {
+    opacity: 0.90; width: 22px; background: rgba(20, 15, 30, 0.86);
+    border-color: rgba(244, 184, 202, 0.35); color: #ffeef4;
+  }
+  #bd2-dock {
+    position: fixed; top: 14px; right: 14px; transform: translateX(12px);
+    min-width: 196px; max-width: 252px; max-height: 75vh; overflow-y: auto; z-index: 19;
+    background: rgba(18, 14, 28, 0.88);
+    border: 1px solid rgba(244, 184, 202, 0.26);
+    box-shadow: 0 10px 28px rgba(4, 2, 10, 0.50);
+    border-radius: 14px; padding: 10px 12px; color: #f2e8f4;
+    font: 12px/1.35 -apple-system, "Microsoft YaHei", sans-serif;
+    opacity: 0; pointer-events: none;
+    transition: transform .20s ease, opacity .20s ease;
+  }
+  #bd2-dock.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+  #bd2-dock .dock-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid rgba(244, 184, 202, 0.14);
+  }
+  #bd2-dock .dock-brand { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #f6dce6; }
+  #bd2-dock .dock-brand b { color: #f5adc4; font-weight: 700; }
+  #bd2-dock .dock-close {
+    width: auto; margin: 0; padding: 1px 7px; border-radius: 7px; font-size: 11px; line-height: 1.2;
+    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2cfd9;
+  }
+  #bd2-dock .dock-title { font-size: 10px; color: #c7b0be; letter-spacing: .08em; margin: 8px 0 4px; font-weight: 600; }
+  #bd2-dock .dock-title:first-child { margin-top: 0; }
+  #bd2-dock .dock-seg {
+    display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: 10px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  #bd2-dock .dock-tools, #bd2-dock .dock-switches { display: flex; flex-wrap: wrap; gap: 5px; }
+  #bd2-dock button {
+    display: inline-flex; align-items: center; gap: 4px; width: 100%; margin: 0;
+    padding: 4px 8px; text-align: left; border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.05); color: #f2e8f4; font: inherit; font-size: 11px; cursor: pointer;
+    transition: border-color .14s ease, background .14s ease;
+  }
+  #bd2-dock .dock-seg button { flex: 1 1 auto; width: auto; justify-content: center; border-color: transparent; background: transparent; }
+  #bd2-dock .dock-tools button, #bd2-dock .dock-switches button { width: auto; }
+  #bd2-dock button:hover { background: rgba(244, 178, 198, 0.14); border-color: rgba(244, 178, 198, 0.50); }
+  #bd2-dock button.active {
+    background: linear-gradient(135deg, #f5adc4, #cf7ff6); border-color: transparent;
+    color: #190b1d; font-weight: 700;
+  }
+  #bd2-dock .dock-tools button.active {
+    background: linear-gradient(135deg, #ffd088, #ff8ba8); color: #210e09;
+  }
+  #bd2-dock .dock-switches button.active {
+    background: rgba(244, 178, 198, 0.24); border-color: rgba(244, 178, 198, 0.52);
+    color: #fff2f6; font-weight: 600;
+  }
+  #bd2-dock .dock-gauge { display: flex; align-items: center; gap: 7px; margin-top: 5px; color: #f7dce8; font-size: 11px; font-variant-numeric: tabular-nums; }
+  #bd2-dock .dock-track {
+    flex: 1; height: 6px; border-radius: 999px; background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.12); overflow: hidden;
+  }
+  #bd2-dock .dock-fill {
+    height: 100%; border-radius: inherit;
+    background: linear-gradient(90deg, #b87aff, #f274b8, #ffc27a); transition: width .16s ease;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #bd2-dock, #bd2-dock-handle, #bd2-dock button, #bd2-dock .dock-fill { transition: none; }
+  }
+  @media (forced-colors: active) {
+    #bd2-dock, #bd2-dock-handle { background: Canvas; border-color: Highlight; color: CanvasText; }
+    #bd2-dock button { background: Canvas; color: ButtonText; border: 1px solid ButtonText; }
+    #bd2-dock button.active { background: Highlight; color: HighlightText; }
+  }
 </style>
 </head>
 <body>
 <div id="bg-layer"></div>
 <canvas id="canvas"></canvas>
-<!-- Spine 4.1 运行时：随壁纸项目一起导出（离线可用，不依赖 CDN）。 -->
-<script src="spine-webgl-4.1.js"></script>
+<canvas id="bd2-hit-layer"></canvas>
+<div id="bd2-dock-edge"></div>
+<button id="bd2-dock-handle" type="button" title="展开互动控制台" aria-label="展开互动控制台">‹</button>
+<div id="bd2-dock"></div>
+<!-- Spine 运行时：按 skel 头版本号自动匹配 4.1 或 4.2（随壁纸项目一起导出，离线可用） -->
+<script src="{{SPINE_RUNTIME_FILE}}"></script>
 <script src="wallpaper-layout.js"></script>
 <script src="bd2-interact.js"></script>
 <script>
@@ -83,10 +172,15 @@ var CHAR_ROTATION = {{CHAR_ROTATION}}; // 人物旋转（度，正=顺时针）�
 var ALIGNMENT = "{{ALIGNMENT}}"; // center / left-top / right-top / left-bottom / right-bottom
 var ANIMATION = {{ANIMATION}};  // 导出的初始动画名（空则按 idle/normal 自动选择）
 var VOICE_JSON = {{VOICE_JSON}}; // 互动语音配置 {dir,pick,mains}；null=无语音
+var SFX_JSON = {{SFX_JSON}};     // 动作音效配置 {pools,custom}；null=无音效
 var VOICE_ON = {{VOICE}};       // 互动语音开关（false=壁纸不播语音）
 var INTRO_ON = {{INTRO}};       // 开场动画开关（false=不播 login 入场直接待机）
 var INTERACT_ON = {{INTERACT}}; // 互动开关（false=点击/拖拽不触发动画反应）
+var PREFAB_INTERACT = {{PREFAB_INTERACT_JSON}}; // BD2 Prefab 真实热区与规则（null=非约会皮肤）
+var SHOW_HIT_AREAS = {{SHOW_HIT_AREAS}}; // 是否默认显示热区提示框
+var SHOW_INTERACT_PANEL = {{SHOW_INTERACT_PANEL}}; // WE「互动面板」开关默认值
 var HIT_AREAS = {{HIT_AREAS_JSON}}; // 碧蓝互动区域数据（BD2 恒为 []，模板接口兼容保留）
+var LAYOUT_STORAGE_KEY = {{LAYOUT_STORAGE_KEY}};
 
 // ===== BD2 贴图 alpha 上传开关（实测：BD2 贴图是直通 alpha，必须 true）=====
 // true：BD2 贴图 RGB 未预乘 A（直通 alpha），texImage2D 时由浏览器预乘，
@@ -100,6 +194,7 @@ var canvas = document.getElementById("canvas");
 var gl = null, renderer = null;
 var skeletons = [], pending = new Array(LAYERS.length);
 var loadedCount = 0, lastFrame = 0;
+var fpsLimit = 60, fpsCarry = 0, renderElapsed = 0;
 var boundsCache = null;
 var charCenterCache = null; // 人物层并集包围盒中心（旋转支点基础值，随 boundsCache 失效）
 
@@ -135,6 +230,32 @@ var bgImagesReady = false;
 var bgTexCache = null;  // 背景图 GL 纹理缓存
 var bgSetImgs = [];     // 阶段背景组 [{set, img}]（BG_SETS）；空 = 旧单背景路径
 var bgCacheKey = null;  // 当前绘制背景的标识，避免同帧重复建纹理
+var layoutControl = WallpaperLayout.layoutController(canvas, {
+  scale: SCALE,
+  offsetX: OFFSET_X,
+  offsetY: OFFSET_Y,
+  alignment: ALIGNMENT,
+  storageKey: LAYOUT_STORAGE_KEY,
+  onChange: function (state) {
+    SCALE = state.scale;
+    OFFSET_X = state.offsetX;
+    OFFSET_Y = state.offsetY;
+    ALIGNMENT = state.alignment;
+    if (skeletons.length) applyLayout();
+  },
+  onModeChange: function (on) {
+    dragging = false;
+    // 调整位置时布局控制器独占输入：暂停 BD2 互动并立即停止当前语音；
+    // 关闭后无需改 interactOn，下一次点击自然恢复原互动偏好。
+    if (on && _voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
+    if (on && _sfxAudio) { _sfxAudio.pause(); _sfxAudio = null; }
+    if (typeof syncDockSwitches === "function") syncDockSwitches();
+  }
+});
+SCALE = layoutControl.state.scale;
+OFFSET_X = layoutControl.state.offsetX;
+OFFSET_Y = layoutControl.state.offsetY;
+ALIGNMENT = layoutControl.state.alignment;
 
 function currentAnimName() {
   for (var i = 0; i < skeletons.length; i++) {
@@ -162,7 +283,8 @@ function bestSkin(data) {
     var skel = new spine.Skeleton(data);
     skel.setSkin(sk);
     skel.setSlotsToSetupPose();
-    skel.updateWorldTransform();
+    if (spine.Physics) skel.updateWorldTransform(spine.Physics.update);
+    else skel.updateWorldTransform();
     for (var s2 = 0; s2 < skel.slots.length; s2++) {
       var slot = skel.slots[s2], att = slot.getAttachment();
       if (!att) continue;
@@ -200,6 +322,12 @@ function loadLayer(idx) {
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
       var data = new spine.SkeletonBinary(loader).readSkeletonData(bytes);
       var skeleton = new spine.Skeleton(data);
+      if (spine.Physics) {
+        var _origUwt = skeleton.updateWorldTransform;
+        skeleton.updateWorldTransform = function (physics) {
+          return _origUwt.call(this, physics === undefined ? spine.Physics.update : physics);
+        };
+      }
       skeleton.setSkin(bestSkin(data));
       skeleton.setSlotsToSetupPose();
       skeleton.updateWorldTransform();
@@ -293,9 +421,16 @@ function drawBgImage(img) {
   var cx = (bounds.minX + bounds.maxX) / 2;
   var cy = (bounds.minY + bounds.maxY) / 2;
   var bgOff = WallpaperLayout.charOffsetWorld(BG_OFFSET_X, BG_OFFSET_Y, canvas.clientWidth, canvas.clientHeight, renderer.camera.zoom || 1);
-  renderer.batcher.setBlendMode(gl.SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  function setBatchBlend(pma) {
+    if (spine.Physics && spine.BlendMode) {
+      renderer.batcher.setBlendMode(spine.BlendMode.Normal, !!pma);
+    } else {
+      renderer.batcher.setBlendMode(pma ? gl.ONE : gl.SRC_ALPHA, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    }
+  }
+  setBatchBlend(false);
   renderer.drawTexture(bgTexCache, cx - w / 2 + bgOff.x, cy - h / 2 + bgOff.y, w, h);
-  renderer.batcher.setBlendMode(gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  setBatchBlend(true);
 }
 
 function pickAnim(sd) {
@@ -343,9 +478,13 @@ function playAnim(name) {
       }
       l.state.setAnimation(1, shared, false);
     } else {
-      // 常规动作：替换 track 0，循环播放；同时清掉 track 1 的表情残留
+      // 常规动作：清掉 track 1 叠加残余并复位插槽后切入目标动画，防止跨阶段/跨动画残留附件重影
       l.state.clearTrack(1);
+      l.skeleton.setSlotsToSetupPose();
       l.state.setAnimation(0, shared, true);
+      l.state.update(0);
+      l.state.apply(l.skeleton);
+      l.skeleton.updateWorldTransform();
     }
   });
 }
@@ -362,26 +501,27 @@ function isBgLayer(l) {
 // 插槽级背景面板过滤：约会/演出皮肤骨架内嵌的全屏背景网格/黑边面板
 //（BK / B_BG_* / bg_* / BG_*）不参与取景，但正常渲染。
 function isBgPanelSlot(slot) {
-  var nm = (((slot.data && slot.data.name) || '') + '').toLowerCase().trim();
-  return nm === 'bk' || nm === 'bg' || nm.indexOf('b_bg') === 0 || nm.indexOf('bg_') === 0 || nm.indexOf('bg-') === 0;
+  var nm = (((slot.data && slot.data.name) || '') + '').toLowerCase().trim().replace(/^id\d+_/, '');
+  return nm === 'bk' || nm === 'bg' || nm.indexOf('b_bg') === 0 || nm.indexOf('bg_') === 0 || nm.indexOf('bg-') === 0 || nm.indexOf('bg ') === 0 || nm.indexOf('bg(') === 0;
 }
 
 // 「画幅遮罩」插槽：约会皮骨架里贴在场景四周/外圈的巨型暗色面板（游戏用于
 // 不同宽高比的画幅外遮盖），如 FR 边框（dating15/11）、BK2/3/4 三块围板
 //（dating13）、black1-4 四侧板（dating9）、black glow side_re*（dating19）、
-// hit_cut_BG1-5（dating21）。它们把取景包围盒撑到场景的 4~14 倍，角色被挤小、
+// hit_cut_BG1-5（dating21）、ID2_BG_front*（dating22）。它们把取景包围盒撑到场景的 4~14 倍，角色被挤小、
 // 画面只剩黑边框。判定 = 名字命中 + 面积 ≥ 全部附件面积中位数 8 倍（双门槛，
 // 避免误伤 black_wings_l/r 翅膀、blackdress_N 裙等同名身体部件）。
 // 命中者不参与取景（layerBounds/contentFrame/denseAreaFrame 跳过），照常渲染
 // ——相机收进场景后它们在视野外，不会入画。
 function isMaskSlotName(nm) {
-  nm = (nm + '').toLowerCase().trim();
+  nm = (nm + '').toLowerCase().trim().replace(/^id\d+_/, '');
   if (nm === 'fr' || /^fr\s*\(\d+\)$/.test(nm)) return true; // FR / fr (1013) 画幅边框
   if (nm.indexOf('bk') === 0) return true;                   // BK / BK4 / BK _type2 围板
   if (nm === 'black' || /^black\d/.test(nm)) return true;    // black / black2-4 侧板
   if (nm === 'black_all' || nm === 'black_blur') return true;
   if (nm.indexOf('black glow') === 0) return true;           // black glow side_re* 侧板
   if (nm.indexOf('hit_cut_bg') === 0) return true;           // hit_cut_BG1-5 四侧板
+  if (nm.indexOf('bg_front') === 0) return true;             // ID2_BG_front* 四侧围板
   return false;
 }
 
@@ -506,9 +646,16 @@ function syncActivePhase(animName) {
   var owner = _skelLayerOfAnim(animName);
   if (!owner || !owner._phase || owner._phase === _activePhase) return;
   _activePhase = owner._phase;
+  if (owner.skeleton && owner.state) {
+    owner.state.update(0);
+    owner.state.apply(owner.skeleton);
+    owner.skeleton.updateWorldTransform();
+  }
+  markMaskSlots();
   boundsCache = charCenterCache = null; // 新场景重新取景
   applyCharacterFit();
   computeBounds();
+  applyLayout();
 }
 
 function buildScene() {
@@ -884,18 +1031,30 @@ function applyLayout() {
 }
 
 function render() {
+  // rAF 始终续排；目标帧率只跳过绘制，模型更新使用累计的真实 delta，避免低帧率变慢。
+  requestAnimationFrame(render);
+  var now = performance.now() / 1000;
+  var elapsed = Math.min(0.1, Math.max(0, now - lastFrame));
+  lastFrame = now;
+  renderElapsed += elapsed;
+  fpsCarry += elapsed;
+  var interval = 1 / fpsLimit;
+  var tol = Math.min(0.0012, interval * 0.12);
+  if (fpsCarry + tol < interval) return;
+  fpsCarry = Math.max(0, fpsCarry - interval);
+  if (fpsCarry >= interval) fpsCarry %= interval;
+  var delta = Math.min(1, renderElapsed);
+  renderElapsed = 0;
   // 防呆：任何一帧抛错都不能断掉 rAF 链（否则壁纸画面静默定格）。
   // 某层动画/绘制异常只跳过该层并记录，整帧循环继续。
   try {
-    var now = performance.now() / 1000;
-    var delta = Math.min(0.1, now - lastFrame);
-    lastFrame = now;
     if (canvas.width !== canvas.clientWidth || canvas.height !== canvas.clientHeight) {
       canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
       gl.viewport(0, 0, canvas.width, canvas.height);
       renderer.camera.setViewport(canvas.width, canvas.height);
       applyLayout();
     }
+    if (_prefabCtrl && _prefabCtrl.flushPending) _prefabCtrl.flushPending();
     // 角色独立偏移（世界坐标）：只移动骨架，背景保持不动
     var _charOff = WallpaperLayout.charOffsetWorld(CHAR_OFFSET_X, CHAR_OFFSET_Y, canvas.clientWidth, canvas.clientHeight, renderer.camera.zoom);
     skeletons.forEach(function (l) {
@@ -947,11 +1106,19 @@ function render() {
       renderer.drawSkeleton(om.skeleton, true);
     }
     renderer.end();
-    // BD2 互动调试层已随分区命中一起移除（顺序播放不需要区域显示）
+    if (hitAreasRuntimeOn && _prefabCtrl) syncHitAreasOverlay();
   } catch (e) {
     console.error("[spine] 渲染帧异常: " + (e && e.message || e));
   }
-  requestAnimationFrame(render);
+}
+
+// 目标帧率由 WE 当前壁纸属性控制，15~200；切换时清空累计避免突跳。
+function applyFpsLimit(value) {
+  var fps = Number(value);
+  fpsLimit = isFinite(fps) ? Math.min(200, Math.max(15, fps)) : 60;
+  fpsCarry = 0;
+  renderElapsed = 0;
+  lastFrame = performance.now() / 1000;
 }
 
 // WE 加载时会先推送一次“全部属性”（含 config.json 里按路径存的历史覆盖值）。
@@ -960,7 +1127,7 @@ function render() {
 // 每个预设 = 动画 + 背景 + 构图：一次性应用版式变量 + CSS 背景层 + 播放动画。
 // auto 预设走 WebGL 官方背景（HIDE_DEFAULT_BG=false，随动画切 bg 组），
 // image/solid/monet 等预设走 CSS 背景（hideDefaultBg=true）。
-function applyPreset(name) {
+function applyPreset(name, keepStoredLayout) {
   if (!PRESETS.length) return;
   var p = null;
   if (typeof name === "number") p = PRESETS[name] || null; // 旧版 WE combo 推下标
@@ -970,7 +1137,15 @@ function applyPreset(name) {
     }
   }
   if (!p) p = PRESETS[0];
-  SCALE = p.scale; OFFSET_X = p.offsetX; OFFSET_Y = p.offsetY;
+  if (!keepStoredLayout) {
+    layoutControl.state.scale = WallpaperLayout.clampScale(p.scale);
+    layoutControl.state.offsetX = WallpaperLayout.clampOffset(p.offsetX);
+    layoutControl.state.offsetY = WallpaperLayout.clampOffset(p.offsetY);
+    SCALE = layoutControl.state.scale;
+    OFFSET_X = layoutControl.state.offsetX;
+    OFFSET_Y = layoutControl.state.offsetY;
+    layoutControl.save();
+  }
   CHAR_OFFSET_X = p.charOffsetX; CHAR_OFFSET_Y = p.charOffsetY;
   CHAR_ROTATION = p.rotation;
   BG_SCALE = p.bgScale; BG_OFFSET_X = p.bgOffsetX; BG_OFFSET_Y = p.bgOffsetY;
@@ -981,62 +1156,38 @@ function applyPreset(name) {
   if (skeletons.length) applyLayout();
 }
 
-// — 版式（SCALE/OFFSET/ALIGNMENT）一律跳过，以导出内联值为准（保证预览=导出一致）；
-// — 用户偏好开关（语音/开场/互动/显示交互区域）首推时采纳并实时切换；
-// — 动画切换：若 WE 里保存过用户选择则恢复它，否则保持导出默认动画。
-var _initialPropsApplied = false;
+// WE 首推恢复规则由 layoutController 统一处理：无本地布局时采纳首推；已有本地布局时
+// 首推不覆盖。后续 slider/对齐变更覆盖并保存。偏好开关与 targetfps 每次都照常采纳。
 window.wallpaperPropertyListener = {
   applyUserProperties: function (properties) {
     try {
-      if (!_initialPropsApplied) {
-        _initialPropsApplied = true;
-        // 首推：版式跳过（保持 SCALE/OFFSET/ALIGNMENT 导出内联值）；用户偏好采纳 + 动画恢复
-        if (properties.voice) {
-          voiceRuntimeOn = properties.voice.value === true || properties.voice.value === 1;
-          if (!voiceRuntimeOn && _voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
-        }
-        if (properties.playintro) INTRO_ON = properties.playintro.value === true || properties.playintro.value === 1;
-        if (properties.interact) interactOn = properties.interact.value === true || properties.interact.value === 1;
-        if (properties.showhitareas) {
-          hitAreasRuntimeOn = properties.showhitareas.value === true || properties.showhitareas.value === 1;
-          syncHitAreasOverlay();
-        }
-        // 多预设：WE 里保存过的预设选择优先于导出默认（首个预设）
-        if (PRESETS.length && properties.preset) applyPreset(properties.preset.value);
-        if (skeletons.length) applyLayout();
-        return;
-      }
-      if (properties.scalectrl) SCALE = properties.scalecttrl.value;
-      if (properties.offsetx) OFFSET_X = properties.offsetx.value;
-      if (properties.offsety) OFFSET_Y = properties.offsety.value;
-      // 多预设：切换 = 一键应用该预设的动画 + 背景 + 构图（覆盖版式变量后直接
-      // 返回；WE 每次只推变更属性，与滑块推送互不叠加）
+      if (properties.targetfps) applyFpsLimit(properties.targetfps.value);
+      var layoutResult = layoutControl.applyUserProperties(properties) || {};
+      // 多预设：用户切换时同步 controller state 并保存；若首推遇到已有本地布局，
+      // 只恢复预设的动画/背景/人物层参数，不用预设版式覆盖本地拖动位置。
       if (PRESETS.length && properties.preset) {
-        applyPreset(properties.preset.value);
-        return;
+        applyPreset(properties.preset.value, !!(layoutResult.skippedLayout || (layoutControl.restored() && layoutResult.firstManagedPush)));
       }
-      // 角色水平/垂直偏移的 WE 控件已移除（用户需求）：CHAR_OFFSET_X/Y 保持导出内联值
-      // WE combo 推送 value：新版为字符串（对齐名），旧版为下标（数字），都兼容
-      if (properties.alignment) {
-        var av = properties.alignment.value;
-        if (typeof av === "number") ALIGNMENT = WallpaperLayout.ALIGN_ORDER[av] || ALIGNMENT;
-        else if (typeof av === "string") ALIGNMENT = av;
-      }
-      // ===== WE 面板开关实时切换（与 L2D 一致）=====
       // 互动语音：关→停当前语音并不再播放
       if (properties.voice) {
         voiceRuntimeOn = properties.voice.value === true || properties.voice.value === 1;
         if (!voiceRuntimeOn && _voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
       }
-      // 开场动画：切回 normal 待机后是否重播 login 由下一次加载决定，运行时不打断
+      // 开场动画：运行时不打断当前动画，下次加载按保存偏好决定是否播放
       if (properties.playintro) INTRO_ON = properties.playintro.value === true || properties.playintro.value === 1;
-      // 互动：关→点击不再触发互动动画
+      // 互动：调整位置模式仍由 layoutController 独占指针输入；关闭后恢复此偏好
       if (properties.interact) interactOn = properties.interact.value === true || properties.interact.value === 1;
-      // BD2 互动区域调试层：实时显隐
       if (properties.showhitareas) {
         hitAreasRuntimeOn = properties.showhitareas.value === true || properties.showhitareas.value === 1;
         syncHitAreasOverlay();
       }
+      if (properties.showinteractpanel) {
+        var nextPin = properties.showinteractpanel.value === true || properties.showinteractpanel.value === 1;
+        if (!interactPanelPinned && nextPin) setDockCollapsed(false);
+        interactPanelPinned = nextPin;
+        syncDockOpen(interactPanelPinned);
+      }
+      if (typeof syncDockSwitches === "function") syncDockSwitches();
       if (skeletons.length) applyLayout();
     } catch (e) {}
   }
@@ -1184,9 +1335,12 @@ function enterInteract(state) {
   }
 }
 function onInteractComplete(entry) {
-  if (!entry || entry.trackIndex !== 0) return;
-  if (entry.loop) return; // 循环动画每圈 complete 不处理（ex/normal 由 spine 自动续圈）
+  if (!entry || entry.loop) return; // 循环动画每圈 complete 不处理（ex/normal 由 spine 自动续圈）
   var name = entry.animation ? entry.animation.name : "";
+  if (_prefabCtrl && name && (entry.trackIndex === 0 || entry.trackIndex === 1)) {
+    if (_prefabCtrl.onComplete(entry.trackIndex, name)) return;
+  }
+  if (entry.trackIndex !== 0) return;
   // BD2 mix/motion 整段演出播完 → 链式续播或平滑淡入待机循环
   if (_bd2FullPlaying && /^(mix\d+_|motion\d)/.test(name)) {
     _bd2FullPlaying = false;
@@ -1348,21 +1502,44 @@ function spinePlayCue(cue) {
   } catch (e) { /* 无语音不影响互动 */ }
 }
 
+var _sfxAudio = null;
+var _bd2SfxAt = 0;
+function spinePlaySfx(clip) {
+  if (!VOICE_ON || !SFX_JSON || !clip) return;
+  if (!voiceRuntimeOn) return;
+  try {
+    if (_sfxAudio) { _sfxAudio.pause(); _sfxAudio = null; }
+    var a = new Audio("assets/sfx/" + clip + ".wav");
+    a.volume = 0.72;
+    a.play().catch(function () { if (_sfxAudio === a) _sfxAudio = null; });
+    _sfxAudio = a;
+  } catch (e) { /* 无音效不影响互动 */ }
+}
+
 
 // ===== WE 面板开关运行时状态（初始值 = 导出时的选项）=====
 var voiceRuntimeOn = VOICE_ON;   // 互动语音（面板开关实时切换）
 var interactOn = INTERACT_ON;    // 互动（点击/拖拽触发动画反应）
-var hitAreasRuntimeOn = false;   // BD2 互动区域调试层已移除（顺序播放无需分区显示）
+var hitAreasRuntimeOn = !!SHOW_HIT_AREAS; // 显示互动区域框（WE showhitareas 属性实时切换）
+var interactPanelPinned = !!SHOW_INTERACT_PANEL; // 互动控制台常驻开关（WE showinteractpanel 控件切换）
 
 // ===== BD2 互动（单源引擎 bd2-interact.js，与预览端同一份代码） =====
-// 点击任意位置即触发：face 皮肤叠加 _faceN 表情；mix 皮肤沿官方顺序序列推进
-// （mixN 步进回 idleN，章末 motion 桥切 idleN+1）+ Int_{Mood} 情绪轮换语音 + 粒子特效。
+// 有 PREFAB_INTERACT 时走官方 Prefab 分部位热区 + 道具/阶段/长按/拖拽/陀螺仪；
+// 否则回退到启发式互动引擎（face / motion / 顺序 mix）。
 var _bd2Profile = null;      // detect(animations) 结果
 var _bd2MotionCdUntil = 0;   // 整身动作冷却（motion/mix）
 var _bd2VoiceAt = 0;         // 语音节流
-var _bd2Overlay = null;      // 兼容占位（历史 WE 项目可能推送 showhitareas 属性）
 var _bd2FullPlaying = false; // mix/motion 整段演出播放中（complete 回待机）
 var _bd2ChainNext = null;    // 链式续播目标（演出实测 chainNext；null=播完回待机）
+var _prefabCtrl = null;      // BD2Interact.createPrefabController 实例
+var _prefabPointerActive = false;
+var _prefabState = null;
+var _hitLayer = document.getElementById("bd2-hit-layer");
+var _hitCleared = true;
+var _dockEl = document.getElementById("bd2-dock");
+var _dockEdge = document.getElementById("bd2-dock-edge");
+var _dockHandle = document.getElementById("bd2-dock-handle");
+var _dockHideTimer = null;
 
 function _bd2Ready() {
   if (!_bd2Profile) {
@@ -1485,6 +1662,13 @@ function bd2HandleTap(e) {
     }
     if (cue) { spinePlayCue(cue); _bd2VoiceAt = now; }
   }
+  if (VOICE_ON && SFX_JSON && voiceRuntimeOn && now - _bd2SfxAt > 140) {
+    var zn = react.zone && react.zone.name;
+    var scats = (zn === "leg" || zn === "skirt") ? ["cloth_soft", "cloth_short"] : ["cloth_soft", "wobble"];
+    var sclip = null;
+    try { sclip = BD2Interact.sfxForPool(SFX_JSON, scats, react.anim); } catch (err) {}
+    if (sclip) { spinePlaySfx(sclip); _bd2SfxAt = now; }
+  }
   // 点击特效：直接在鼠标落点（CSS 像素，相对 canvas）绽放
   var rect = canvas.getBoundingClientRect();
   var fxX = e.clientX - rect.left;
@@ -1494,22 +1678,370 @@ function bd2HandleTap(e) {
   return true;
 }
 
-// 兼容占位：历史 WE 项目/属性面板可能推送 showhitareas，这里保持空实现
-function syncHitAreasOverlay() {}
+function _boxToScreen(box, cw, ch) {
+  var cam = renderer.camera;
+  var z = cam.zoom || 1;
+  var sx1 = (box.minX - cam.position.x) / z + cw / 2;
+  var sx2 = (box.maxX - cam.position.x) / z + cw / 2;
+  var sy1 = ch / 2 - (box.maxY - cam.position.y) / z;
+  var sy2 = ch / 2 - (box.minY - cam.position.y) / z;
+  var left = Math.min(sx1, sx2), top = Math.min(sy1, sy2);
+  var style = {
+    left: left + "px",
+    top: top + "px",
+    width: Math.abs(sx2 - sx1) + "px",
+    height: Math.abs(sy2 - sy1) + "px"
+  };
+  if (CHAR_ROTATION) {
+    var piv = charPivot();
+    var pxs = (piv.x - cam.position.x) / z + cw / 2;
+    var pys = ch / 2 - (piv.y - cam.position.y) / z;
+    style.transform = "rotate(" + CHAR_ROTATION + "deg)";
+    style.transformOrigin = (pxs - left) + "px " + (pys - top) + "px";
+  }
+  return { style: style, world: box };
+}
+
+var _hitCtx = (_hitLayer && typeof _hitLayer.getContext === "function") ? _hitLayer.getContext("2d") : null;
+function syncHitAreasOverlay() {
+  if (!_hitLayer || !_hitCtx) return;
+  if (!hitAreasRuntimeOn || !_prefabCtrl || !renderer) {
+    if (!_hitCleared) {
+      _hitCtx.clearRect(0, 0, _hitLayer.width || 0, _hitLayer.height || 0);
+      _hitCleared = true;
+    }
+    return;
+  }
+  var cw = canvas.clientWidth || 0, ch = canvas.clientHeight || 0;
+  if (!cw || !ch) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var pw = Math.round(cw * dpr), ph = Math.round(ch * dpr);
+  if (_hitLayer.width !== pw || _hitLayer.height !== ph) {
+    _hitLayer.width = pw;
+    _hitLayer.height = ph;
+  }
+  var ctx = _hitCtx;
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, cw, ch);
+  var items = _prefabCtrl.getOverlayItems(_boxToScreen, cw, ch);
+  _hitCleared = items.length === 0;
+  if (!items.length) return;
+  ctx.font = '600 11px -apple-system, "Microsoft YaHei", sans-serif';
+  ctx.textBaseline = "middle";
+  for (var i = 0; i < items.length; i++) {
+    var it = items[i], st = it.style || {};
+    var x = parseFloat(st.left) || 0, y = parseFloat(st.top) || 0;
+    var w = parseFloat(st.width) || 0, h = parseFloat(st.height) || 0;
+    if (w <= 1 || h <= 1) continue;
+    var kcls = it.subKind || it.kind;
+    var rgb = kcls === "drag" ? "255,182,108" : (kcls === "longpress" ? "116,240,212" : (kcls === "gyro" ? "202,168,255" : "244,178,198"));
+    var ink = kcls === "drag" ? "#fff2dc" : (kcls === "longpress" ? "#e2fff8" : (kcls === "gyro" ? "#f1e8ff" : "#ffeef4"));
+    ctx.save();
+    if (CHAR_ROTATION && st.transformOrigin) {
+      var pts = st.transformOrigin.split(" ");
+      var ox = x + (parseFloat(pts[0]) || 0), oy = y + (parseFloat(pts[1]) || 0);
+      ctx.translate(ox, oy);
+      ctx.rotate(CHAR_ROTATION * Math.PI / 180);
+      ctx.translate(-ox, -oy);
+    }
+    var r = it.shape === 1 ? Math.min(w, h) / 2 : Math.min(14, w / 2, h / 2);
+    ctx.beginPath();
+    if (it.shape === 1) {
+      ctx.ellipse(x + w / 2, y + h / 2, w / 2, h / 2, 0, 0, Math.PI * 2);
+    } else if (ctx.roundRect) {
+      ctx.roundRect(x, y, w, h, r);
+    } else {
+      ctx.rect(x, y, w, h);
+    }
+    ctx.fillStyle = "rgba(" + rgb + ", 0.10)";
+    ctx.fill();
+    if (kcls === "gyro") ctx.setLineDash([4, 3]);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = "rgba(" + rgb + ", 0.72)";
+    ctx.stroke();
+    ctx.setLineDash([]);
+    var txt = (it.glyph ? it.glyph + " " : "") + it.label;
+    var tw = ctx.measureText(txt).width;
+    var pillW = Math.min(w - 6, tw + 16), pillH = 20;
+    if (pillW > 16) {
+      var px = x + (w - pillW) / 2, py = y + (h - pillH) / 2;
+      ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(px, py, pillW, pillH, 10);
+      else ctx.rect(px, py, pillW, pillH);
+      ctx.fillStyle = "rgba(16, 11, 22, 0.84)";
+      ctx.fill();
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(" + rgb + ", 0.52)";
+      ctx.stroke();
+      ctx.fillStyle = ink;
+      ctx.textAlign = "center";
+      ctx.fillText(txt, x + w / 2, y + h / 2 + 0.5, pillW - 10);
+    }
+    ctx.restore();
+  }
+}
+
+var _dockCollapsedKey = (LAYOUT_STORAGE_KEY ? LAYOUT_STORAGE_KEY + ":dockCollapsed" : "");
+var _dockCollapsed = false;
+try {
+  if (_dockCollapsedKey && window.localStorage) {
+    _dockCollapsed = window.localStorage.getItem(_dockCollapsedKey) === "1";
+  }
+} catch (e) {}
+var _dockSwitchBtns = {};
+
+function setDockCollapsed(collapsed) {
+  _dockCollapsed = !!collapsed;
+  try {
+    if (_dockCollapsedKey && window.localStorage) {
+      window.localStorage.setItem(_dockCollapsedKey, _dockCollapsed ? "1" : "0");
+    }
+  } catch (e) {}
+  syncDockOpen();
+}
+
+function hasDockControls(st) {
+  return !!(
+    (st && (st.stages.length > 1 || st.tools.length > 1 || st.gauge)) ||
+    (VOICE_ON && (VOICE_JSON || SFX_JSON)) ||
+    INTERACT_ON ||
+    _prefabCtrl ||
+    layoutControl
+  );
+}
+
+function syncDockSwitches() {
+  if (_dockSwitchBtns.voice) _dockSwitchBtns.voice.classList.toggle("active", !!voiceRuntimeOn);
+  if (_dockSwitchBtns.interact) _dockSwitchBtns.interact.classList.toggle("active", !!interactOn);
+  if (_dockSwitchBtns.hitareas) _dockSwitchBtns.hitareas.classList.toggle("active", !!hitAreasRuntimeOn);
+  if (_dockSwitchBtns.adjust) _dockSwitchBtns.adjust.classList.toggle("active", !!(layoutControl && layoutControl.state && layoutControl.state.adjustSize));
+}
+
+function syncDockOpen(forceEnabled) {
+  if (!_dockEl || !_dockEl.classList) return;
+  var enabled = (typeof forceEnabled === "boolean" ? forceEnabled : interactPanelPinned) && hasDockControls(_prefabState);
+  _dockEl.classList.toggle("open", Boolean(enabled && !_dockCollapsed));
+  if (_dockHandle && _dockHandle.classList) {
+    _dockHandle.classList.toggle("visible", Boolean(enabled && _dockCollapsed));
+  }
+}
+
+function renderDockUI(st) {
+  _prefabState = st || null;
+  if (!_dockEl || typeof _dockEl.appendChild !== "function") return;
+  var show = hasDockControls(_prefabState);
+  if (!show) {
+    if (_dockEl.classList) _dockEl.classList.remove("open");
+    if (_dockHandle && _dockHandle.classList) _dockHandle.classList.remove("visible");
+    _dockEl.innerHTML = "";
+    _dockSwitchBtns = {};
+    return;
+  }
+  _dockEl.innerHTML = "";
+  _dockSwitchBtns = {};
+  var head = document.createElement("div");
+  head.className = "dock-head";
+  var brand = document.createElement("span");
+  brand.className = "dock-brand";
+  brand.innerHTML = "<b>✦</b> 互动控制台";
+  var minBtn = document.createElement("button");
+  minBtn.type = "button";
+  minBtn.className = "dock-close";
+  minBtn.title = "贴边隐藏";
+  minBtn.textContent = "－";
+  minBtn.onclick = function () { setDockCollapsed(true); };
+  head.appendChild(brand);
+  head.appendChild(minBtn);
+  _dockEl.appendChild(head);
+  if (st && st.stages && st.stages.length > 1) {
+    var ts = document.createElement("div");
+    ts.className = "dock-title"; ts.textContent = "阶段 (" + st.stage + "/" + st.stages.length + ")";
+    _dockEl.appendChild(ts);
+    var seg = document.createElement("div");
+    seg.className = "dock-seg";
+    st.stages.forEach(function (sid) {
+      var b = document.createElement("button");
+      b.textContent = "阶段 " + sid;
+      if (st.stage === sid) b.className = "active";
+      b.onclick = function () { if (_prefabCtrl) _prefabCtrl.setStage(sid); };
+      seg.appendChild(b);
+    });
+    _dockEl.appendChild(seg);
+  }
+  if (st && st.tools && st.tools.length > 1) {
+    var tt = document.createElement("div");
+    tt.className = "dock-title"; tt.textContent = "道具";
+    _dockEl.appendChild(tt);
+    var toolsBox = document.createElement("div");
+    toolsBox.className = "dock-tools";
+    st.tools.forEach(function (tool) {
+      var b = document.createElement("button");
+      b.textContent = "◆ " + tool.label;
+      if (st.tool === tool.id) b.className = "active";
+      b.onclick = function () { if (_prefabCtrl) _prefabCtrl.setTool(tool.id); };
+      toolsBox.appendChild(b);
+    });
+    _dockEl.appendChild(toolsBox);
+  }
+  if (st && st.gauge) {
+    var gt = document.createElement("div");
+    gt.className = "dock-title"; gt.textContent = "兴奋度";
+    _dockEl.appendChild(gt);
+    var pct = Math.min(100, Math.max(0, ((st.gauge.score - st.gauge.min) / Math.max(1, st.gauge.max - st.gauge.min)) * 100));
+    var row = document.createElement("div");
+    row.className = "dock-gauge";
+    row.innerHTML = '<div class="dock-track"><div class="dock-fill" style="width:' + pct + '%"></div></div><span>' + st.gauge.score + '%</span>';
+    _dockEl.appendChild(row);
+  }
+  if (st && st.clickHint) {
+    var ct = document.createElement("div");
+    ct.className = "dock-title"; ct.textContent = st.clickHint.text || "连点进度";
+    _dockEl.appendChild(ct);
+    var cpct = Math.min(100, Math.max(0, (st.clickHint.count / Math.max(1, st.clickHint.max)) * 100));
+    var crow = document.createElement("div");
+    crow.className = "dock-gauge";
+    crow.innerHTML = '<div class="dock-track"><div class="dock-fill" style="width:' + cpct + '%"></div></div><span>' + st.clickHint.count + '/' + st.clickHint.max + '</span>';
+    _dockEl.appendChild(crow);
+  }
+  var swTitle = document.createElement("div");
+  swTitle.className = "dock-title"; swTitle.textContent = "控制开关";
+  _dockEl.appendChild(swTitle);
+  var swBox = document.createElement("div");
+  swBox.className = "dock-switches";
+  if (VOICE_ON && (VOICE_JSON || SFX_JSON)) {
+    var bv = document.createElement("button");
+    bv.type = "button"; bv.textContent = "语音";
+    bv.onclick = function () {
+      voiceRuntimeOn = !voiceRuntimeOn;
+      if (!voiceRuntimeOn) {
+        if (_voiceAudio) { _voiceAudio.pause(); _voiceAudio = null; }
+        if (_sfxAudio) { _sfxAudio.pause(); _sfxAudio = null; }
+      }
+      syncDockSwitches();
+    };
+    _dockSwitchBtns.voice = bv;
+    swBox.appendChild(bv);
+  }
+  if (INTERACT_ON) {
+    var bi = document.createElement("button");
+    bi.type = "button"; bi.textContent = "互动";
+    bi.onclick = function () {
+      interactOn = !interactOn;
+      syncDockSwitches();
+    };
+    _dockSwitchBtns.interact = bi;
+    swBox.appendChild(bi);
+  }
+  if (_prefabCtrl) {
+    var bh = document.createElement("button");
+    bh.type = "button"; bh.textContent = "显示互动区域";
+    bh.onclick = function () {
+      hitAreasRuntimeOn = !hitAreasRuntimeOn;
+      syncHitAreasOverlay();
+      syncDockSwitches();
+    };
+    _dockSwitchBtns.hitareas = bh;
+    swBox.appendChild(bh);
+  }
+  if (layoutControl) {
+    var ba = document.createElement("button");
+    ba.type = "button"; ba.textContent = "调整位置";
+    ba.onclick = function () {
+      layoutControl.setAdjustSize(!layoutControl.state.adjustSize);
+    };
+    _dockSwitchBtns.adjust = ba;
+    swBox.appendChild(ba);
+  }
+  _dockEl.appendChild(swBox);
+  syncDockSwitches();
+  syncDockOpen();
+}
+
+function initPrefabCtrl() {
+  if (!PREFAB_INTERACT || !window.BD2Interact || !BD2Interact.createPrefabController) return false;
+  if (!Array.isArray(PREFAB_INTERACT.points) || !PREFAB_INTERACT.points.length) return false;
+  _prefabCtrl = BD2Interact.createPrefabController(PREFAB_INTERACT, {
+    getLayers: function () { return skeletons; },
+    isActiveSkel: function (l) { return isActiveSkel(l); },
+    playFull: function (name, loop, opts) {
+      var ok = BD2Interact.playFull(skeletons, name, loop, undefined, opts);
+      if (ok) syncActivePhase(name);
+      return ok;
+    },
+    onStateChange: function (st) { renderDockUI(st); },
+    onVoice: function (_pointKey, mood, meta) {
+      var now = Date.now();
+      var minGap = meta && meta.phase === 'motion' ? 250 : 500;
+      if (VOICE_ON && voiceRuntimeOn && now - _bd2VoiceAt > minGap) {
+        var pool = (meta && Array.isArray(meta.moods) && meta.moods.length) ? meta.moods : [mood];
+        var cue = null;
+        try { cue = BD2Interact.cueForMood((VOICE_JSON || {}).moods, pool); } catch (err) {}
+        if (!cue && VOICE_JSON && VOICE_JSON.pick) {
+          cue = VOICE_JSON.pick.touch_1 || VOICE_JSON.pick.touch_head || VOICE_JSON.pick.touch_body || null;
+        }
+        if (cue) { spinePlayCue(cue); _bd2VoiceAt = now; }
+      }
+    },
+    onSfx: function (_pointKey, meta) {
+      var now = Date.now();
+      if (VOICE_ON && SFX_JSON && voiceRuntimeOn && now - _bd2SfxAt > 120) {
+        var clip = null;
+        try { clip = BD2Interact.sfxForPool(SFX_JSON, meta && meta.cats, meta && meta.anim); } catch (err) {}
+        if (clip) { spinePlaySfx(clip); _bd2SfxAt = now; }
+      }
+    },
+    onEffect: function (cx, cy, mood) {
+      var rect = canvas.getBoundingClientRect();
+      var fxX = cx - rect.left, fxY = cy - rect.top;
+      var dprAdj = (canvas.clientWidth / rect.width) || 1;
+      BD2Interact.spawnEffect(canvas.parentElement, fxX / dprAdj, fxY / dprAdj, mood);
+    }
+  });
+  var profile = _bd2Ready();
+  if (profile && profile.motionTargets && PREFAB_INTERACT.groups) {
+    var idleToGroup = {};
+    for (var gid in PREFAB_INTERACT.groups) {
+      if (Object.prototype.hasOwnProperty.call(PREFAB_INTERACT.groups, gid) && PREFAB_INTERACT.groups[gid].idle) {
+        idleToGroup[PREFAB_INTERACT.groups[gid].idle] = Number(gid);
+      }
+    }
+    var mMap = {};
+    for (var anim in profile.motionTargets) {
+      if (Object.prototype.hasOwnProperty.call(profile.motionTargets, anim)) {
+        var ti = profile.motionTargets[anim];
+        if (idleToGroup[ti] != null) mMap[anim] = idleToGroup[ti];
+      }
+    }
+    _prefabCtrl.setMotionTargets(mMap);
+  }
+  _prefabCtrl.init();
+  boundsCache = charCenterCache = null;
+  applyCharacterFit();
+  computeBounds();
+  applyLayout();
+  return true;
+}
 
 // 初始化互动：mousedown 无条件注册（纯表情皮肤点击切表情、互动皮肤拖拽触发
 // 反应动画都从这里走）；complete 监听同样无条件注册（login/touch 单次动画播完
 // 的回待机切换依赖它）。
 function initInteract() {
   interactEnabled = isInteractiveSkin();
-  syncHitAreasOverlay();
   skeletons.forEach(function (l) {
     if (l.state) l.state.addListener({ complete: onInteractComplete });
   });
   canvas.addEventListener("mousedown", function (e) {
     if (e.button !== 0) return;
-    // 互动开关关闭：不触发互动动画/语音
-    if (!interactOn) return;
+    // 互动开关关闭或调整位置模式开启：不触发互动动画/语音
+    if (!interactOn || layoutControl.state.adjustSize) return;
+    if (_prefabCtrl) {
+      var w0 = _bd2WorldPt(e.clientX, e.clientY);
+      var wp = unrotateWorldPoint(w0.x, w0.y);
+      if (_prefabCtrl.onDown(wp.x, wp.y, e.clientX, e.clientY)) {
+        _prefabPointerActive = true;
+      }
+      return;
+    }
     dragging = true;
     // ★ BD2 拟官方互动优先（idle/motion/_faceN 动画集）：分区命中 → 表情+语音+特效。
     //   命中处理返回 false（非 bd2 皮肤或点击在角色框外）才落到旧分支。
@@ -1547,7 +2079,22 @@ function initInteract() {
       cycleTouchInteract();
     }
   });
-  window.addEventListener("mouseup", function () { dragging = false; });
+  window.addEventListener("mousemove", function (e) {
+    if (_prefabPointerActive && _prefabCtrl) {
+      var w0 = _bd2WorldPt(e.clientX, e.clientY);
+      var wp = unrotateWorldPoint(w0.x, w0.y);
+      _prefabCtrl.onMove(wp.x, wp.y, e.clientX, e.clientY);
+    }
+  });
+  window.addEventListener("mouseup", function (e) {
+    if (_prefabPointerActive && _prefabCtrl) {
+      _prefabPointerActive = false;
+      var w0 = _bd2WorldPt(e.clientX, e.clientY);
+      var wp = unrotateWorldPoint(w0.x, w0.y);
+      _prefabCtrl.onUp(wp.x, wp.y);
+    }
+    dragging = false;
+  });
   // 若当前动画不是 normal（用户通过 WE 切了表情/动作），互动拖拽不打断
   if (interactState === "normal") {
     // 皮肤有 login 入场动画且开场动画开关开启时：开场播一次 login 再回 normal
@@ -1571,16 +2118,32 @@ function initInteract() {
       playInteractAnim("normal", true);
     }
   }
-  // 预热 BD2 互动 profile：动画集探测 + 附件指纹实测（章节配对/motion 终态）
-  // 放在加载阶段完成，避免首次点击时同步测量造成可感知的卡顿
-  if (window.BD2Interact) _bd2Ready();
+  // 优先初始化 Prefab 官方互动控制器；无 Prefab 规则时走旧版启发式预热
+  if (!initPrefabCtrl()) {
+    if (window.BD2Interact) _bd2Ready();
+    renderDockUI(null);
+  }
+  if (_dockEl && typeof _dockEl.addEventListener === "function") {
+    _dockEl.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+    _dockEl.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    _dockEl.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
+  }
+  if (_dockHandle && typeof _dockHandle.addEventListener === "function") {
+    _dockHandle.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+    _dockHandle.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    _dockHandle.addEventListener("click", function (e) {
+      e.stopPropagation();
+      setDockCollapsed(false);
+    });
+  }
+  syncHitAreasOverlay();
 }
 
 
 
 function init() {
   canvas.width = canvas.clientWidth; canvas.height = canvas.clientHeight;
-  gl = canvas.getContext("webgl", { alpha: true }) || canvas.getContext("experimental-webgl", { alpha: true });
+  gl = canvas.getContext("webgl", { alpha: true, powerPreference: "high-performance" }) || canvas.getContext("experimental-webgl", { alpha: true });
   if (!gl) { showError("WebGL not supported"); return; }
   renderer = new spine.SceneRenderer(canvas, gl, false);
   loadBgImages(); // 独立背景图与骨架层并行加载

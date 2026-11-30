@@ -343,13 +343,17 @@ def apply_cn_names(entries: list[dict], cn_by_id: dict) -> tuple[int, int]:
         rec = cn_by_id.get(e["id"])
         if e["char_en"] == "Unknown" and rec and (rec.get("char_cn") or "").strip():
             # 未命名角色各自独立（显示名「未知角色 <id>」），不能按名投票合并；
-            # 按本 id 的 BD2DB 记录直接改名。char_en 保留 Unknown 防再轮询。
+            # 按本 id 的 BD2DB 记录直接改名。
             e["char"] = rec["char_cn"].strip()
+            if (rec.get("char_en") or "").strip():
+                e["char_en"] = rec["char_en"].strip()
             char_n += 1
             cn = (rec.get("name_cn") or "").strip()
             if cn:
                 e["costume"] = cn
                 skin_n += 1
+            if (rec.get("name_en") or "").strip():
+                e["costume_en"] = rec["name_en"].strip()
         else:
             cn_char = votes.get(e["char_en"], "").strip()
             if cn_char and cn_char != e["char"]:

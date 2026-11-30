@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
+import re
 import uuid
 from pathlib import Path
 
@@ -22,8 +24,17 @@ def _vendor_file(name: str) -> Path:
     return ROOT / "frontend" / "public" / "vendor" / name
 
 
-# BD2 的 skel 是 Spine 4.1 二进制（4.1.11 导出）：导出器把该 4.1 运行时复制进壁纸项目
+# BD2 历史资产是 Spine 4.1.11，2026-11 新资产升级为 Spine 4.2.43：按 skel 头版本号选对应运行时
 SPINE_RUNTIME = _vendor_file("spine-webgl-4.1.js")
+SPINE_RUNTIME_41 = SPINE_RUNTIME
+SPINE_RUNTIME_42 = _vendor_file("spine-webgl-4.2.js")
+
+
+def detect_skel_spine_version(skel_data: bytes) -> str:
+    """从 .skel 二进制头检测 Spine 大版本（返回 '4.2' 或 '4.1'）。"""
+    return "4.2" if re.search(rb"4\.2\.\d+", skel_data[:64]) else "4.1"
+
+
 # BD2 互动引擎：预览(SpinePreview.vue)与壁纸同源加载，改一处两边同步
 BD2_INTERACT = TEMPLATES / "shared" / "bd2-interact.js"
 
@@ -93,6 +104,28 @@ def bg_css_for_skin(
     return bg_css(bg)
 
 
+def layout_storage_key(skin: dict, wallpaper_type: str) -> str:
+    """生成不含随机导出目录的稳定布局存储键，并按壁纸类型隔离。"""
+    # BD2 的历史/新索引字段并不完全一致；把已知身份字段全部纳入摘要，既兼容
+    # character/ship/id，也兼容 bundle/painting/name，避免同名服装共享布局。
+    identity = "\0".join(
+        str(skin.get(key) or "")
+        for key in ("character", "ship", "id", "bundle", "painting", "name")
+    )
+    digest = hashlib.sha256(identity.encode("utf-8")).hexdigest()[:20]
+    return f"browndust2-wallpaper:layout:v1:{wallpaper_type}:{digest}"
+
+
+def wallpaper_title(ship: str, name: str) -> str:
+    """统一导出壁纸命名：棕色尘埃2·角色·服装（如 棕色尘埃2·帕莱特·奇迹紫罗兰·约会）。"""
+    parts = ["棕色尘埃2"]
+    for raw in (ship, name):
+        cleaned = re.sub(r"\s*·\s*", "·", str(raw or "").strip()).strip("· ")
+        if cleaned:
+            parts.append(cleaned)
+    return "·".join(parts)
+
+
 def project_dir_name(ship: str, name: str) -> str:
     """生成安全的壁纸项目目录名。
 
@@ -101,7 +134,7 @@ def project_dir_name(ship: str, name: str) -> str:
     首次推送即导出值，所见即所得。Windows 不允许目录名以空格/点结尾，也禁止
     <>:"/\\|?* 等字符。
     """
-    raw = f"{ship}_{name}"
+    raw = wallpaper_title(ship, name)
     cleaned = "".join(ch for ch in raw if ch not in '<>:"/\\|?*').rstrip(" .")
     return f"{cleaned or 'wallpaper'}_{uuid.uuid4().hex[:8]}"
 
@@ -252,8 +285,10 @@ def project_json(
     voice: bool = True,
     intro: bool = True,
     interact: bool = True,
+    interact_panel: bool | None = None,
     hitareas: bool | None = None,
     presets: list[str] | None = None,
+    spine: bool = False,
 ) -> dict:
     # 语义与预览一致：scale 为百分比（100 = 自适应），偏移为画布宽/高百分比
     scale_ctl = int(_clamp(scale, 20, 300))
@@ -310,6 +345,12 @@ def project_json(
         },
     }
 
+    properties["adjustsize"] = bool_ctl("调整位置", False, 110, 10)
+
+    # 仅 Spine 动态壁纸提供目标帧率；静态壁纸不生成无意义控件。
+    if spine:
+        properties["targetfps"] = slider("目标帧率", 60, 15, 200, 104, 4)
+
     # 多预设（动画 + 背景 + 构图一键切换）：有预设时生成下拉控件，
     # 初始值 = 首个预设（与模板烘入的初始状态一致）
     preset_names = [str(n) for n in (presets or []) if str(n).strip()]
@@ -340,6 +381,9 @@ def project_json(
         properties["playintro"] = bool_ctl("开场动画", intro, 106, 6)
     if interact:
         properties["interact"] = bool_ctl("互动", interact, 107, 7)
+    # BD2 约会等带阶段/道具/兴奋度的互动控制台开关（None 表示该皮肤无面板不生成控件）
+    if interact_panel is not None:
+        properties["showinteractpanel"] = bool_ctl("互动面板", interact_panel, 108, 8)
     # BD2 拟官方互动的区域调试层开关（hitareas=None 表示宿主不生成该控件）
     if hitareas is not None:
         properties["showhitareas"] = bool_ctl("显示互动区域", hitareas, 109, 9)
