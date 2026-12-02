@@ -126,19 +126,19 @@
 
       <n-card title="数据更新" size="small" class="wc-card">
         <p class="dim">
-          数据源为 BD2 国际服官方 CDN 资源目录（catalog）+ BD2DB 中文图鉴
-          （browndust2-db.souseha.com，角色/皮肤中文名与头像）。重建元数据会扫描最新
-          catalog，自动收录新角色与新服装，并同步它们的中文名和头像。
+          资产清单与官方头像直连 BD2 国际服官方 CDN（MaintenanceInfo + catalog_alpha.json + CharIcon_1），
+          角色与新皮肤中文名同步自 GameKee 棕色尘埃2 Wiki（gamekee.com/zsca2/role）。
+          即使 Wiki 暂不可达，官方新立绘/头像仍可照常收录下载。
         </p>
         <div class="row" style="margin-bottom: 6px">
           <n-button size="small" type="primary" :loading="updating" @click="updateData">
-            重建元数据（官方目录 + 中文名/头像同步）
+            更新官方图鉴（CDN 资源 + GameKee 中文名）
           </n-button>
         </div>
         <div v-if="updateResult" class="update-result">
           <div class="group-title">更新结果</div>
           <div v-for="(s, k) in updateResult.steps || {}" :key="k" class="update-line">
-            {{ k }}：{{ s.ok ? '完成' : '失败' }}
+            {{ stepLabel(k) }}：{{ s.ok ? '完成' : '失败' }}
           </div>
           <div v-if="updateResult.error" class="update-error">{{ updateResult.error }}</div>
         </div>
@@ -575,6 +575,18 @@ async function clearAll() {
   } finally {
     clearing.value = false
   }
+}
+
+const STEP_LABELS = {
+  catalog: '官方目录同步',
+  names: '中文命名同步（GameKee）',
+  characters: '角色与服装解析',
+  skins: '皮肤列表生成',
+  avatars: '官方头像同步',
+}
+
+function stepLabel(key) {
+  return STEP_LABELS[key] || key
 }
 
 async function updateData() {

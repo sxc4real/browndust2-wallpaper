@@ -69,6 +69,29 @@ def main():
                 "ship": ship, "name": f"{costume} · 立绘", "painting": painting,
                 "bundle": painting, "type": "static", "sort": sort,
             })
+
+    # 官方 CDN 新出现但暂未与服装 id 绑定的独立约会立绘（由 build_bd2_metadata 写入 ships.json）
+    linked_datings = {s["painting"] for s in skins if (s.get("painting") or "").startswith("illust_dating")}
+    ships_path = MD / "ships.json"
+    if ships_path.exists():
+        try:
+            ships = json.loads(ships_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            ships = []
+        for sh in ships:
+            for cid in sh.get("costumes") or []:
+                low = str(cid).lower()
+                if re.fullmatch(r"illust_dating\d+", low) and low not in linked_datings:
+                    skins.append({
+                        "ship": sh.get("name") or low,
+                        "name": f"约会 · {low}",
+                        "painting": low,
+                        "bundle": low,
+                        "type": "spine",
+                        "sort": sh.get("sort", 9900),
+                    })
+                    linked_datings.add(low)
+
     (MD / "skins.json").write_text(json.dumps(skins, ensure_ascii=False, indent=1), encoding="utf-8")
     print("skins:", len(skins))
 

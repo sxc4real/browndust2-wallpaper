@@ -445,20 +445,21 @@ def finish_metadata_update() -> None:
 
 
 def run_metadata_update() -> dict:
-    """重建 BD2 元数据：BD2DB 中文名/头像 → 官方 catalog + 社区角色表 → characters/ships/skins → 索引。
+    """重建 BD2 元数据：官方 CDN 目录 → GameKee 中文命名 → 角色/服装解析 → skins → 官方头像 → 本地索引。
 
-    names 步骤联网拉取 browndust2-db.souseha.com 的简体角色名/皮肤名并下载头像；
-    失败不阻断其余步骤（回退英文名），但会在结果里标为失败。
-    任一步工具抛异常也只标 fail、不冒泡（工具崩了不该让整个接口 500）。
+    官方目录与官方头像均直连 BD2 国际服 CDN；中文名补充源改用 GameKee Wiki
+    （gamekee.com/zsca2/role），若外站暂时不可达不阻断官方目录更新。
     """
     report: dict = {"ok": True, "steps": {}}
-    for step, tool, timeout in (
-        ("names", "fetch_bd2_names", 240),
-        ("characters", "build_bd2_metadata", 300),
-        ("skins", "build_bd2_skins", 60),
+    for step, tool, args, timeout in (
+        ("catalog", "sync_bd2_catalog", None, 240),
+        ("names", "fetch_gamekee_names", None, 60),
+        ("characters", "build_bd2_metadata", None, 300),
+        ("skins", "build_bd2_skins", None, 60),
+        ("avatars", "sync_bd2_catalog", ["--avatars"], 120),
     ):
         try:
-            rc, out, err = run_tool(tool, timeout=timeout)
+            rc, out, err = run_tool(tool, args=args, timeout=timeout)
             report["steps"][step] = {
                 "ok": rc == 0,
                 "output": out.decode("utf-8", "ignore")[-3000:],
@@ -470,7 +471,8 @@ def run_metadata_update() -> dict:
                 "output": "",
                 "error": f"{type(e).__name__}: {e}"[:800],
             }
-        if not report["steps"][step]["ok"]:
+        # 中文名（GameKee）拉取失败允许回退编号/缓存名继续，不判定整体失败
+        if not report["steps"][step]["ok"] and step != "names":
             report["ok"] = False
     try:
         finish_metadata_update()
