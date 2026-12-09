@@ -20,11 +20,14 @@
 ## 快速开始
 
 ```bash
-# 开发栈（后端 8766 + Vite 5173 + 桌面窗口）
+# 首次运行先安装 Python 依赖（前端 Vite 依赖会在 start_dev.bat 中自动安装）
+pip install -r requirements.txt
+
+# 启动（后端 8860 + Vite 5180 + 桌面窗口）
 python scripts/start_dev.py
 ```
 
-或双击根目录 `start_dev.bat`（自动检测 Python，无需手动配置 .venv）。
+或直接双击根目录 `start_dev.bat`（自动检测 Python 与前端依赖并启动）。
 
 首次使用：图鉴中选择角色 → 下载 → 预览 → 导出/应用。
 

@@ -3,9 +3,10 @@
 
 const isPywebview = () => typeof window !== 'undefined' && !!window.pywebview
 
-// 开发模式下预览素材走 Vite 的 /@fs/，需要磁盘绝对路径；路径集中在
-// .env.development 的 VITE_DEV_RESOURCES 配置，换机器开发只需改 env 文件。
-const DEV_RESOURCES = import.meta.env.VITE_DEV_RESOURCES || ''
+// 开发模式下预览素材走 Vite 的 /@fs/，由 vite.config.js 自动注入当前仓库 ../resources，
+// 也可在 .env.development 通过 VITE_DEV_RESOURCES 显式覆盖。
+const DEV_RESOURCES = (import.meta.env.VITE_DEV_RESOURCES || '').replace(/\/+$/, '')
+const DEV_RESOURCES_URL = DEV_RESOURCES ? encodeURI(DEV_RESOURCES).replace(/#/g, '%23') : ''
 // 打包版通过 .env.packaged 的 VITE_API_BASE 指向自己的后端端口，避免连到开发版后端
 const API_BASE = import.meta.env.VITE_API_BASE || 'http://127.0.0.1:8860'
 
@@ -131,14 +132,14 @@ async function callBackend(name, args) {
 
 export const metadataUrl = (rel) =>
   import.meta.env.DEV
-    ? DEV_RESOURCES
-      ? `/@fs/${DEV_RESOURCES}/metadata/${rel}`
+    ? DEV_RESOURCES_URL
+      ? `/@fs/${DEV_RESOURCES_URL}/metadata/${rel}`
       : `resources/metadata/${rel}`
     : `resources/metadata/${rel}`
 export const assetUrl = (rel) =>
   import.meta.env.DEV
-    ? DEV_RESOURCES
-      ? `/@fs/${DEV_RESOURCES}/${rel}`
+    ? DEV_RESOURCES_URL
+      ? `/@fs/${DEV_RESOURCES_URL}/${rel}`
       : `resources/${rel}`
     : `resources/${rel}`
 

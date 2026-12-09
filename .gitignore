@@ -3,6 +3,19 @@ __pycache__/
 *.pyc
 resources/*
 !resources/icon.ico
+# 预置轻量基础图鉴数据与官方头像（共 ~560 KB），保证源码克隆后开箱可用；
+# 下载大包、解包产物、catalog 缓存 TSV/JSON 与用户个人状态仍保持忽略。
+!resources/avatars/
+resources/avatars/*
+!resources/avatars/*.jpg
+!resources/metadata/
+resources/metadata/*
+!resources/metadata/characters.json
+!resources/metadata/ships.json
+!resources/metadata/skins.json
+!resources/metadata/avatars.json
+!resources/metadata/pinyin.json
+!resources/metadata/gamekee_names.json
 logs/
 dist/
 build/

@@ -42,6 +42,18 @@ from core.voice import set_resolver as _voice_set_resolver  # noqa: E402
 from core.we_integration import apply_wallpaper  # noqa: E402
 from core.applog import setup_logging  # noqa: E402
 
+def _ensure_runtime_dirs() -> None:
+    """确保源码初次运行所需的运行时目录与空 local_skins.json 存在。"""
+    meta_dir = ROOT / "resources" / "metadata"
+    meta_dir.mkdir(parents=True, exist_ok=True)
+    local_skins = meta_dir / "local_skins.json"
+    if not local_skins.exists():
+        local_skins.write_text("[]", encoding="utf-8")
+    for sub in ("avatars", "bundles", "extracted", "wallpapers", "exports"):
+        (ROOT / "resources" / sub).mkdir(parents=True, exist_ok=True)
+
+
+_ensure_runtime_dirs()
 clean_preview_dir()
 # 旧版持久成品库 custom 已废弃：启动时把其中的文件并入 input（幂等，不丢文件）
 migrate_legacy_custom(ROOT)

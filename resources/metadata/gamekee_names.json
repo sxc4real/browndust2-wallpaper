@@ -1,0 +1,1098 @@
+{
+  "source": "https://www.gamekee.com/zsca2/role",
+  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261202110630.413775",
+  "fetched_at": 1796188613,
+  "costumes": {
+    "062002": {
+      "char_cn": "安德鲁",
+      "name_cn": "专家",
+      "kind": "normal"
+    },
+    "062001": {
+      "char_cn": "安德鲁",
+      "name_cn": "忠直管家",
+      "kind": "normal"
+    },
+    "101201": {
+      "char_cn": "杰登",
+      "name_cn": "美少女信奉者",
+      "kind": "normal"
+    },
+    "101202": {
+      "char_cn": "杰登",
+      "name_cn": "漫画研究社",
+      "kind": "normal"
+    },
+    "003001": {
+      "char_cn": "蕾拉",
+      "name_cn": "创造铁砧",
+      "kind": "normal"
+    },
+    "100801": {
+      "char_cn": "维尔尼",
+      "name_cn": "侠盗少女",
+      "kind": "normal"
+    },
+    "100301": {
+      "char_cn": "莉西安",
+      "name_cn": "流浪神职者",
+      "kind": "normal"
+    },
+    "101501": {
+      "char_cn": "克莱",
+      "name_cn": "解放掠夺者",
+      "kind": "normal"
+    },
+    "101502": {
+      "char_cn": "克莱",
+      "name_cn": "粗暴学生",
+      "kind": "normal"
+    },
+    "101401": {
+      "char_cn": "莎美",
+      "name_cn": "深情解放者",
+      "kind": "normal"
+    },
+    "101402": {
+      "char_cn": "莎美",
+      "name_cn": "和善学生",
+      "kind": "normal"
+    },
+    "100601": {
+      "char_cn": "卢克雷齐亚",
+      "name_cn": "诱惑之翼",
+      "kind": "normal"
+    },
+    "003101": {
+      "char_cn": "厄尔比斯",
+      "name_cn": "救赎之手",
+      "kind": "normal"
+    },
+    "003501": {
+      "char_cn": "神圣悠丝缇亚",
+      "name_cn": "找回的命运",
+      "kind": "normal"
+    },
+    "061103": {
+      "char_cn": "艾尼尔",
+      "name_cn": "夜色流影兔女郎",
+      "kind": "normal"
+    },
+    "061101": {
+      "char_cn": "艾尼尔",
+      "name_cn": "穿透魔弓",
+      "kind": "normal"
+    },
+    "061102": {
+      "char_cn": "艾尼尔",
+      "name_cn": "B级偶像",
+      "kind": "normal"
+    },
+    "004002": {
+      "char_cn": "达丽安",
+      "name_cn": "半糖余韵兔女郎",
+      "kind": "normal"
+    },
+    "004001": {
+      "char_cn": "达丽安",
+      "name_cn": "启示之梦",
+      "kind": "normal"
+    },
+    "004091": {
+      "char_cn": "达丽安",
+      "name_cn": "启示之梦 · 尊爵",
+      "base_name_cn": "启示之梦",
+      "kind": "honor"
+    },
+    "003201": {
+      "char_cn": "罗安",
+      "name_cn": "最后的希望",
+      "kind": "normal"
+    },
+    "003203": {
+      "char_cn": "罗安",
+      "name_cn": "名人兔女郎",
+      "kind": "normal"
+    },
+    "003202": {
+      "char_cn": "罗安",
+      "name_cn": "田径社社员",
+      "kind": "normal"
+    },
+    "001207": {
+      "char_cn": "莉亚特里斯",
+      "name_cn": "女仆代号R",
+      "kind": "normal"
+    },
+    "001297": {
+      "char_cn": "莉亚特里斯",
+      "name_cn": "女仆代号R · 尊爵",
+      "base_name_cn": "女仆代号R",
+      "kind": "honor"
+    },
+    "001201": {
+      "char_cn": "莉亚特里斯",
+      "name_cn": "罗戴夫之星",
+      "kind": "normal"
+    },
+    "001206": {
+      "char_cn": "莉亚特里斯",
+      "name_cn": "霓虹跟踪狂",
+      "kind": "normal"
+    },
+    "067203": {
+      "char_cn": "贝那卡",
+      "name_cn": "折桂之姿",
+      "kind": "normal"
+    },
+    "067201": {
+      "char_cn": "贝那卡",
+      "name_cn": "DJ",
+      "kind": "normal"
+    },
+    "067202": {
+      "char_cn": "贝那卡",
+      "name_cn": "风之舞姬",
+      "kind": "normal"
+    },
+    "068001": {
+      "char_cn": "英格利得",
+      "name_cn": "卡迪斯的子弹",
+      "kind": "normal"
+    },
+    "004102": {
+      "char_cn": "提尔",
+      "name_cn": "澄心无邪兔女郎",
+      "kind": "normal"
+    },
+    "004192": {
+      "char_cn": "提尔",
+      "name_cn": "澄心无邪兔女郎 · 尊爵",
+      "base_name_cn": "澄心无邪兔女郎",
+      "kind": "honor"
+    },
+    "004101": {
+      "char_cn": "提尔",
+      "name_cn": "星光守护者",
+      "kind": "normal"
+    },
+    "067902": {
+      "char_cn": "阿奇拉",
+      "name_cn": "被封印的欲望",
+      "kind": "normal"
+    },
+    "067901": {
+      "char_cn": "阿奇拉",
+      "name_cn": "战场猛兽",
+      "kind": "normal"
+    },
+    "003403": {
+      "char_cn": "墨菲亚",
+      "name_cn": "使徒",
+      "kind": "normal"
+    },
+    "003401": {
+      "char_cn": "墨菲亚",
+      "name_cn": "海滨度假",
+      "kind": "normal"
+    },
+    "003402": {
+      "char_cn": "墨菲亚",
+      "name_cn": "白日梦兔女郎",
+      "kind": "normal"
+    },
+    "060402": {
+      "char_cn": "西利亚",
+      "name_cn": "大魔女后裔",
+      "kind": "normal"
+    },
+    "060403": {
+      "char_cn": "西利亚",
+      "name_cn": "化妆舞会兔女郎",
+      "kind": "normal"
+    },
+    "060401": {
+      "char_cn": "西利亚",
+      "name_cn": "诅咒之星",
+      "kind": "normal"
+    },
+    "101601": {
+      "char_cn": "西利亚",
+      "name_cn": "诅咒之星",
+      "kind": "normal"
+    },
+    "004302": {
+      "char_cn": "内肯达莉亚",
+      "name_cn": "白缕轻缠木乃伊",
+      "kind": "normal"
+    },
+    "004301": {
+      "char_cn": "内肯达莉亚",
+      "name_cn": "神枪手",
+      "kind": "normal"
+    },
+    "021301": {
+      "char_cn": "山城恋",
+      "name_cn": "无限宇宙之全一",
+      "kind": "normal"
+    },
+    "021391": {
+      "char_cn": "山城恋",
+      "name_cn": "无限宇宙之全一 · 尊爵",
+      "base_name_cn": "无限宇宙之全一",
+      "kind": "honor"
+    },
+    "021101": {
+      "char_cn": "羽前京香",
+      "name_cn": "无穷之锁",
+      "kind": "normal"
+    },
+    "021201": {
+      "char_cn": "出云天花",
+      "name_cn": "天御鸟命",
+      "kind": "normal"
+    },
+    "021291": {
+      "char_cn": "出云天花",
+      "name_cn": "天御鸟命 · 尊爵",
+      "base_name_cn": "天御鸟命",
+      "kind": "honor"
+    },
+    "003601": {
+      "char_cn": "奥利维耶",
+      "name_cn": "信实之翼",
+      "kind": "normal"
+    },
+    "003604": {
+      "char_cn": "奥利维耶",
+      "name_cn": "传奇退役",
+      "kind": "normal"
+    },
+    "003602": {
+      "char_cn": "奥利维耶",
+      "name_cn": "使徒",
+      "kind": "normal"
+    },
+    "003603": {
+      "char_cn": "奥利维耶",
+      "name_cn": "堕落之翼",
+      "kind": "normal"
+    },
+    "061003": {
+      "char_cn": "海伦娜",
+      "name_cn": "客栈晴晖",
+      "kind": "normal"
+    },
+    "061002": {
+      "char_cn": "海伦娜",
+      "name_cn": "B级偶像",
+      "kind": "normal"
+    },
+    "061092": {
+      "char_cn": "海伦娜",
+      "name_cn": "B级偶像 · 尊爵",
+      "base_name_cn": "B级偶像",
+      "kind": "honor"
+    },
+    "061001": {
+      "char_cn": "海伦娜",
+      "name_cn": "顶尖偶像",
+      "kind": "normal"
+    },
+    "060301": {
+      "char_cn": "艾瑞克",
+      "name_cn": "毁灭之星",
+      "kind": "normal"
+    },
+    "060302": {
+      "char_cn": "艾瑞克",
+      "name_cn": "破剑士",
+      "kind": "normal"
+    },
+    "065103": {
+      "char_cn": "尤里",
+      "name_cn": "回归偶像",
+      "kind": "normal"
+    },
+    "065193": {
+      "char_cn": "尤里",
+      "name_cn": "回归偶像 · 尊爵",
+      "base_name_cn": "回归偶像",
+      "kind": "honor"
+    },
+    "065102": {
+      "char_cn": "尤里",
+      "name_cn": "白雷",
+      "kind": "normal"
+    },
+    "060601": {
+      "char_cn": "莱克莉斯",
+      "name_cn": "杀人娃娃",
+      "kind": "normal"
+    },
+    "060602": {
+      "char_cn": "莱克莉斯",
+      "name_cn": "机械人女王",
+      "kind": "normal"
+    },
+    "066907": {
+      "char_cn": "克蕾西亚",
+      "name_cn": "天守传人",
+      "kind": "normal"
+    },
+    "066902": {
+      "char_cn": "克蕾西亚",
+      "name_cn": "爱丽丝",
+      "kind": "normal"
+    },
+    "066906": {
+      "char_cn": "克蕾西亚",
+      "name_cn": "纪律部",
+      "kind": "normal"
+    },
+    "000102": {
+      "char_cn": "拉德尔",
+      "name_cn": "孤独生还者",
+      "kind": "normal"
+    },
+    "000101": {
+      "char_cn": "拉德尔",
+      "name_cn": "草药猎人",
+      "kind": "normal"
+    },
+    "000104": {
+      "char_cn": "拉德尔",
+      "name_cn": "暗黑骑士",
+      "kind": "normal"
+    },
+    "000106": {
+      "char_cn": "拉德尔",
+      "name_cn": "泳池派对",
+      "kind": "normal"
+    },
+    "000103": {
+      "char_cn": "拉德尔",
+      "name_cn": "霍尔蒙克斯",
+      "kind": "normal"
+    },
+    "000105": {
+      "char_cn": "拉德尔",
+      "name_cn": "复仇的誓言",
+      "kind": "normal"
+    },
+    "003302": {
+      "char_cn": "内布利斯",
+      "name_cn": "松散的救生员",
+      "kind": "normal"
+    },
+    "003392": {
+      "char_cn": "内布利斯",
+      "name_cn": "松散的救生员 · 尊爵",
+      "base_name_cn": "松散的救生员",
+      "kind": "honor"
+    },
+    "003303": {
+      "char_cn": "内布利斯",
+      "name_cn": "新进员工",
+      "kind": "normal"
+    },
+    "003301": {
+      "char_cn": "内布利斯",
+      "name_cn": "迷宫的门卫",
+      "kind": "normal"
+    },
+    "001106": {
+      "char_cn": "泰瑞丝",
+      "name_cn": "保健部",
+      "kind": "normal"
+    },
+    "001101": {
+      "char_cn": "泰瑞丝",
+      "name_cn": "毁灭天使",
+      "kind": "normal"
+    },
+    "001107": {
+      "char_cn": "泰瑞丝",
+      "name_cn": "海滨天使",
+      "kind": "normal"
+    },
+    "001197": {
+      "char_cn": "泰瑞丝",
+      "name_cn": "海滨天使 · 尊爵",
+      "base_name_cn": "海滨天使",
+      "kind": "honor"
+    },
+    "065802": {
+      "char_cn": "纳罗达斯",
+      "name_cn": "无名道士",
+      "kind": "normal"
+    },
+    "061302": {
+      "char_cn": "达非",
+      "name_cn": "明月",
+      "kind": "normal"
+    },
+    "061392": {
+      "char_cn": "达非",
+      "name_cn": "明月 · 尊爵",
+      "base_name_cn": "明月",
+      "kind": "honor"
+    },
+    "061306": {
+      "char_cn": "达非",
+      "name_cn": "机智恋人",
+      "kind": "normal"
+    },
+    "061305": {
+      "char_cn": "达非",
+      "name_cn": "暑假",
+      "kind": "normal"
+    },
+    "060701": {
+      "char_cn": "拉菲娜",
+      "name_cn": "钢铁引擎",
+      "kind": "normal"
+    },
+    "060702": {
+      "char_cn": "拉菲娜",
+      "name_cn": "代号A",
+      "kind": "normal"
+    },
+    "060706": {
+      "char_cn": "拉菲娜",
+      "name_cn": "游戏社",
+      "kind": "normal"
+    },
+    "060804": {
+      "char_cn": "爱丽洁",
+      "name_cn": "稚心佳人",
+      "kind": "normal"
+    },
+    "060801": {
+      "char_cn": "爱丽洁",
+      "name_cn": "可爱小姐",
+      "kind": "normal"
+    },
+    "060802": {
+      "char_cn": "爱丽洁",
+      "name_cn": "代号O",
+      "kind": "normal"
+    },
+    "000406": {
+      "char_cn": "格雷",
+      "name_cn": "泳池派对",
+      "kind": "normal"
+    },
+    "000401": {
+      "char_cn": "格雷",
+      "name_cn": "迷雾神射手",
+      "kind": "normal"
+    },
+    "000402": {
+      "char_cn": "格雷",
+      "name_cn": "B级老板",
+      "kind": "normal"
+    },
+    "000403": {
+      "char_cn": "格雷",
+      "name_cn": "先锋大将",
+      "kind": "normal"
+    },
+    "101102": {
+      "char_cn": "赛尔",
+      "name_cn": "B级偶像",
+      "kind": "normal"
+    },
+    "101101": {
+      "char_cn": "赛尔",
+      "name_cn": "恶魔之女",
+      "kind": "normal"
+    },
+    "101103": {
+      "char_cn": "赛尔",
+      "name_cn": "新进员工",
+      "kind": "normal"
+    },
+    "067504": {
+      "char_cn": "卢班希亚",
+      "name_cn": "海洋先锋",
+      "kind": "normal"
+    },
+    "067503": {
+      "char_cn": "卢班希亚",
+      "name_cn": "野犬",
+      "kind": "normal"
+    },
+    "067502": {
+      "char_cn": "卢班希亚",
+      "name_cn": "印鉴掠夺者",
+      "kind": "normal"
+    },
+    "067401": {
+      "char_cn": "米卡艾拉",
+      "name_cn": "海滨正义",
+      "kind": "normal"
+    },
+    "067491": {
+      "char_cn": "米卡艾拉",
+      "name_cn": "海滨正义 · 尊爵",
+      "base_name_cn": "海滨正义",
+      "kind": "honor"
+    },
+    "067403": {
+      "char_cn": "米卡艾拉",
+      "name_cn": "神圣者",
+      "kind": "normal"
+    },
+    "067402": {
+      "char_cn": "米卡艾拉",
+      "name_cn": "签名女王",
+      "kind": "normal"
+    },
+    "004202": {
+      "char_cn": "帕莱特",
+      "name_cn": "奇迹紫罗兰",
+      "kind": "normal"
+    },
+    "004201": {
+      "char_cn": "帕莱特",
+      "name_cn": "惊悚之梦",
+      "kind": "normal"
+    },
+    "000807": {
+      "char_cn": "露比雅",
+      "name_cn": "女仆比基尼",
+      "kind": "normal"
+    },
+    "000806": {
+      "char_cn": "露比雅",
+      "name_cn": "女仆代号C",
+      "kind": "normal"
+    },
+    "000801": {
+      "char_cn": "露比雅",
+      "name_cn": "沙漠之刺",
+      "kind": "normal"
+    },
+    "000804": {
+      "char_cn": "露比雅",
+      "name_cn": "大海女帝",
+      "kind": "normal"
+    },
+    "020301": {
+      "char_cn": "夜樱",
+      "name_cn": "信念之拳",
+      "kind": "normal"
+    },
+    "020401": {
+      "char_cn": "雪泉",
+      "name_cn": "雪花之舞",
+      "kind": "normal"
+    },
+    "020501": {
+      "char_cn": "日影",
+      "name_cn": "和蔼的无情",
+      "kind": "normal"
+    },
+    "021001": {
+      "char_cn": "斑鸠",
+      "name_cn": "纯净之焰",
+      "kind": "normal"
+    },
+    "003803": {
+      "char_cn": "黎维塔",
+      "name_cn": "奇迹玫瑰",
+      "kind": "normal"
+    },
+    "003801": {
+      "char_cn": "黎维塔",
+      "name_cn": "暗黑圣女",
+      "kind": "normal"
+    },
+    "003802": {
+      "char_cn": "黎维塔",
+      "name_cn": "温泉管理员",
+      "kind": "normal"
+    },
+    "003892": {
+      "char_cn": "黎维塔",
+      "name_cn": "温泉管理员 · 尊爵",
+      "base_name_cn": "温泉管理员",
+      "kind": "honor"
+    },
+    "001002": {
+      "char_cn": "席比雅",
+      "name_cn": "剑后",
+      "kind": "normal"
+    },
+    "001092": {
+      "char_cn": "席比雅",
+      "name_cn": "剑后 · 尊爵",
+      "base_name_cn": "剑后",
+      "kind": "honor"
+    },
+    "001006": {
+      "char_cn": "席比雅",
+      "name_cn": "比基尼特工",
+      "kind": "normal"
+    },
+    "001004": {
+      "char_cn": "席比雅",
+      "name_cn": "海军队长",
+      "kind": "normal"
+    },
+    "001001": {
+      "char_cn": "席比雅",
+      "name_cn": "沙漠之花",
+      "kind": "normal"
+    },
+    "067801": {
+      "char_cn": "马莫尼勒",
+      "name_cn": "玄夜",
+      "kind": "normal"
+    },
+    "067803": {
+      "char_cn": "马莫尼勒",
+      "name_cn": "奇迹海洋",
+      "kind": "normal"
+    },
+    "002403": {
+      "char_cn": "黛安娜",
+      "name_cn": "魔法匠心",
+      "kind": "normal"
+    },
+    "002406": {
+      "char_cn": "黛安娜",
+      "name_cn": "反乌托邦",
+      "kind": "normal"
+    },
+    "002401": {
+      "char_cn": "黛安娜",
+      "name_cn": "未知探究者",
+      "kind": "normal"
+    },
+    "003703": {
+      "char_cn": "布莱德",
+      "name_cn": "小公主",
+      "kind": "normal"
+    },
+    "003793": {
+      "char_cn": "布莱德",
+      "name_cn": "小公主 · 尊爵",
+      "base_name_cn": "小公主",
+      "kind": "honor"
+    },
+    "003701": {
+      "char_cn": "布莱德",
+      "name_cn": "使徒",
+      "kind": "normal"
+    },
+    "003702": {
+      "char_cn": "布莱德",
+      "name_cn": "温泉剑客",
+      "kind": "normal"
+    },
+    "067701": {
+      "char_cn": "葛拉娜德",
+      "name_cn": "净化巫女",
+      "kind": "normal"
+    },
+    "067702": {
+      "char_cn": "葛拉娜德",
+      "name_cn": "葛洛堤的女王",
+      "kind": "normal"
+    },
+    "067004": {
+      "char_cn": "班塔纳",
+      "name_cn": "温泉修行者",
+      "kind": "normal"
+    },
+    "067003": {
+      "char_cn": "班塔纳",
+      "name_cn": "回归偶像",
+      "kind": "normal"
+    },
+    "067002": {
+      "char_cn": "班塔纳",
+      "name_cn": "白雪公主",
+      "kind": "normal"
+    },
+    "000601": {
+      "char_cn": "奥尔施塔因",
+      "name_cn": "魔物学家",
+      "kind": "normal"
+    },
+    "000604": {
+      "char_cn": "奥尔施塔因",
+      "name_cn": "青云道士",
+      "kind": "normal"
+    },
+    "061404": {
+      "char_cn": "杰尼斯",
+      "name_cn": "水上守护者",
+      "kind": "normal"
+    },
+    "061402": {
+      "char_cn": "杰尼斯",
+      "name_cn": "罗宾汉",
+      "kind": "normal"
+    },
+    "061492": {
+      "char_cn": "杰尼斯",
+      "name_cn": "罗宾汉 · 尊爵",
+      "base_name_cn": "罗宾汉",
+      "kind": "honor"
+    },
+    "067303": {
+      "char_cn": "莱维亚",
+      "name_cn": "猜忌之夜",
+      "kind": "normal"
+    },
+    "067301": {
+      "char_cn": "莱维亚",
+      "name_cn": "田径社社长",
+      "kind": "normal"
+    },
+    "067302": {
+      "char_cn": "莱维亚",
+      "name_cn": "猜忌之夜",
+      "kind": "normal"
+    },
+    "066802": {
+      "char_cn": "芮彼泰雅",
+      "name_cn": "纯白祝福",
+      "kind": "normal"
+    },
+    "066801": {
+      "char_cn": "芮彼泰雅",
+      "name_cn": "贪婪之星",
+      "kind": "normal"
+    },
+    "066803": {
+      "char_cn": "芮彼泰雅",
+      "name_cn": "水上精灵",
+      "kind": "normal"
+    },
+    "066403": {
+      "char_cn": "安洁莉卡",
+      "name_cn": "霓虹救星",
+      "kind": "normal"
+    },
+    "066402": {
+      "char_cn": "安洁莉卡",
+      "name_cn": "泳池派对",
+      "kind": "normal"
+    },
+    "066401": {
+      "char_cn": "安洁莉卡",
+      "name_cn": "堕落之星",
+      "kind": "normal"
+    },
+    "067103": {
+      "char_cn": "格兰希特",
+      "name_cn": "恶作剧幽灵",
+      "kind": "normal"
+    },
+    "067101": {
+      "char_cn": "格兰希特",
+      "name_cn": "虚无之星",
+      "kind": "normal"
+    },
+    "067102": {
+      "char_cn": "格兰希特",
+      "name_cn": "回归偶像",
+      "kind": "normal"
+    },
+    "067104": {
+      "char_cn": "格兰希特",
+      "name_cn": "战地医疗兵",
+      "kind": "normal"
+    },
+    "020002": {
+      "char_cn": "艾莉丝",
+      "name_cn": "只属于你的猫咪",
+      "kind": "normal"
+    },
+    "020001": {
+      "char_cn": "艾莉丝",
+      "name_cn": "受祝福的冒险家",
+      "kind": "normal"
+    },
+    "020102": {
+      "char_cn": "洛琪希",
+      "name_cn": "泄露的欲望",
+      "kind": "normal"
+    },
+    "020101": {
+      "char_cn": "洛琪希",
+      "name_cn": "受尊敬的师傅",
+      "kind": "normal"
+    },
+    "003901": {
+      "char_cn": "索尼娅",
+      "name_cn": "潜藏的梦",
+      "kind": "normal"
+    },
+    "003902": {
+      "char_cn": "索尼娅",
+      "name_cn": "卖南瓜的少女",
+      "kind": "normal"
+    },
+    "000706": {
+      "char_cn": "伊柯利普斯",
+      "name_cn": "恶梦兔女郎",
+      "kind": "normal"
+    },
+    "000707": {
+      "char_cn": "伊柯利普斯",
+      "name_cn": "海滨度假",
+      "kind": "normal"
+    },
+    "000701": {
+      "char_cn": "伊柯利普斯",
+      "name_cn": "空间魔女",
+      "kind": "normal"
+    },
+    "000708": {
+      "char_cn": "伊柯利普斯",
+      "name_cn": "梦中的新娘",
+      "kind": "normal"
+    },
+    "000206": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "泳池派对",
+      "kind": "normal"
+    },
+    "000296": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "泳池派对 · 尊爵",
+      "base_name_cn": "泳池派对",
+      "kind": "honor"
+    },
+    "000203": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "血之贪食者",
+      "kind": "normal"
+    },
+    "000201": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "血骑士",
+      "kind": "normal"
+    },
+    "000202": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "皎洁死神",
+      "kind": "normal"
+    },
+    "000204": {
+      "char_cn": "悠丝缇亚",
+      "name_cn": "剑道社",
+      "kind": "normal"
+    },
+    "067603": {
+      "char_cn": "威廉明娜",
+      "name_cn": "水上乐园女王",
+      "kind": "normal"
+    },
+    "067601": {
+      "char_cn": "威廉明娜",
+      "name_cn": "钢铁君主",
+      "kind": "normal"
+    },
+    "067604": {
+      "char_cn": "威廉明娜",
+      "name_cn": "银雪凝光女王",
+      "kind": "normal"
+    },
+    "020801": {
+      "char_cn": "妖精弓手",
+      "name_cn": "星风之女",
+      "kind": "normal"
+    },
+    "020701": {
+      "char_cn": "女神官",
+      "name_cn": "地母神的祭司",
+      "kind": "normal"
+    },
+    "020901": {
+      "char_cn": "剑之圣女",
+      "name_cn": "至高神的大主教",
+      "kind": "normal"
+    },
+    "000306": {
+      "char_cn": "莎赫拉查德",
+      "name_cn": "泳池派对",
+      "kind": "normal"
+    },
+    "000396": {
+      "char_cn": "莎赫拉查德",
+      "name_cn": "泳池派对 · 尊爵",
+      "base_name_cn": "泳池派对",
+      "kind": "honor"
+    },
+    "000301": {
+      "char_cn": "莎赫拉查德",
+      "name_cn": "苍蓝魔女",
+      "kind": "normal"
+    },
+    "000303": {
+      "char_cn": "莎赫拉查德",
+      "name_cn": "魔法学校教授",
+      "kind": "normal"
+    },
+    "000304": {
+      "char_cn": "莎赫拉查德",
+      "name_cn": "代号S",
+      "kind": "normal"
+    },
+    "060501": {
+      "char_cn": "安娜塔西亚",
+      "name_cn": "和善女仆",
+      "kind": "normal"
+    },
+    "060502": {
+      "char_cn": "安娜塔西亚",
+      "name_cn": "热火涂鸦",
+      "kind": "normal"
+    },
+    "020201": {
+      "char_cn": "咏",
+      "name_cn": "温和的破坏者",
+      "kind": "normal"
+    },
+    "020601": {
+      "char_cn": "哥布林杀手",
+      "name_cn": "小鬼杀手",
+      "kind": "normal"
+    },
+    "000501": {
+      "char_cn": "鲁",
+      "name_cn": "白色猫咪",
+      "kind": "normal"
+    },
+    "000502": {
+      "char_cn": "鲁",
+      "name_cn": "小红帽",
+      "kind": "normal"
+    },
+    "000506": {
+      "char_cn": "鲁",
+      "name_cn": "流浪猫",
+      "kind": "normal"
+    },
+    "000504": {
+      "char_cn": "鲁",
+      "name_cn": "自然之爪",
+      "kind": "normal"
+    },
+    "103501": {
+      "char_cn": "比阿特丽丝",
+      "name_cn": "部族大战士",
+      "kind": "normal"
+    },
+    "100501": {
+      "char_cn": "威格",
+      "name_cn": "炸弹狂",
+      "kind": "normal"
+    },
+    "100502": {
+      "char_cn": "威格",
+      "name_cn": "炸弹帽衫",
+      "kind": "normal"
+    },
+    "103701": {
+      "char_cn": "阿里内斯",
+      "name_cn": "活力祭司",
+      "kind": "normal"
+    },
+    "101301": {
+      "char_cn": "艾玛",
+      "name_cn": "麻烦问题儿童",
+      "kind": "normal"
+    },
+    "101302": {
+      "char_cn": "艾玛",
+      "name_cn": "校园女王",
+      "kind": "normal"
+    },
+    "100401": {
+      "char_cn": "雷南特",
+      "name_cn": "战斗医生",
+      "kind": "normal"
+    },
+    "103201": {
+      "char_cn": "卡森",
+      "name_cn": "佣兵骑士",
+      "kind": "normal"
+    },
+    "103301": {
+      "char_cn": "黎迪雅",
+      "name_cn": "见习枪兵",
+      "kind": "normal"
+    },
+    "063301": {
+      "char_cn": "辛西亚",
+      "name_cn": "寒日温暖",
+      "kind": "normal"
+    },
+    "100201": {
+      "char_cn": "弗雷德",
+      "name_cn": "卢戈卫队",
+      "kind": "normal"
+    },
+    "100101": {
+      "char_cn": "君特",
+      "name_cn": "卢戈猎人",
+      "kind": "normal"
+    },
+    "063401": {
+      "char_cn": "茱莉",
+      "name_cn": "恢复师",
+      "kind": "normal"
+    },
+    "103401": {
+      "char_cn": "莉兹内",
+      "name_cn": "小猎人",
+      "kind": "normal"
+    },
+    "103601": {
+      "char_cn": "玛丽亚",
+      "name_cn": "大魔法师",
+      "kind": "normal"
+    }
+  },
+  "dating": {
+    "illust_dating13": {
+      "char_cn": "提尔",
+      "name_cn": "澄心无邪兔女郎"
+    },
+    "illust_dating21": {
+      "char_cn": "尤里",
+      "name_cn": "回归偶像"
+    },
+    "illust_dating1": {
+      "char_cn": "内布利斯",
+      "name_cn": "新进员工"
+    },
+    "illust_dating4": {
+      "char_cn": "泰瑞丝",
+      "name_cn": "保健部"
+    },
+    "illust_dating20": {
+      "char_cn": "达非",
+      "name_cn": "明月"
+    },
+    "illust_dating17": {
+      "char_cn": "帕莱特",
+      "name_cn": "奇迹紫罗兰"
+    },
+    "illust_dating11": {
+      "char_cn": "伊柯利普斯",
+      "name_cn": "恶梦兔女郎"
+    },
+    "illust_dating6": {
+      "char_cn": "威廉明娜",
+      "name_cn": "水上乐园女王"
+    }
+  }
+}

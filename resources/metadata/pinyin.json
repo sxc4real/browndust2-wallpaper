@@ -1,0 +1,2166 @@
+{
+ "ships": {
+  "拉德尔": {
+   "p": "ladeerlathel",
+   "i": "ll"
+  },
+  "悠丝缇亚": {
+   "p": "yousitiyajustia",
+   "i": "yj"
+  },
+  "君特": {
+   "p": "juntegynt",
+   "i": "jg"
+  },
+  "弗雷德": {
+   "p": "fuleidefred",
+   "i": "ff"
+  },
+  "莉西安": {
+   "p": "lixianlisianne",
+   "i": "ll"
+  },
+  "莎赫拉查德": {
+   "p": "shahelachadescheherazade",
+   "i": "ss"
+  },
+  "雷南特": {
+   "p": "leinanteremnunt",
+   "i": "lr"
+  },
+  "威格": {
+   "p": "weigewiggle",
+   "i": "ww"
+  },
+  "格雷": {
+   "p": "geleigray",
+   "i": "gg"
+  },
+  "卢克雷齐亚": {
+   "p": "lukeleiqiyalucrezia",
+   "i": "ll"
+  },
+  "维尔尼": {
+   "p": "weiernibernie",
+   "i": "wb"
+  },
+  "鲁": {
+   "p": "lurou",
+   "i": "lr"
+  },
+  "奥尔施塔因": {
+   "p": "aoershitayinolstein",
+   "i": "ao"
+  },
+  "莎美": {
+   "p": "shameisamay",
+   "i": "ss"
+  },
+  "克莱": {
+   "p": "kelaikry",
+   "i": "kk"
+  },
+  "杰登": {
+   "p": "jiedengjayden",
+   "i": "jj"
+  },
+  "艾玛": {
+   "p": "aimaemma",
+   "i": "ae"
+  },
+  "伊柯利普斯": {
+   "p": "yikelipusieclipse",
+   "i": "ye"
+  },
+  "露比雅": {
+   "p": "lubiyarubia",
+   "i": "lr"
+  },
+  "席比雅": {
+   "p": "xibiyasylvia",
+   "i": "xs"
+  },
+  "莉亚特里斯": {
+   "p": "liyatelisiliatris",
+   "i": "ll"
+  },
+  "赛尔": {
+   "p": "saierseir",
+   "i": "ss"
+  },
+  "海伦娜": {
+   "p": "hailunnahelena",
+   "i": "hh"
+  },
+  "艾尼尔": {
+   "p": "ainiereleaneer",
+   "i": "ae"
+  },
+  "西利亚": {
+   "p": "xiliyacelia",
+   "i": "xc"
+  },
+  "卡森": {
+   "p": "kasencarlson",
+   "i": "kc"
+  },
+  "黎迪雅": {
+   "p": "lidiyalydia",
+   "i": "ll"
+  },
+  "莉兹内": {
+   "p": "lizineirigenette",
+   "i": "lr"
+  },
+  "比阿特丽丝": {
+   "p": "biatelisibeatrice",
+   "i": "bb"
+  },
+  "玛丽亚": {
+   "p": "maliyamaria",
+   "i": "mm"
+  },
+  "阿里内斯": {
+   "p": "alineisiarines",
+   "i": "aa"
+  },
+  "安娜塔西亚": {
+   "p": "annataxiyaanastasia",
+   "i": "aa"
+  },
+  "莱克莉斯": {
+   "p": "laikelisilecliss",
+   "i": "ll"
+  },
+  "拉菲娜": {
+   "p": "lafeinarafina",
+   "i": "lr"
+  },
+  "爱丽洁": {
+   "p": "ailijieelise",
+   "i": "ae"
+  },
+  "安德鲁": {
+   "p": "andeluandrew",
+   "i": "aa"
+  },
+  "艾瑞克": {
+   "p": "airuikealec",
+   "i": "aa"
+  },
+  "泰瑞丝": {
+   "p": "tairuisiteresse",
+   "i": "tt"
+  },
+  "黛安娜": {
+   "p": "daiannadiana",
+   "i": "dd"
+  },
+  "英格利得": {
+   "p": "yinggelideingrid",
+   "i": "yi"
+  },
+  "辛西亚": {
+   "p": "xinxiyacynthia",
+   "i": "xc"
+  },
+  "茱莉": {
+   "p": "zhulijulie",
+   "i": "zj"
+  },
+  "蕾拉": {
+   "p": "leilalayla",
+   "i": "ll"
+  },
+  "安洁莉卡": {
+   "p": "anjielikaangelica",
+   "i": "aa"
+  },
+  "班塔纳": {
+   "p": "bantanaventana",
+   "i": "bv"
+  },
+  "克蕾西亚": {
+   "p": "keleixiyaglacia",
+   "i": "kg"
+  },
+  "杰尼斯": {
+   "p": "jienisizenith",
+   "i": "jz"
+  },
+  "纳罗达斯": {
+   "p": "naluodasinartas",
+   "i": "nn"
+  },
+  "达非": {
+   "p": "dafeidalvi",
+   "i": "dd"
+  },
+  "尤里": {
+   "p": "youliyuri",
+   "i": "yy"
+  },
+  "格兰希特": {
+   "p": "gelanxitegranhildr",
+   "i": "gg"
+  },
+  "芮彼泰雅": {
+   "p": "ruibitaiyarefithea",
+   "i": "rr"
+  },
+  "厄尔比斯": {
+   "p": "eerbisielpis",
+   "i": "ee"
+  },
+  "罗安": {
+   "p": "luoanloen",
+   "i": "ll"
+  },
+  "艾莉丝": {
+   "p": "ailisieris",
+   "i": "ae"
+  },
+  "洛琪希": {
+   "p": "luoqixiroxy",
+   "i": "lr"
+  },
+  "贝那卡": {
+   "p": "beinakavenaka",
+   "i": "bv"
+  },
+  "内布利斯": {
+   "p": "neibulisinebris",
+   "i": "nn"
+  },
+  "神圣悠丝缇亚": {
+   "p": "shenshengyousitiyasacredjustia",
+   "i": "ss"
+  },
+  "莱维亚": {
+   "p": "laiweiyalevia",
+   "i": "ll"
+  },
+  "墨菲亚": {
+   "p": "mofeiyamorpeah",
+   "i": "mm"
+  },
+  "米卡艾拉": {
+   "p": "mikaailamichaela",
+   "i": "mm"
+  },
+  "奥利维耶": {
+   "p": "aoliweiyeolivier",
+   "i": "ao"
+  },
+  "咏": {
+   "p": "yongyomi",
+   "i": "yy"
+  },
+  "夜樱": {
+   "p": "yeyingyozakura",
+   "i": "yy"
+  },
+  "雪泉": {
+   "p": "xuequanyumi",
+   "i": "xy"
+  },
+  "日影": {
+   "p": "riyinghikage",
+   "i": "rh"
+  },
+  "卢班希亚": {
+   "p": "lubanxiyaluvencia",
+   "i": "ll"
+  },
+  "布莱德": {
+   "p": "bulaideblade",
+   "i": "bb"
+  },
+  "黎维塔": {
+   "p": "liweitaliberta",
+   "i": "ll"
+  },
+  "哥布林杀手": {
+   "p": "gebulinshashougoblinslayer",
+   "i": "gg"
+  },
+  "女神官": {
+   "p": "nvshenguanpriestess",
+   "i": "np"
+  },
+  "妖精弓手": {
+   "p": "yaojinggongshouhighelfarcher",
+   "i": "yh"
+  },
+  "剑之圣女": {
+   "p": "jianzhishengnvswordmaiden",
+   "i": "js"
+  },
+  "威廉明娜": {
+   "p": "weilianmingnawilhelmina",
+   "i": "ww"
+  },
+  "索尼娅": {
+   "p": "suoniyasonya",
+   "i": "ss"
+  },
+  "达丽安": {
+   "p": "daliandarian",
+   "i": "dd"
+  },
+  "提尔": {
+   "p": "tiertyr",
+   "i": "tt"
+  },
+  "帕莱特": {
+   "p": "palaitepalette",
+   "i": "pp"
+  },
+  "马莫尼勒": {
+   "p": "mamonileimamonir",
+   "i": "mm"
+  },
+  "葛拉娜德": {
+   "p": "gelanadegranadair",
+   "i": "gg"
+  },
+  "斑鸠": {
+   "p": "banjiuikaruga",
+   "i": "bi"
+  },
+  "内肯达莉亚": {
+   "p": "neikendaliyanekyndalia",
+   "i": "nn"
+  },
+  "羽前京香": {
+   "p": "yuqianjingxiangkyoukauzen",
+   "i": "yk"
+  },
+  "出云天花": {
+   "p": "chuyuntianhuatenkaizumo",
+   "i": "ct"
+  },
+  "山城恋": {
+   "p": "shanchenglianrenyamashiro",
+   "i": "sr"
+  },
+  "阿奇拉": {
+   "p": "aqilaaquila",
+   "i": "aa"
+  },
+  "斐杰": {
+   "p": "feijievalze",
+   "i": "fv"
+  }
+ },
+ "skins": {
+  "卢戈猎人": {
+   "p": "lugelieren",
+   "i": "l"
+  },
+  "卢戈猎人 · 立绘": {
+   "p": "lugelieren ",
+   "i": "l"
+  },
+  "卢戈卫队": {
+   "p": "lugeweidui",
+   "i": "l"
+  },
+  "卢戈卫队 · 立绘": {
+   "p": "lugeweidui ",
+   "i": "l"
+  },
+  "流浪神职者": {
+   "p": "liulangshenzhizhe",
+   "i": "l"
+  },
+  "流浪神职者 · 立绘": {
+   "p": "liulangshenzhizhe ",
+   "i": "l"
+  },
+  "战斗医生": {
+   "p": "zhandouyisheng",
+   "i": "z"
+  },
+  "炸弹狂": {
+   "p": "zhadankuang",
+   "i": "z"
+  },
+  "炸弹狂 · Ultimate": {
+   "p": "zhadankuang ",
+   "i": "z"
+  },
+  "炸弹帽衫": {
+   "p": "zhadanmaoshan",
+   "i": "z"
+  },
+  "炸弹帽衫 · 立绘": {
+   "p": "zhadanmaoshan ",
+   "i": "z"
+  },
+  "诱惑之翼": {
+   "p": "youhuozhiyi",
+   "i": "y"
+  },
+  "侠盗少女": {
+   "p": "xiadaoshaonv",
+   "i": "x"
+  },
+  "侠盗少女 · 立绘": {
+   "p": "xiadaoshaonv ",
+   "i": "x"
+  },
+  "恶魔之女": {
+   "p": "emozhinv",
+   "i": "e"
+  },
+  "恶魔之女 · Ultimate": {
+   "p": "emozhinv ",
+   "i": "e"
+  },
+  "B级偶像": {
+   "p": "bjiouxiang",
+   "i": "b"
+  },
+  "B级偶像 · Ultimate": {
+   "p": "bjiouxiang ",
+   "i": "b"
+  },
+  "B级偶像 · 立绘": {
+   "p": "bjiouxiang ",
+   "i": "b"
+  },
+  "新进员工": {
+   "p": "xinjinyuangong",
+   "i": "x"
+  },
+  "新进员工 · Ultimate": {
+   "p": "xinjinyuangong ",
+   "i": "x"
+  },
+  "美少女信奉者": {
+   "p": "meishaonvxinfengzhe",
+   "i": "m"
+  },
+  "漫画研究社": {
+   "p": "manhuayanjiushe",
+   "i": "m"
+  },
+  "麻烦问题儿童": {
+   "p": "mafanwentiertong",
+   "i": "m"
+  },
+  "校园女王": {
+   "p": "xiaoyuannvwang",
+   "i": "x"
+  },
+  "校园女王 · 立绘": {
+   "p": "xiaoyuannvwang ",
+   "i": "x"
+  },
+  "深情解放者": {
+   "p": "shenqingjiefangzhe",
+   "i": "s"
+  },
+  "深情解放者 · 立绘": {
+   "p": "shenqingjiefangzhe ",
+   "i": "s"
+  },
+  "和善学生": {
+   "p": "heshanxuesheng",
+   "i": "h"
+  },
+  "解放掠夺者": {
+   "p": "jiefanglveduozhe",
+   "i": "j"
+  },
+  "粗暴学生": {
+   "p": "cubaoxuesheng",
+   "i": "c"
+  },
+  "诅咒之星": {
+   "p": "zuzhouzhixing",
+   "i": "z"
+  },
+  "诅咒之星 · Ultimate": {
+   "p": "zuzhouzhixing ",
+   "i": "z"
+  },
+  "诅咒之星 · 立绘": {
+   "p": "zuzhouzhixing ",
+   "i": "z"
+  },
+  "佣兵骑士": {
+   "p": "yongbingqishi",
+   "i": "y"
+  },
+  "佣兵骑士 · Ultimate": {
+   "p": "yongbingqishi ",
+   "i": "y"
+  },
+  "见习枪兵": {
+   "p": "jianxiqiangbing",
+   "i": "j"
+  },
+  "见习枪兵 · Ultimate": {
+   "p": "jianxiqiangbing ",
+   "i": "j"
+  },
+  "小猎人": {
+   "p": "xiaolieren",
+   "i": "x"
+  },
+  "小猎人 · Ultimate": {
+   "p": "xiaolieren ",
+   "i": "x"
+  },
+  "部族大战士": {
+   "p": "buzudazhanshi",
+   "i": "b"
+  },
+  "部族大战士 · Ultimate": {
+   "p": "buzudazhanshi ",
+   "i": "b"
+  },
+  "大魔法师": {
+   "p": "damofashi",
+   "i": "d"
+  },
+  "活力祭司": {
+   "p": "huolijisi",
+   "i": "h"
+  },
+  "草药猎人": {
+   "p": "caoyaolieren",
+   "i": "c"
+  },
+  "草药猎人 · Ultimate": {
+   "p": "caoyaolieren ",
+   "i": "c"
+  },
+  "草药猎人 · 立绘": {
+   "p": "caoyaolieren ",
+   "i": "c"
+  },
+  "孤独生还者": {
+   "p": "gudushenghuanzhe",
+   "i": "g"
+  },
+  "孤独生还者 · 立绘": {
+   "p": "gudushenghuanzhe ",
+   "i": "g"
+  },
+  "霍尔蒙克斯": {
+   "p": "huoermengkesi",
+   "i": "h"
+  },
+  "霍尔蒙克斯 · Ultimate": {
+   "p": "huoermengkesi ",
+   "i": "h"
+  },
+  "霍尔蒙克斯 · 立绘": {
+   "p": "huoermengkesi ",
+   "i": "h"
+  },
+  "暗黑骑士": {
+   "p": "anheiqishi",
+   "i": "a"
+  },
+  "暗黑骑士 · 立绘": {
+   "p": "anheiqishi ",
+   "i": "a"
+  },
+  "复仇的誓言": {
+   "p": "fuchoudeshiyan",
+   "i": "f"
+  },
+  "复仇的誓言 · 立绘": {
+   "p": "fuchoudeshiyan ",
+   "i": "f"
+  },
+  "泳池派对": {
+   "p": "yongchipaidui",
+   "i": "y"
+  },
+  "血骑士": {
+   "p": "xueqishi",
+   "i": "x"
+  },
+  "血骑士 · Ultimate": {
+   "p": "xueqishi ",
+   "i": "x"
+  },
+  "血骑士 · 立绘": {
+   "p": "xueqishi ",
+   "i": "x"
+  },
+  "皎洁死神": {
+   "p": "jiaojiesishen",
+   "i": "j"
+  },
+  "皎洁死神 · Ultimate": {
+   "p": "jiaojiesishen ",
+   "i": "j"
+  },
+  "皎洁死神 · 立绘": {
+   "p": "jiaojiesishen ",
+   "i": "j"
+  },
+  "血之贪食者": {
+   "p": "xuezhitanshizhe",
+   "i": "x"
+  },
+  "血之贪食者 · Ultimate": {
+   "p": "xuezhitanshizhe ",
+   "i": "x"
+  },
+  "剑道社": {
+   "p": "jiandaoshe",
+   "i": "j"
+  },
+  "剑道社 · Ultimate": {
+   "p": "jiandaoshe ",
+   "i": "j"
+  },
+  "剑道社 · 立绘": {
+   "p": "jiandaoshe ",
+   "i": "j"
+  },
+  "泳池派对 · Ultimate": {
+   "p": "yongchipaidui ",
+   "i": "y"
+  },
+  "Hot Summer Dream": {
+   "p": "hotsummerdream",
+   "i": "h"
+  },
+  "Hot Summer Dream · 约会": {
+   "p": "hotsummerdream",
+   "i": "h"
+  },
+  "Hot Summer Dream · Ultimate": {
+   "p": "hotsummerdream",
+   "i": "h"
+  },
+  "苍蓝魔女": {
+   "p": "canglanmonv",
+   "i": "c"
+  },
+  "苍蓝魔女 · Ultimate": {
+   "p": "canglanmonv ",
+   "i": "c"
+  },
+  "苍蓝魔女 · 立绘": {
+   "p": "canglanmonv ",
+   "i": "c"
+  },
+  "魔法学校教授": {
+   "p": "mofaxuexiaojiaoshou",
+   "i": "m"
+  },
+  "魔法学校教授 · Ultimate": {
+   "p": "mofaxuexiaojiaoshou ",
+   "i": "m"
+  },
+  "代号S": {
+   "p": "daihaos",
+   "i": "d"
+  },
+  "代号S · Ultimate": {
+   "p": "daihaos ",
+   "i": "d"
+  },
+  "代号S · 立绘": {
+   "p": "daihaos ",
+   "i": "d"
+  },
+  "Deliberate Ace": {
+   "p": "deliberateace",
+   "i": "d"
+  },
+  "Deliberate Ace · 约会": {
+   "p": "deliberateace",
+   "i": "d"
+  },
+  "Deliberate Ace · Ultimate": {
+   "p": "deliberateace",
+   "i": "d"
+  },
+  "迷雾神射手": {
+   "p": "miwushensheshou",
+   "i": "m"
+  },
+  "迷雾神射手 · Ultimate": {
+   "p": "miwushensheshou ",
+   "i": "m"
+  },
+  "迷雾神射手 · 立绘": {
+   "p": "miwushensheshou ",
+   "i": "m"
+  },
+  "B级老板": {
+   "p": "bjilaoban",
+   "i": "b"
+  },
+  "B级老板 · 立绘": {
+   "p": "bjilaoban ",
+   "i": "b"
+  },
+  "先锋大将": {
+   "p": "xianfengdajiang",
+   "i": "x"
+  },
+  "先锋大将 · 立绘": {
+   "p": "xianfengdajiang ",
+   "i": "x"
+  },
+  "白色猫咪": {
+   "p": "baisemaomi",
+   "i": "b"
+  },
+  "白色猫咪 · Ultimate": {
+   "p": "baisemaomi ",
+   "i": "b"
+  },
+  "白色猫咪 · 立绘": {
+   "p": "baisemaomi ",
+   "i": "b"
+  },
+  "小红帽": {
+   "p": "xiaohongmao",
+   "i": "x"
+  },
+  "小红帽 · Ultimate": {
+   "p": "xiaohongmao ",
+   "i": "x"
+  },
+  "小红帽 · 立绘": {
+   "p": "xiaohongmao ",
+   "i": "x"
+  },
+  "自然之爪": {
+   "p": "ziranzhizhao",
+   "i": "z"
+  },
+  "自然之爪 · Ultimate": {
+   "p": "ziranzhizhao ",
+   "i": "z"
+  },
+  "自然之爪 · 立绘": {
+   "p": "ziranzhizhao ",
+   "i": "z"
+  },
+  "流浪猫": {
+   "p": "liulangmao",
+   "i": "l"
+  },
+  "流浪猫 · Ultimate": {
+   "p": "liulangmao ",
+   "i": "l"
+  },
+  "魔物学家": {
+   "p": "mowuxuejia",
+   "i": "m"
+  },
+  "魔物学家 · 立绘": {
+   "p": "mowuxuejia ",
+   "i": "m"
+  },
+  "青云道士": {
+   "p": "qingyundaoshi",
+   "i": "q"
+  },
+  "青云道士 · Ultimate": {
+   "p": "qingyundaoshi ",
+   "i": "q"
+  },
+  "空间魔女": {
+   "p": "kongjianmonv",
+   "i": "k"
+  },
+  "空间魔女 · Ultimate": {
+   "p": "kongjianmonv ",
+   "i": "k"
+  },
+  "空间魔女 · 立绘": {
+   "p": "kongjianmonv ",
+   "i": "k"
+  },
+  "恶梦兔女郎": {
+   "p": "emengtunvlang",
+   "i": "e"
+  },
+  "恶梦兔女郎 · 约会": {
+   "p": "emengtunvlang ",
+   "i": "e"
+  },
+  "恶梦兔女郎 · Ultimate": {
+   "p": "emengtunvlang ",
+   "i": "e"
+  },
+  "海滨度假": {
+   "p": "haibindujia",
+   "i": "h"
+  },
+  "海滨度假 · Ultimate": {
+   "p": "haibindujia ",
+   "i": "h"
+  },
+  "梦中的新娘": {
+   "p": "mengzhongdexinniang",
+   "i": "m"
+  },
+  "梦中的新娘 · Ultimate": {
+   "p": "mengzhongdexinniang ",
+   "i": "m"
+  },
+  "沙漠之刺": {
+   "p": "shamozhici",
+   "i": "s"
+  },
+  "沙漠之刺 · Ultimate": {
+   "p": "shamozhici ",
+   "i": "s"
+  },
+  "沙漠之刺 · 立绘": {
+   "p": "shamozhici ",
+   "i": "s"
+  },
+  "大海女帝": {
+   "p": "dahainvdi",
+   "i": "d"
+  },
+  "大海女帝 · Ultimate": {
+   "p": "dahainvdi ",
+   "i": "d"
+  },
+  "女仆代号C": {
+   "p": "nvpudaihaoc",
+   "i": "n"
+  },
+  "女仆代号C · Ultimate": {
+   "p": "nvpudaihaoc ",
+   "i": "n"
+  },
+  "女仆比基尼": {
+   "p": "nvpubijini",
+   "i": "n"
+  },
+  "女仆比基尼 · Ultimate": {
+   "p": "nvpubijini ",
+   "i": "n"
+  },
+  "沙漠之花": {
+   "p": "shamozhihua",
+   "i": "s"
+  },
+  "沙漠之花 · Ultimate": {
+   "p": "shamozhihua ",
+   "i": "s"
+  },
+  "沙漠之花 · 立绘": {
+   "p": "shamozhihua ",
+   "i": "s"
+  },
+  "剑后": {
+   "p": "jianhou",
+   "i": "j"
+  },
+  "剑后 · Ultimate": {
+   "p": "jianhou ",
+   "i": "j"
+  },
+  "海军队长": {
+   "p": "haijunduizhang",
+   "i": "h"
+  },
+  "海军队长 · Ultimate": {
+   "p": "haijunduizhang ",
+   "i": "h"
+  },
+  "比基尼特工": {
+   "p": "bijinitegong",
+   "i": "b"
+  },
+  "比基尼特工 · 约会": {
+   "p": "bijinitegong ",
+   "i": "b"
+  },
+  "比基尼特工 · Ultimate": {
+   "p": "bijinitegong ",
+   "i": "b"
+  },
+  "Crimson Lotus": {
+   "p": "crimsonlotus",
+   "i": "c"
+  },
+  "Crimson Lotus · Ultimate": {
+   "p": "crimsonlotus",
+   "i": "c"
+  },
+  "Crimson Lotus · 立绘": {
+   "p": "crimsonlotus",
+   "i": "c"
+  },
+  "毁灭天使": {
+   "p": "huimietianshi",
+   "i": "h"
+  },
+  "毁灭天使 · Ultimate": {
+   "p": "huimietianshi ",
+   "i": "h"
+  },
+  "毁灭天使 · 立绘": {
+   "p": "huimietianshi ",
+   "i": "h"
+  },
+  "保健部": {
+   "p": "baojianbu",
+   "i": "b"
+  },
+  "保健部 · 约会": {
+   "p": "baojianbu ",
+   "i": "b"
+  },
+  "保健部 · Ultimate": {
+   "p": "baojianbu ",
+   "i": "b"
+  },
+  "海滨天使": {
+   "p": "haibintianshi",
+   "i": "h"
+  },
+  "海滨天使 · Ultimate": {
+   "p": "haibintianshi ",
+   "i": "h"
+  },
+  "Milky Bikini": {
+   "p": "milkybikini",
+   "i": "m"
+  },
+  "Milky Bikini · 约会": {
+   "p": "milkybikini",
+   "i": "m"
+  },
+  "Milky Bikini · Ultimate": {
+   "p": "milkybikini",
+   "i": "m"
+  },
+  "罗戴夫之星": {
+   "p": "luodaifuzhixing",
+   "i": "l"
+  },
+  "罗戴夫之星 · Ultimate": {
+   "p": "luodaifuzhixing ",
+   "i": "l"
+  },
+  "罗戴夫之星 · 立绘": {
+   "p": "luodaifuzhixing ",
+   "i": "l"
+  },
+  "霓虹跟踪狂": {
+   "p": "nihonggenzongkuang",
+   "i": "n"
+  },
+  "霓虹跟踪狂 · Ultimate": {
+   "p": "nihonggenzongkuang ",
+   "i": "n"
+  },
+  "女仆代号R": {
+   "p": "nvpudaihaor",
+   "i": "n"
+  },
+  "女仆代号R · Ultimate": {
+   "p": "nvpudaihaor ",
+   "i": "n"
+  },
+  "未知探究者": {
+   "p": "weizhitanjiuzhe",
+   "i": "w"
+  },
+  "未知探究者 · Ultimate": {
+   "p": "weizhitanjiuzhe ",
+   "i": "w"
+  },
+  "魔法匠心": {
+   "p": "mofajiangxin",
+   "i": "m"
+  },
+  "魔法匠心 · Ultimate": {
+   "p": "mofajiangxin ",
+   "i": "m"
+  },
+  "魔法匠心 · 立绘": {
+   "p": "mofajiangxin ",
+   "i": "m"
+  },
+  "反乌托邦": {
+   "p": "fanwutuobang",
+   "i": "f"
+  },
+  "反乌托邦 · Ultimate": {
+   "p": "fanwutuobang ",
+   "i": "f"
+  },
+  "创造铁砧": {
+   "p": "chuangzaotiezhen",
+   "i": "c"
+  },
+  "创造铁砧 · 立绘": {
+   "p": "chuangzaotiezhen ",
+   "i": "c"
+  },
+  "救赎之手": {
+   "p": "jiushuzhishou",
+   "i": "j"
+  },
+  "救赎之手 · Ultimate": {
+   "p": "jiushuzhishou ",
+   "i": "j"
+  },
+  "最后的希望": {
+   "p": "zuihoudexiwang",
+   "i": "z"
+  },
+  "最后的希望 · Ultimate": {
+   "p": "zuihoudexiwang ",
+   "i": "z"
+  },
+  "田径社社员": {
+   "p": "tianjingshesheyuan",
+   "i": "t"
+  },
+  "田径社社员 · Ultimate": {
+   "p": "tianjingshesheyuan ",
+   "i": "t"
+  },
+  "名人兔女郎": {
+   "p": "mingrentunvlang",
+   "i": "m"
+  },
+  "名人兔女郎 · 约会": {
+   "p": "mingrentunvlang ",
+   "i": "m"
+  },
+  "名人兔女郎 · Ultimate": {
+   "p": "mingrentunvlang ",
+   "i": "m"
+  },
+  "迷宫的门卫": {
+   "p": "migongdemenwei",
+   "i": "m"
+  },
+  "迷宫的门卫 · Ultimate": {
+   "p": "migongdemenwei ",
+   "i": "m"
+  },
+  "松散的救生员": {
+   "p": "songsandejiushengyuan",
+   "i": "s"
+  },
+  "松散的救生员 · Ultimate": {
+   "p": "songsandejiushengyuan ",
+   "i": "s"
+  },
+  "新进员工 · 约会": {
+   "p": "xinjinyuangong ",
+   "i": "x"
+  },
+  "Lucky Bikini": {
+   "p": "luckybikini",
+   "i": "l"
+  },
+  "Lucky Bikini · Ultimate": {
+   "p": "luckybikini",
+   "i": "l"
+  },
+  "白日梦兔女郎": {
+   "p": "bairimengtunvlang",
+   "i": "b"
+  },
+  "白日梦兔女郎 · 约会": {
+   "p": "bairimengtunvlang ",
+   "i": "b"
+  },
+  "白日梦兔女郎 · Ultimate": {
+   "p": "bairimengtunvlang ",
+   "i": "b"
+  },
+  "使徒": {
+   "p": "shitu",
+   "i": "s"
+  },
+  "使徒 · Ultimate": {
+   "p": "shitu ",
+   "i": "s"
+  },
+  "找回的命运": {
+   "p": "zhaohuidemingyun",
+   "i": "z"
+  },
+  "找回的命运 · Ultimate": {
+   "p": "zhaohuidemingyun ",
+   "i": "z"
+  },
+  "信实之翼": {
+   "p": "xinshizhiyi",
+   "i": "x"
+  },
+  "信实之翼 · Ultimate": {
+   "p": "xinshizhiyi ",
+   "i": "x"
+  },
+  "堕落之翼": {
+   "p": "duoluozhiyi",
+   "i": "d"
+  },
+  "堕落之翼 · Ultimate": {
+   "p": "duoluozhiyi ",
+   "i": "d"
+  },
+  "传奇退役": {
+   "p": "chuanqituiyi",
+   "i": "c"
+  },
+  "传奇退役 · 约会": {
+   "p": "chuanqituiyi ",
+   "i": "c"
+  },
+  "传奇退役 · Ultimate": {
+   "p": "chuanqituiyi ",
+   "i": "c"
+  },
+  "传奇退役 · 立绘": {
+   "p": "chuanqituiyi ",
+   "i": "c"
+  },
+  "温泉剑客": {
+   "p": "wenquanjianke",
+   "i": "w"
+  },
+  "温泉剑客 · Ultimate": {
+   "p": "wenquanjianke ",
+   "i": "w"
+  },
+  "温泉剑客 · 立绘": {
+   "p": "wenquanjianke ",
+   "i": "w"
+  },
+  "小公主": {
+   "p": "xiaogongzhu",
+   "i": "x"
+  },
+  "小公主 · Ultimate": {
+   "p": "xiaogongzhu ",
+   "i": "x"
+  },
+  "Tender Dream": {
+   "p": "tenderdream",
+   "i": "t"
+  },
+  "Tender Dream · Ultimate": {
+   "p": "tenderdream",
+   "i": "t"
+  },
+  "暗黑圣女": {
+   "p": "anheishengnv",
+   "i": "a"
+  },
+  "暗黑圣女 · Ultimate": {
+   "p": "anheishengnv ",
+   "i": "a"
+  },
+  "温泉管理员": {
+   "p": "wenquanguanliyuan",
+   "i": "w"
+  },
+  "温泉管理员 · Ultimate": {
+   "p": "wenquanguanliyuan ",
+   "i": "w"
+  },
+  "奇迹玫瑰": {
+   "p": "qijimeigui",
+   "i": "q"
+  },
+  "奇迹玫瑰 · Ultimate": {
+   "p": "qijimeigui ",
+   "i": "q"
+  },
+  "Hedonist": {
+   "p": "hedonist",
+   "i": "h"
+  },
+  "Hedonist · 约会": {
+   "p": "hedonist",
+   "i": "h"
+  },
+  "Hedonist · Ultimate": {
+   "p": "hedonist",
+   "i": "h"
+  },
+  "Hedonist · 立绘": {
+   "p": "hedonist",
+   "i": "h"
+  },
+  "潜藏的梦": {
+   "p": "qiancangdemeng",
+   "i": "q"
+  },
+  "潜藏的梦 · Ultimate": {
+   "p": "qiancangdemeng ",
+   "i": "q"
+  },
+  "卖南瓜的少女": {
+   "p": "mainanguadeshaonv",
+   "i": "m"
+  },
+  "卖南瓜的少女 · Ultimate": {
+   "p": "mainanguadeshaonv ",
+   "i": "m"
+  },
+  "启示之梦": {
+   "p": "qishizhimeng",
+   "i": "q"
+  },
+  "启示之梦 · Ultimate": {
+   "p": "qishizhimeng ",
+   "i": "q"
+  },
+  "半糖余韵兔女郎": {
+   "p": "bantangyuyuntunvlang",
+   "i": "b"
+  },
+  "半糖余韵兔女郎 · Ultimate": {
+   "p": "bantangyuyuntunvlang ",
+   "i": "b"
+  },
+  "Herald of Enlightenment": {
+   "p": "heraldofenlightenment",
+   "i": "h"
+  },
+  "Herald of Enlightenment · Ultimate": {
+   "p": "heraldofenlightenment",
+   "i": "h"
+  },
+  "星光守护者": {
+   "p": "xingguangshouhuzhe",
+   "i": "x"
+  },
+  "星光守护者 · Ultimate": {
+   "p": "xingguangshouhuzhe ",
+   "i": "x"
+  },
+  "澄心无邪兔女郎": {
+   "p": "chengxinwuxietunvlang",
+   "i": "c"
+  },
+  "澄心无邪兔女郎 · 约会": {
+   "p": "chengxinwuxietunvlang ",
+   "i": "c"
+  },
+  "澄心无邪兔女郎 · Ultimate": {
+   "p": "chengxinwuxietunvlang ",
+   "i": "c"
+  },
+  "Clumsy Wuff": {
+   "p": "clumsywuff",
+   "i": "c"
+  },
+  "Clumsy Wuff · Ultimate": {
+   "p": "clumsywuff",
+   "i": "c"
+  },
+  "Clumsy Wuff · 立绘": {
+   "p": "clumsywuff",
+   "i": "c"
+  },
+  "惊悚之梦": {
+   "p": "jingsongzhimeng",
+   "i": "j"
+  },
+  "惊悚之梦 · Ultimate": {
+   "p": "jingsongzhimeng ",
+   "i": "j"
+  },
+  "奇迹紫罗兰": {
+   "p": "qijiziluolan",
+   "i": "q"
+  },
+  "奇迹紫罗兰 · 约会": {
+   "p": "qijiziluolan ",
+   "i": "q"
+  },
+  "奇迹紫罗兰 · Ultimate": {
+   "p": "qijiziluolan ",
+   "i": "q"
+  },
+  "神枪手": {
+   "p": "shenqiangshou",
+   "i": "s"
+  },
+  "神枪手 · Ultimate": {
+   "p": "shenqiangshou ",
+   "i": "s"
+  },
+  "白缕轻缠木乃伊": {
+   "p": "bailvqingchanmunaiyi",
+   "i": "b"
+  },
+  "白缕轻缠木乃伊 · Ultimate": {
+   "p": "bailvqingchanmunaiyi ",
+   "i": "b"
+  },
+  "白缕轻缠木乃伊 · 立绘": {
+   "p": "bailvqingchanmunaiyi ",
+   "i": "b"
+  },
+  "受祝福的冒险家": {
+   "p": "shouzhufudemaoxianjia",
+   "i": "s"
+  },
+  "受祝福的冒险家 · Ultimate": {
+   "p": "shouzhufudemaoxianjia ",
+   "i": "s"
+  },
+  "只属于你的猫咪": {
+   "p": "zhishuyunidemaomi",
+   "i": "z"
+  },
+  "只属于你的猫咪 · Ultimate": {
+   "p": "zhishuyunidemaomi ",
+   "i": "z"
+  },
+  "受尊敬的师傅": {
+   "p": "shouzunjingdeshifu",
+   "i": "s"
+  },
+  "受尊敬的师傅 · Ultimate": {
+   "p": "shouzunjingdeshifu ",
+   "i": "s"
+  },
+  "泄露的欲望": {
+   "p": "xieloudeyuwang",
+   "i": "x"
+  },
+  "泄露的欲望 · Ultimate": {
+   "p": "xieloudeyuwang ",
+   "i": "x"
+  },
+  "温和的破坏者": {
+   "p": "wenhedepohuaizhe",
+   "i": "w"
+  },
+  "温和的破坏者 · Ultimate": {
+   "p": "wenhedepohuaizhe ",
+   "i": "w"
+  },
+  "信念之拳": {
+   "p": "xinnianzhiquan",
+   "i": "x"
+  },
+  "信念之拳 · Ultimate": {
+   "p": "xinnianzhiquan ",
+   "i": "x"
+  },
+  "雪花之舞": {
+   "p": "xuehuazhiwu",
+   "i": "x"
+  },
+  "雪花之舞 · Ultimate": {
+   "p": "xuehuazhiwu ",
+   "i": "x"
+  },
+  "和蔼的无情": {
+   "p": "heaidewuqing",
+   "i": "h"
+  },
+  "和蔼的无情 · Ultimate": {
+   "p": "heaidewuqing ",
+   "i": "h"
+  },
+  "小鬼杀手": {
+   "p": "xiaoguishashou",
+   "i": "x"
+  },
+  "小鬼杀手 · Ultimate": {
+   "p": "xiaoguishashou ",
+   "i": "x"
+  },
+  "地母神的祭司": {
+   "p": "dimushendejisi",
+   "i": "d"
+  },
+  "地母神的祭司 · Ultimate": {
+   "p": "dimushendejisi ",
+   "i": "d"
+  },
+  "星风之女": {
+   "p": "xingfengzhinv",
+   "i": "x"
+  },
+  "星风之女 · Ultimate": {
+   "p": "xingfengzhinv ",
+   "i": "x"
+  },
+  "至高神的大主教": {
+   "p": "zhigaoshendedazhujiao",
+   "i": "z"
+  },
+  "至高神的大主教 · Ultimate": {
+   "p": "zhigaoshendedazhujiao ",
+   "i": "z"
+  },
+  "纯净之焰": {
+   "p": "chunjingzhiyan",
+   "i": "c"
+  },
+  "纯净之焰 · Ultimate": {
+   "p": "chunjingzhiyan ",
+   "i": "c"
+  },
+  "纯净之焰 · 立绘": {
+   "p": "chunjingzhiyan ",
+   "i": "c"
+  },
+  "无穷之锁": {
+   "p": "wuqiongzhisuo",
+   "i": "w"
+  },
+  "无穷之锁 · Ultimate": {
+   "p": "wuqiongzhisuo ",
+   "i": "w"
+  },
+  "天御鸟命": {
+   "p": "tianyuniaoming",
+   "i": "t"
+  },
+  "天御鸟命 · Ultimate": {
+   "p": "tianyuniaoming ",
+   "i": "t"
+  },
+  "Special Date": {
+   "p": "specialdate",
+   "i": "s"
+  },
+  "Special Date · Ultimate": {
+   "p": "specialdate",
+   "i": "s"
+  },
+  "无限宇宙之全一": {
+   "p": "wuxianyuzhouzhiquanyi",
+   "i": "w"
+  },
+  "无限宇宙之全一 · Ultimate": {
+   "p": "wuxianyuzhouzhiquanyi ",
+   "i": "w"
+  },
+  "Role Reversal": {
+   "p": "rolereversal",
+   "i": "r"
+  },
+  "Role Reversal · Ultimate": {
+   "p": "rolereversal",
+   "i": "r"
+  },
+  "Role Reversal · 立绘": {
+   "p": "rolereversal",
+   "i": "r"
+  },
+  "毁灭之星": {
+   "p": "huimiezhixing",
+   "i": "h"
+  },
+  "破剑士": {
+   "p": "pojianshi",
+   "i": "p"
+  },
+  "大魔女后裔": {
+   "p": "damonvhouyi",
+   "i": "d"
+  },
+  "大魔女后裔 · Ultimate": {
+   "p": "damonvhouyi ",
+   "i": "d"
+  },
+  "大魔女后裔 · 立绘": {
+   "p": "damonvhouyi ",
+   "i": "d"
+  },
+  "化妆舞会兔女郎": {
+   "p": "huazhuangwuhuitunvlang",
+   "i": "h"
+  },
+  "化妆舞会兔女郎 · Ultimate": {
+   "p": "huazhuangwuhuitunvlang ",
+   "i": "h"
+  },
+  "和善女仆": {
+   "p": "heshannvpu",
+   "i": "h"
+  },
+  "和善女仆 · Ultimate": {
+   "p": "heshannvpu ",
+   "i": "h"
+  },
+  "和善女仆 · 立绘": {
+   "p": "heshannvpu ",
+   "i": "h"
+  },
+  "热火涂鸦": {
+   "p": "rehuotuya",
+   "i": "r"
+  },
+  "热火涂鸦 · Ultimate": {
+   "p": "rehuotuya ",
+   "i": "r"
+  },
+  "热火涂鸦 · 立绘": {
+   "p": "rehuotuya ",
+   "i": "r"
+  },
+  "杀人娃娃": {
+   "p": "sharenwawa",
+   "i": "s"
+  },
+  "杀人娃娃 · Ultimate": {
+   "p": "sharenwawa ",
+   "i": "s"
+  },
+  "杀人娃娃 · 立绘": {
+   "p": "sharenwawa ",
+   "i": "s"
+  },
+  "机械人女王": {
+   "p": "jixierennvwang",
+   "i": "j"
+  },
+  "机械人女王 · Ultimate": {
+   "p": "jixierennvwang ",
+   "i": "j"
+  },
+  "机械人女王 · 立绘": {
+   "p": "jixierennvwang ",
+   "i": "j"
+  },
+  "钢铁引擎": {
+   "p": "gangtieyinqing",
+   "i": "g"
+  },
+  "钢铁引擎 · Ultimate": {
+   "p": "gangtieyinqing ",
+   "i": "g"
+  },
+  "钢铁引擎 · 立绘": {
+   "p": "gangtieyinqing ",
+   "i": "g"
+  },
+  "代号A": {
+   "p": "daihaoa",
+   "i": "d"
+  },
+  "代号A · Ultimate": {
+   "p": "daihaoa ",
+   "i": "d"
+  },
+  "代号A · 立绘": {
+   "p": "daihaoa ",
+   "i": "d"
+  },
+  "游戏社": {
+   "p": "youxishe",
+   "i": "y"
+  },
+  "游戏社 · Ultimate": {
+   "p": "youxishe ",
+   "i": "y"
+  },
+  "可爱小姐": {
+   "p": "keaixiaojie",
+   "i": "k"
+  },
+  "可爱小姐 · Ultimate": {
+   "p": "keaixiaojie ",
+   "i": "k"
+  },
+  "可爱小姐 · 立绘": {
+   "p": "keaixiaojie ",
+   "i": "k"
+  },
+  "代号O": {
+   "p": "daihaoo",
+   "i": "d"
+  },
+  "代号O · 约会": {
+   "p": "daihaoo ",
+   "i": "d"
+  },
+  "代号O · Ultimate": {
+   "p": "daihaoo ",
+   "i": "d"
+  },
+  "代号O · 立绘": {
+   "p": "daihaoo ",
+   "i": "d"
+  },
+  "稚心佳人": {
+   "p": "zhixinjiaren",
+   "i": "z"
+  },
+  "稚心佳人 · Ultimate": {
+   "p": "zhixinjiaren ",
+   "i": "z"
+  },
+  "顶尖偶像": {
+   "p": "dingjianouxiang",
+   "i": "d"
+  },
+  "顶尖偶像 · Ultimate": {
+   "p": "dingjianouxiang ",
+   "i": "d"
+  },
+  "顶尖偶像 · 立绘": {
+   "p": "dingjianouxiang ",
+   "i": "d"
+  },
+  "客栈晴晖": {
+   "p": "kezhanqinghui",
+   "i": "k"
+  },
+  "客栈晴晖 · Ultimate": {
+   "p": "kezhanqinghui ",
+   "i": "k"
+  },
+  "客栈晴晖 · 立绘": {
+   "p": "kezhanqinghui ",
+   "i": "k"
+  },
+  "Rising Star": {
+   "p": "risingstar",
+   "i": "r"
+  },
+  "Rising Star · Ultimate": {
+   "p": "risingstar",
+   "i": "r"
+  },
+  "Rising Star · 立绘": {
+   "p": "risingstar",
+   "i": "r"
+  },
+  "穿透魔弓": {
+   "p": "chuantoumogong",
+   "i": "c"
+  },
+  "穿透魔弓 · Ultimate": {
+   "p": "chuantoumogong ",
+   "i": "c"
+  },
+  "穿透魔弓 · 立绘": {
+   "p": "chuantoumogong ",
+   "i": "c"
+  },
+  "夜色流影兔女郎": {
+   "p": "yeseliuyingtunvlang",
+   "i": "y"
+  },
+  "夜色流影兔女郎 · Ultimate": {
+   "p": "yeseliuyingtunvlang ",
+   "i": "y"
+  },
+  "明月": {
+   "p": "mingyue",
+   "i": "m"
+  },
+  "明月 · 约会": {
+   "p": "mingyue ",
+   "i": "m"
+  },
+  "明月 · Ultimate": {
+   "p": "mingyue ",
+   "i": "m"
+  },
+  "暑假": {
+   "p": "shujia",
+   "i": "s"
+  },
+  "暑假 · Ultimate": {
+   "p": "shujia ",
+   "i": "s"
+  },
+  "机智恋人": {
+   "p": "jizhilianren",
+   "i": "j"
+  },
+  "机智恋人 · Ultimate": {
+   "p": "jizhilianren ",
+   "i": "j"
+  },
+  "Butterfly Dream": {
+   "p": "butterflydream",
+   "i": "b"
+  },
+  "Butterfly Dream · Ultimate": {
+   "p": "butterflydream",
+   "i": "b"
+  },
+  "Butterfly Dream · 立绘": {
+   "p": "butterflydream",
+   "i": "b"
+  },
+  "罗宾汉": {
+   "p": "luobinhan",
+   "i": "l"
+  },
+  "罗宾汉 · Ultimate": {
+   "p": "luobinhan ",
+   "i": "l"
+  },
+  "罗宾汉 · 立绘": {
+   "p": "luobinhan ",
+   "i": "l"
+  },
+  "水上守护者": {
+   "p": "shuishangshouhuzhe",
+   "i": "s"
+  },
+  "水上守护者 · Ultimate": {
+   "p": "shuishangshouhuzhe ",
+   "i": "s"
+  },
+  "Stranger Bunny": {
+   "p": "strangerbunny",
+   "i": "s"
+  },
+  "Stranger Bunny · 约会": {
+   "p": "strangerbunny",
+   "i": "s"
+  },
+  "Stranger Bunny · Ultimate": {
+   "p": "strangerbunny",
+   "i": "s"
+  },
+  "忠直管家": {
+   "p": "zhongzhiguanjia",
+   "i": "z"
+  },
+  "忠直管家 · 立绘": {
+   "p": "zhongzhiguanjia ",
+   "i": "z"
+  },
+  "专家": {
+   "p": "zhuanjia",
+   "i": "z"
+  },
+  "专家 · 立绘": {
+   "p": "zhuanjia ",
+   "i": "z"
+  },
+  "卡迪斯的子弹": {
+   "p": "kadisidezidan",
+   "i": "k"
+  },
+  "寒日温暖": {
+   "p": "hanriwennuan",
+   "i": "h"
+  },
+  "恢复师": {
+   "p": "huifushi",
+   "i": "h"
+  },
+  "白雷": {
+   "p": "bailei",
+   "i": "b"
+  },
+  "白雷 · Ultimate": {
+   "p": "bailei ",
+   "i": "b"
+  },
+  "回归偶像": {
+   "p": "huiguiouxiang",
+   "i": "h"
+  },
+  "回归偶像 · Ultimate": {
+   "p": "huiguiouxiang ",
+   "i": "h"
+  },
+  "Forever Mascot": {
+   "p": "forevermascot",
+   "i": "f"
+  },
+  "Forever Mascot · 约会": {
+   "p": "forevermascot",
+   "i": "f"
+  },
+  "Forever Mascot · Ultimate": {
+   "p": "forevermascot",
+   "i": "f"
+  },
+  "Forever Mascot · 立绘": {
+   "p": "forevermascot",
+   "i": "f"
+  },
+  "无名道士": {
+   "p": "wumingdaoshi",
+   "i": "w"
+  },
+  "无名道士 · Ultimate": {
+   "p": "wumingdaoshi ",
+   "i": "w"
+  },
+  "堕落之星": {
+   "p": "duoluozhixing",
+   "i": "d"
+  },
+  "堕落之星 · Ultimate": {
+   "p": "duoluozhixing ",
+   "i": "d"
+  },
+  "堕落之星 · 立绘": {
+   "p": "duoluozhixing ",
+   "i": "d"
+  },
+  "泳池派对 · 立绘": {
+   "p": "yongchipaidui ",
+   "i": "y"
+  },
+  "霓虹救星": {
+   "p": "nihongjiuxing",
+   "i": "n"
+  },
+  "霓虹救星 · 约会": {
+   "p": "nihongjiuxing ",
+   "i": "n"
+  },
+  "霓虹救星 · Ultimate": {
+   "p": "nihongjiuxing ",
+   "i": "n"
+  },
+  "贪婪之星": {
+   "p": "tanlanzhixing",
+   "i": "t"
+  },
+  "贪婪之星 · Ultimate": {
+   "p": "tanlanzhixing ",
+   "i": "t"
+  },
+  "纯白祝福": {
+   "p": "chunbaizhufu",
+   "i": "c"
+  },
+  "纯白祝福 · Ultimate": {
+   "p": "chunbaizhufu ",
+   "i": "c"
+  },
+  "水上精灵": {
+   "p": "shuishangjingling",
+   "i": "s"
+  },
+  "水上精灵 · Ultimate": {
+   "p": "shuishangjingling ",
+   "i": "s"
+  },
+  "爱丽丝": {
+   "p": "ailisi",
+   "i": "a"
+  },
+  "爱丽丝 · Ultimate": {
+   "p": "ailisi ",
+   "i": "a"
+  },
+  "爱丽丝 · 立绘": {
+   "p": "ailisi ",
+   "i": "a"
+  },
+  "纪律部": {
+   "p": "jilvbu",
+   "i": "j"
+  },
+  "纪律部 · Ultimate": {
+   "p": "jilvbu ",
+   "i": "j"
+  },
+  "天守传人": {
+   "p": "tianshouchuanren",
+   "i": "t"
+  },
+  "天守传人 · Ultimate": {
+   "p": "tianshouchuanren ",
+   "i": "t"
+  },
+  "天守传人 · 立绘": {
+   "p": "tianshouchuanren ",
+   "i": "t"
+  },
+  "白雪公主": {
+   "p": "baixuegongzhu",
+   "i": "b"
+  },
+  "白雪公主 · Ultimate": {
+   "p": "baixuegongzhu ",
+   "i": "b"
+  },
+  "白雪公主 · 立绘": {
+   "p": "baixuegongzhu ",
+   "i": "b"
+  },
+  "温泉修行者": {
+   "p": "wenquanxiuxingzhe",
+   "i": "w"
+  },
+  "温泉修行者 · 约会": {
+   "p": "wenquanxiuxingzhe ",
+   "i": "w"
+  },
+  "温泉修行者 · Ultimate": {
+   "p": "wenquanxiuxingzhe ",
+   "i": "w"
+  },
+  "虚无之星": {
+   "p": "xuwuzhixing",
+   "i": "x"
+  },
+  "虚无之星 · Ultimate": {
+   "p": "xuwuzhixing ",
+   "i": "x"
+  },
+  "恶作剧幽灵": {
+   "p": "ezuojuyouling",
+   "i": "e"
+  },
+  "恶作剧幽灵 · Ultimate": {
+   "p": "ezuojuyouling ",
+   "i": "e"
+  },
+  "战地医疗兵": {
+   "p": "zhandiyiliaobing",
+   "i": "z"
+  },
+  "战地医疗兵 · 约会": {
+   "p": "zhandiyiliaobing ",
+   "i": "z"
+  },
+  "战地医疗兵 · Ultimate": {
+   "p": "zhandiyiliaobing ",
+   "i": "z"
+  },
+  "DJ": {
+   "p": "dj",
+   "i": "d"
+  },
+  "DJ · Ultimate": {
+   "p": "dj",
+   "i": "d"
+  },
+  "风之舞姬": {
+   "p": "fengzhiwuji",
+   "i": "f"
+  },
+  "风之舞姬 · Ultimate": {
+   "p": "fengzhiwuji ",
+   "i": "f"
+  },
+  "田径社社长": {
+   "p": "tianjingsheshezhang",
+   "i": "t"
+  },
+  "田径社社长 · Ultimate": {
+   "p": "tianjingsheshezhang ",
+   "i": "t"
+  },
+  "猜忌之夜": {
+   "p": "caijizhiye",
+   "i": "c"
+  },
+  "猜忌之夜 · Ultimate": {
+   "p": "caijizhiye ",
+   "i": "c"
+  },
+  "过热": {
+   "p": "guore",
+   "i": "g"
+  },
+  "过热 · Ultimate": {
+   "p": "guore ",
+   "i": "g"
+  },
+  "海滨正义": {
+   "p": "haibinzhengyi",
+   "i": "h"
+  },
+  "海滨正义 · Ultimate": {
+   "p": "haibinzhengyi ",
+   "i": "h"
+  },
+  "签名女王": {
+   "p": "qianmingnvwang",
+   "i": "q"
+  },
+  "签名女王 · Ultimate": {
+   "p": "qianmingnvwang ",
+   "i": "q"
+  },
+  "神圣者": {
+   "p": "shenshengzhe",
+   "i": "s"
+  },
+  "神圣者 · Ultimate": {
+   "p": "shenshengzhe ",
+   "i": "s"
+  },
+  "True Liberation": {
+   "p": "trueliberation",
+   "i": "t"
+  },
+  "True Liberation · Ultimate": {
+   "p": "trueliberation",
+   "i": "t"
+  },
+  "印鉴掠夺者": {
+   "p": "yinjianlveduozhe",
+   "i": "y"
+  },
+  "印鉴掠夺者 · Ultimate": {
+   "p": "yinjianlveduozhe ",
+   "i": "y"
+  },
+  "野犬": {
+   "p": "yequan",
+   "i": "y"
+  },
+  "野犬 · Ultimate": {
+   "p": "yequan ",
+   "i": "y"
+  },
+  "海洋先锋": {
+   "p": "haiyangxianfeng",
+   "i": "h"
+  },
+  "海洋先锋 · Ultimate": {
+   "p": "haiyangxianfeng ",
+   "i": "h"
+  },
+  "钢铁君主": {
+   "p": "gangtiejunzhu",
+   "i": "g"
+  },
+  "钢铁君主 · Ultimate": {
+   "p": "gangtiejunzhu ",
+   "i": "g"
+  },
+  "水上乐园女王": {
+   "p": "shuishangleyuannvwang",
+   "i": "s"
+  },
+  "水上乐园女王 · 约会": {
+   "p": "shuishangleyuannvwang ",
+   "i": "s"
+  },
+  "水上乐园女王 · Ultimate": {
+   "p": "shuishangleyuannvwang ",
+   "i": "s"
+  },
+  "银雪凝光女王": {
+   "p": "yinxueningguangnvwang",
+   "i": "y"
+  },
+  "银雪凝光女王 · Ultimate": {
+   "p": "yinxueningguangnvwang ",
+   "i": "y"
+  },
+  "净化巫女": {
+   "p": "jinghuawunv",
+   "i": "j"
+  },
+  "净化巫女 · Ultimate": {
+   "p": "jinghuawunv ",
+   "i": "j"
+  },
+  "净化巫女 · 立绘": {
+   "p": "jinghuawunv ",
+   "i": "j"
+  },
+  "葛洛堤的女王": {
+   "p": "geluodidenvwang",
+   "i": "g"
+  },
+  "葛洛堤的女王 · Ultimate": {
+   "p": "geluodidenvwang ",
+   "i": "g"
+  },
+  "葛洛堤的女王 · 立绘": {
+   "p": "geluodidenvwang ",
+   "i": "g"
+  },
+  "玄夜": {
+   "p": "xuanye",
+   "i": "x"
+  },
+  "玄夜 · Ultimate": {
+   "p": "xuanye ",
+   "i": "x"
+  },
+  "奇迹海洋": {
+   "p": "qijihaiyang",
+   "i": "q"
+  },
+  "奇迹海洋 · Ultimate": {
+   "p": "qijihaiyang ",
+   "i": "q"
+  },
+  "战场猛兽": {
+   "p": "zhanchangmengshou",
+   "i": "z"
+  },
+  "战场猛兽 · Ultimate": {
+   "p": "zhanchangmengshou ",
+   "i": "z"
+  },
+  "被封印的欲望": {
+   "p": "beifengyindeyuwang",
+   "i": "b"
+  },
+  "被封印的欲望 · 约会": {
+   "p": "beifengyindeyuwang ",
+   "i": "b"
+  },
+  "被封印的欲望 · Ultimate": {
+   "p": "beifengyindeyuwang ",
+   "i": "b"
+  },
+  "被封印的欲望 · 立绘": {
+   "p": "beifengyindeyuwang ",
+   "i": "b"
+  },
+  "叛夜": {
+   "p": "panye",
+   "i": "p"
+  },
+  "叛夜 · Ultimate": {
+   "p": "panye ",
+   "i": "p"
+  },
+  "叛夜 · 立绘": {
+   "p": "panye ",
+   "i": "p"
+  },
+  "女仆代号R · 尊爵": {
+   "p": "nvpudaihaor ",
+   "i": "n"
+  },
+  "女仆代号R · 尊爵 · Ultimate": {
+   "p": "nvpudaihaor ",
+   "i": "n"
+  },
+  "女仆代号R · 尊爵 · 立绘": {
+   "p": "nvpudaihaor ",
+   "i": "n"
+  },
+  "折桂之姿": {
+   "p": "zheguizhizi",
+   "i": "z"
+  },
+  "折桂之姿 · Ultimate": {
+   "p": "zheguizhizi ",
+   "i": "z"
+  }
+ }
+}

@@ -1,0 +1,3810 @@
+[
+ {
+  "ship": "君特",
+  "name": "卢戈猎人",
+  "painting": "char100101",
+  "bundle": "char100101",
+  "type": "spine",
+  "sort": 4
+ },
+ {
+  "ship": "君特",
+  "name": "卢戈猎人 · 立绘",
+  "painting": "illust_char100101_4",
+  "bundle": "illust_char100101_4",
+  "type": "static",
+  "sort": 4
+ },
+ {
+  "ship": "弗雷德",
+  "name": "卢戈卫队",
+  "painting": "char100201",
+  "bundle": "char100201",
+  "type": "spine",
+  "sort": 5
+ },
+ {
+  "ship": "弗雷德",
+  "name": "卢戈卫队 · 立绘",
+  "painting": "illust_char100201_5",
+  "bundle": "illust_char100201_5",
+  "type": "static",
+  "sort": 5
+ },
+ {
+  "ship": "莉西安",
+  "name": "流浪神职者",
+  "painting": "char100301",
+  "bundle": "char100301",
+  "type": "spine",
+  "sort": 6
+ },
+ {
+  "ship": "莉西安",
+  "name": "流浪神职者 · 立绘",
+  "painting": "illust_char100301_6",
+  "bundle": "illust_char100301_6",
+  "type": "static",
+  "sort": 6
+ },
+ {
+  "ship": "雷南特",
+  "name": "战斗医生",
+  "painting": "char100401",
+  "bundle": "char100401",
+  "type": "spine",
+  "sort": 8
+ },
+ {
+  "ship": "威格",
+  "name": "炸弹狂",
+  "painting": "char100501",
+  "bundle": "char100501",
+  "type": "spine",
+  "sort": 9
+ },
+ {
+  "ship": "威格",
+  "name": "炸弹狂 · Ultimate",
+  "painting": "cutscene_char100501",
+  "bundle": "cutscene_char100501",
+  "type": "spine",
+  "sort": 9
+ },
+ {
+  "ship": "威格",
+  "name": "炸弹帽衫",
+  "painting": "char100502",
+  "bundle": "char100502",
+  "type": "spine",
+  "sort": 45
+ },
+ {
+  "ship": "威格",
+  "name": "炸弹帽衫 · 立绘",
+  "painting": "illust_char100502_45",
+  "bundle": "illust_char100502_45",
+  "type": "static",
+  "sort": 45
+ },
+ {
+  "ship": "卢克雷齐亚",
+  "name": "诱惑之翼",
+  "painting": "char100601",
+  "bundle": "char100601",
+  "type": "spine",
+  "sort": 11
+ },
+ {
+  "ship": "维尔尼",
+  "name": "侠盗少女",
+  "painting": "char100801",
+  "bundle": "char100801",
+  "type": "spine",
+  "sort": 12
+ },
+ {
+  "ship": "维尔尼",
+  "name": "侠盗少女 · 立绘",
+  "painting": "illust_char100801_12",
+  "bundle": "illust_char100801_12",
+  "type": "static",
+  "sort": 12
+ },
+ {
+  "ship": "赛尔",
+  "name": "恶魔之女",
+  "painting": "char101101",
+  "bundle": "char101101",
+  "type": "spine",
+  "sort": 67
+ },
+ {
+  "ship": "赛尔",
+  "name": "恶魔之女 · Ultimate",
+  "painting": "cutscene_char101101",
+  "bundle": "cutscene_char101101",
+  "type": "spine",
+  "sort": 67
+ },
+ {
+  "ship": "赛尔",
+  "name": "B级偶像",
+  "painting": "char101102",
+  "bundle": "char101102",
+  "type": "spine",
+  "sort": 25
+ },
+ {
+  "ship": "赛尔",
+  "name": "B级偶像 · Ultimate",
+  "painting": "cutscene_char101102",
+  "bundle": "cutscene_char101102",
+  "type": "spine",
+  "sort": 25
+ },
+ {
+  "ship": "赛尔",
+  "name": "B级偶像 · 立绘",
+  "painting": "illust_char101102_25",
+  "bundle": "illust_char101102_25",
+  "type": "static",
+  "sort": 25
+ },
+ {
+  "ship": "赛尔",
+  "name": "新进员工",
+  "painting": "char101103",
+  "bundle": "char101103",
+  "type": "spine",
+  "sort": 150
+ },
+ {
+  "ship": "赛尔",
+  "name": "新进员工 · Ultimate",
+  "painting": "cutscene_char101103",
+  "bundle": "cutscene_char101103",
+  "type": "spine",
+  "sort": 150
+ },
+ {
+  "ship": "杰登",
+  "name": "美少女信奉者",
+  "painting": "char101201",
+  "bundle": "char101201",
+  "type": "spine",
+  "sort": 75
+ },
+ {
+  "ship": "杰登",
+  "name": "漫画研究社",
+  "painting": "char101202",
+  "bundle": "char101202",
+  "type": "spine",
+  "sort": 18
+ },
+ {
+  "ship": "艾玛",
+  "name": "麻烦问题儿童",
+  "painting": "char101301",
+  "bundle": "char101301",
+  "type": "spine",
+  "sort": 61
+ },
+ {
+  "ship": "艾玛",
+  "name": "校园女王",
+  "painting": "char101302",
+  "bundle": "char101302",
+  "type": "spine",
+  "sort": 19
+ },
+ {
+  "ship": "艾玛",
+  "name": "校园女王 · 立绘",
+  "painting": "illust_char101302_19",
+  "bundle": "illust_char101302_19",
+  "type": "static",
+  "sort": 19
+ },
+ {
+  "ship": "莎美",
+  "name": "深情解放者",
+  "painting": "char101401",
+  "bundle": "char101401",
+  "type": "spine",
+  "sort": 66
+ },
+ {
+  "ship": "莎美",
+  "name": "深情解放者 · 立绘",
+  "painting": "illust_char101401_66",
+  "bundle": "illust_char101401_66",
+  "type": "static",
+  "sort": 66
+ },
+ {
+  "ship": "莎美",
+  "name": "和善学生",
+  "painting": "char101402",
+  "bundle": "char101402",
+  "type": "spine",
+  "sort": 16
+ },
+ {
+  "ship": "克莱",
+  "name": "解放掠夺者",
+  "painting": "char101501",
+  "bundle": "char101501",
+  "type": "spine",
+  "sort": 65
+ },
+ {
+  "ship": "克莱",
+  "name": "粗暴学生",
+  "painting": "char101502",
+  "bundle": "char101502",
+  "type": "spine",
+  "sort": 17
+ },
+ {
+  "ship": "西利亚",
+  "name": "诅咒之星",
+  "painting": "char101601",
+  "bundle": "char101601",
+  "type": "spine",
+  "sort": 78
+ },
+ {
+  "ship": "西利亚",
+  "name": "诅咒之星 · Ultimate",
+  "painting": "cutscene_char060401",
+  "bundle": "cutscene_char060401",
+  "type": "spine",
+  "sort": 78
+ },
+ {
+  "ship": "西利亚",
+  "name": "诅咒之星 · 立绘",
+  "painting": "illust_char101601_78",
+  "bundle": "illust_char101601_78",
+  "type": "static",
+  "sort": 78
+ },
+ {
+  "ship": "卡森",
+  "name": "佣兵骑士",
+  "painting": "char103201",
+  "bundle": "char103201",
+  "type": "spine",
+  "sort": 31
+ },
+ {
+  "ship": "卡森",
+  "name": "佣兵骑士 · Ultimate",
+  "painting": "cutscene_char103201",
+  "bundle": "cutscene_char103201",
+  "type": "spine",
+  "sort": 31
+ },
+ {
+  "ship": "黎迪雅",
+  "name": "见习枪兵",
+  "painting": "char103301",
+  "bundle": "char103301",
+  "type": "spine",
+  "sort": 32
+ },
+ {
+  "ship": "黎迪雅",
+  "name": "见习枪兵 · Ultimate",
+  "painting": "cutscene_char103301",
+  "bundle": "cutscene_char103301",
+  "type": "spine",
+  "sort": 32
+ },
+ {
+  "ship": "莉兹内",
+  "name": "小猎人",
+  "painting": "char103401",
+  "bundle": "char103401",
+  "type": "spine",
+  "sort": 33
+ },
+ {
+  "ship": "莉兹内",
+  "name": "小猎人 · Ultimate",
+  "painting": "cutscene_char103401",
+  "bundle": "cutscene_char103401",
+  "type": "spine",
+  "sort": 33
+ },
+ {
+  "ship": "比阿特丽丝",
+  "name": "部族大战士",
+  "painting": "char103501",
+  "bundle": "char103501",
+  "type": "spine",
+  "sort": 34
+ },
+ {
+  "ship": "比阿特丽丝",
+  "name": "部族大战士 · Ultimate",
+  "painting": "cutscene_char103501",
+  "bundle": "cutscene_char103501",
+  "type": "spine",
+  "sort": 34
+ },
+ {
+  "ship": "玛丽亚",
+  "name": "大魔法师",
+  "painting": "char103601",
+  "bundle": "char103601",
+  "type": "spine",
+  "sort": 35
+ },
+ {
+  "ship": "阿里内斯",
+  "name": "活力祭司",
+  "painting": "char103701",
+  "bundle": "char103701",
+  "type": "spine",
+  "sort": 36
+ },
+ {
+  "ship": "拉德尔",
+  "name": "草药猎人",
+  "painting": "char000101",
+  "bundle": "char000101",
+  "type": "spine",
+  "sort": 1
+ },
+ {
+  "ship": "拉德尔",
+  "name": "草药猎人 · Ultimate",
+  "painting": "cutscene_char000101",
+  "bundle": "cutscene_char000101",
+  "type": "spine",
+  "sort": 1
+ },
+ {
+  "ship": "拉德尔",
+  "name": "草药猎人 · 立绘",
+  "painting": "illust_char000101_1",
+  "bundle": "illust_char000101_1",
+  "type": "static",
+  "sort": 1
+ },
+ {
+  "ship": "拉德尔",
+  "name": "孤独生还者",
+  "painting": "char000102",
+  "bundle": "char000102",
+  "type": "spine",
+  "sort": 44
+ },
+ {
+  "ship": "拉德尔",
+  "name": "孤独生还者 · 立绘",
+  "painting": "illust_char000102_44",
+  "bundle": "illust_char000102_44",
+  "type": "static",
+  "sort": 44
+ },
+ {
+  "ship": "拉德尔",
+  "name": "霍尔蒙克斯",
+  "painting": "char000103",
+  "bundle": "char000103",
+  "type": "spine",
+  "sort": 59
+ },
+ {
+  "ship": "拉德尔",
+  "name": "霍尔蒙克斯 · Ultimate",
+  "painting": "cutscene_char000103",
+  "bundle": "cutscene_char000103",
+  "type": "spine",
+  "sort": 59
+ },
+ {
+  "ship": "拉德尔",
+  "name": "霍尔蒙克斯 · 立绘",
+  "painting": "illust_char000103_59",
+  "bundle": "illust_char000103_59",
+  "type": "static",
+  "sort": 59
+ },
+ {
+  "ship": "拉德尔",
+  "name": "暗黑骑士",
+  "painting": "char000104",
+  "bundle": "char000104",
+  "type": "spine",
+  "sort": 69
+ },
+ {
+  "ship": "拉德尔",
+  "name": "暗黑骑士 · 立绘",
+  "painting": "illust_char000104_69",
+  "bundle": "illust_char000104_69",
+  "type": "static",
+  "sort": 69
+ },
+ {
+  "ship": "拉德尔",
+  "name": "复仇的誓言",
+  "painting": "char000105",
+  "bundle": "char000105",
+  "type": "spine",
+  "sort": 42
+ },
+ {
+  "ship": "拉德尔",
+  "name": "复仇的誓言 · 立绘",
+  "painting": "illust_char000105_42",
+  "bundle": "illust_char000105_42",
+  "type": "static",
+  "sort": 42
+ },
+ {
+  "ship": "拉德尔",
+  "name": "泳池派对",
+  "painting": "char000106",
+  "bundle": "char000106",
+  "type": "spine",
+  "sort": 90
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "血骑士",
+  "painting": "char000201",
+  "bundle": "char000201",
+  "type": "spine",
+  "sort": 2
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "血骑士 · Ultimate",
+  "painting": "cutscene_char000201",
+  "bundle": "cutscene_char000201",
+  "type": "spine",
+  "sort": 2
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "血骑士 · 立绘",
+  "painting": "illust_char000201_2",
+  "bundle": "illust_char000201_2",
+  "type": "static",
+  "sort": 2
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "皎洁死神",
+  "painting": "char000202",
+  "bundle": "char000202",
+  "type": "spine",
+  "sort": 3
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "皎洁死神 · Ultimate",
+  "painting": "cutscene_char000202",
+  "bundle": "cutscene_char000202",
+  "type": "spine",
+  "sort": 3
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "皎洁死神 · 立绘",
+  "painting": "illust_char000202_3",
+  "bundle": "illust_char000202_3",
+  "type": "static",
+  "sort": 3
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "血之贪食者",
+  "painting": "char000203",
+  "bundle": "char000203",
+  "type": "spine",
+  "sort": 41
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "血之贪食者 · Ultimate",
+  "painting": "cutscene_char000203",
+  "bundle": "cutscene_char000203",
+  "type": "spine",
+  "sort": 41
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "剑道社",
+  "painting": "char000204",
+  "bundle": "char000204",
+  "type": "spine",
+  "sort": 15
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "剑道社 · Ultimate",
+  "painting": "cutscene_char000204",
+  "bundle": "cutscene_char000204",
+  "type": "spine",
+  "sort": 15
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "剑道社 · 立绘",
+  "painting": "illust_char000204_15",
+  "bundle": "illust_char000204_15",
+  "type": "static",
+  "sort": 15
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "泳池派对",
+  "painting": "char000206",
+  "bundle": "char000206",
+  "type": "spine",
+  "sort": 91
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "泳池派对 · Ultimate",
+  "painting": "cutscene_char000206",
+  "bundle": "cutscene_char000206",
+  "type": "spine",
+  "sort": 91
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "Hot Summer Dream",
+  "painting": "char000296",
+  "bundle": "char000296",
+  "type": "spine",
+  "sort": 174
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "Hot Summer Dream · 约会",
+  "painting": "illust_dating7",
+  "bundle": "illust_dating7",
+  "type": "spine",
+  "sort": 174
+ },
+ {
+  "ship": "悠丝缇亚",
+  "name": "Hot Summer Dream · Ultimate",
+  "painting": "cutscene_char000296",
+  "bundle": "cutscene_char000296",
+  "type": "spine",
+  "sort": 174
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "苍蓝魔女",
+  "painting": "char000301",
+  "bundle": "char000301",
+  "type": "spine",
+  "sort": 7
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "苍蓝魔女 · Ultimate",
+  "painting": "cutscene_char000301",
+  "bundle": "cutscene_char000301",
+  "type": "spine",
+  "sort": 7
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "苍蓝魔女 · 立绘",
+  "painting": "illust_char000301_7",
+  "bundle": "illust_char000301_7",
+  "type": "static",
+  "sort": 7
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "魔法学校教授",
+  "painting": "char000303",
+  "bundle": "char000303",
+  "type": "spine",
+  "sort": 43
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "魔法学校教授 · Ultimate",
+  "painting": "cutscene_char000303",
+  "bundle": "cutscene_char000303",
+  "type": "spine",
+  "sort": 43
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "代号S",
+  "painting": "char000304",
+  "bundle": "char000304",
+  "type": "spine",
+  "sort": 48
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "代号S · Ultimate",
+  "painting": "cutscene_char000304",
+  "bundle": "cutscene_char000304",
+  "type": "spine",
+  "sort": 48
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "代号S · 立绘",
+  "painting": "illust_char000304_48",
+  "bundle": "illust_char000304_48",
+  "type": "static",
+  "sort": 48
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "泳池派对",
+  "painting": "char000306",
+  "bundle": "char000306",
+  "type": "spine",
+  "sort": 92
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "泳池派对 · Ultimate",
+  "painting": "cutscene_char000306",
+  "bundle": "cutscene_char000306",
+  "type": "spine",
+  "sort": 92
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "Deliberate Ace",
+  "painting": "char000396",
+  "bundle": "char000396",
+  "type": "spine",
+  "sort": 202
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "Deliberate Ace · 约会",
+  "painting": "illust_dating18",
+  "bundle": "illust_dating18",
+  "type": "spine",
+  "sort": 202
+ },
+ {
+  "ship": "莎赫拉查德",
+  "name": "Deliberate Ace · Ultimate",
+  "painting": "cutscene_char000396",
+  "bundle": "cutscene_char000396",
+  "type": "spine",
+  "sort": 202
+ },
+ {
+  "ship": "格雷",
+  "name": "迷雾神射手",
+  "painting": "char000401",
+  "bundle": "char000401",
+  "type": "spine",
+  "sort": 10
+ },
+ {
+  "ship": "格雷",
+  "name": "迷雾神射手 · Ultimate",
+  "painting": "cutscene_char000401",
+  "bundle": "cutscene_char000401",
+  "type": "spine",
+  "sort": 10
+ },
+ {
+  "ship": "格雷",
+  "name": "迷雾神射手 · 立绘",
+  "painting": "illust_char000401_10",
+  "bundle": "illust_char000401_10",
+  "type": "static",
+  "sort": 10
+ },
+ {
+  "ship": "格雷",
+  "name": "B级老板",
+  "painting": "char000402",
+  "bundle": "char000402",
+  "type": "spine",
+  "sort": 24
+ },
+ {
+  "ship": "格雷",
+  "name": "B级老板 · 立绘",
+  "painting": "illust_char000402_24",
+  "bundle": "illust_char000402_24",
+  "type": "static",
+  "sort": 24
+ },
+ {
+  "ship": "格雷",
+  "name": "先锋大将",
+  "painting": "char000403",
+  "bundle": "char000403",
+  "type": "spine",
+  "sort": 70
+ },
+ {
+  "ship": "格雷",
+  "name": "先锋大将 · 立绘",
+  "painting": "illust_char000403_70",
+  "bundle": "illust_char000403_70",
+  "type": "static",
+  "sort": 70
+ },
+ {
+  "ship": "格雷",
+  "name": "泳池派对",
+  "painting": "char000406",
+  "bundle": "char000406",
+  "type": "spine",
+  "sort": 93
+ },
+ {
+  "ship": "鲁",
+  "name": "白色猫咪",
+  "painting": "char000501",
+  "bundle": "char000501",
+  "type": "spine",
+  "sort": 13
+ },
+ {
+  "ship": "鲁",
+  "name": "白色猫咪 · Ultimate",
+  "painting": "cutscene_char000501",
+  "bundle": "cutscene_char000501",
+  "type": "spine",
+  "sort": 13
+ },
+ {
+  "ship": "鲁",
+  "name": "白色猫咪 · 立绘",
+  "painting": "illust_char000501_13",
+  "bundle": "illust_char000501_13",
+  "type": "static",
+  "sort": 13
+ },
+ {
+  "ship": "鲁",
+  "name": "小红帽",
+  "painting": "char000502",
+  "bundle": "char000502",
+  "type": "spine",
+  "sort": 98
+ },
+ {
+  "ship": "鲁",
+  "name": "小红帽 · Ultimate",
+  "painting": "cutscene_char000502",
+  "bundle": "cutscene_char000502",
+  "type": "spine",
+  "sort": 98
+ },
+ {
+  "ship": "鲁",
+  "name": "小红帽 · 立绘",
+  "painting": "illust_char000502_98",
+  "bundle": "illust_char000502_98",
+  "type": "static",
+  "sort": 98
+ },
+ {
+  "ship": "鲁",
+  "name": "自然之爪",
+  "painting": "char000504",
+  "bundle": "char000504",
+  "type": "spine",
+  "sort": 71
+ },
+ {
+  "ship": "鲁",
+  "name": "自然之爪 · Ultimate",
+  "painting": "cutscene_char000504",
+  "bundle": "cutscene_char000504",
+  "type": "spine",
+  "sort": 71
+ },
+ {
+  "ship": "鲁",
+  "name": "自然之爪 · 立绘",
+  "painting": "illust_char000504_71",
+  "bundle": "illust_char000504_71",
+  "type": "static",
+  "sort": 71
+ },
+ {
+  "ship": "鲁",
+  "name": "流浪猫",
+  "painting": "char000506",
+  "bundle": "char000506",
+  "type": "spine",
+  "sort": 107
+ },
+ {
+  "ship": "鲁",
+  "name": "流浪猫 · Ultimate",
+  "painting": "cutscene_char000506",
+  "bundle": "cutscene_char000506",
+  "type": "spine",
+  "sort": 107
+ },
+ {
+  "ship": "奥尔施塔因",
+  "name": "魔物学家",
+  "painting": "char000601",
+  "bundle": "char000601",
+  "type": "spine",
+  "sort": 14
+ },
+ {
+  "ship": "奥尔施塔因",
+  "name": "魔物学家 · 立绘",
+  "painting": "illust_char000601_14",
+  "bundle": "illust_char000601_14",
+  "type": "static",
+  "sort": 14
+ },
+ {
+  "ship": "奥尔施塔因",
+  "name": "青云道士",
+  "painting": "char000604",
+  "bundle": "char000604",
+  "type": "spine",
+  "sort": 72
+ },
+ {
+  "ship": "奥尔施塔因",
+  "name": "青云道士 · Ultimate",
+  "painting": "cutscene_char000604",
+  "bundle": "cutscene_char000604",
+  "type": "spine",
+  "sort": 72
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "空间魔女",
+  "painting": "char000701",
+  "bundle": "char000701",
+  "type": "spine",
+  "sort": 20
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "空间魔女 · Ultimate",
+  "painting": "cutscene_char000701",
+  "bundle": "cutscene_char000701",
+  "type": "spine",
+  "sort": 20
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "空间魔女 · 立绘",
+  "painting": "illust_char000701_20",
+  "bundle": "illust_char000701_20",
+  "type": "static",
+  "sort": 20
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "恶梦兔女郎",
+  "painting": "char000706",
+  "bundle": "char000706",
+  "type": "spine",
+  "sort": 106
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "恶梦兔女郎 · 约会",
+  "painting": "illust_dating11",
+  "bundle": "illust_dating11",
+  "type": "spine",
+  "sort": 106
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "恶梦兔女郎 · Ultimate",
+  "painting": "cutscene_char000706",
+  "bundle": "cutscene_char000706",
+  "type": "spine",
+  "sort": 106
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "海滨度假",
+  "painting": "char000707",
+  "bundle": "char000707",
+  "type": "spine",
+  "sort": 134
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "海滨度假 · Ultimate",
+  "painting": "cutscene_char000707",
+  "bundle": "cutscene_char000707",
+  "type": "spine",
+  "sort": 134
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "梦中的新娘",
+  "painting": "char000708",
+  "bundle": "char000708",
+  "type": "spine",
+  "sort": 170
+ },
+ {
+  "ship": "伊柯利普斯",
+  "name": "梦中的新娘 · Ultimate",
+  "painting": "cutscene_char000708",
+  "bundle": "cutscene_char000708",
+  "type": "spine",
+  "sort": 170
+ },
+ {
+  "ship": "露比雅",
+  "name": "沙漠之刺",
+  "painting": "char000801",
+  "bundle": "char000801",
+  "type": "spine",
+  "sort": 21
+ },
+ {
+  "ship": "露比雅",
+  "name": "沙漠之刺 · Ultimate",
+  "painting": "cutscene_char000801",
+  "bundle": "cutscene_char000801",
+  "type": "spine",
+  "sort": 21
+ },
+ {
+  "ship": "露比雅",
+  "name": "沙漠之刺 · 立绘",
+  "painting": "illust_char000801_21",
+  "bundle": "illust_char000801_21",
+  "type": "static",
+  "sort": 21
+ },
+ {
+  "ship": "露比雅",
+  "name": "大海女帝",
+  "painting": "char000804",
+  "bundle": "char000804",
+  "type": "spine",
+  "sort": 74
+ },
+ {
+  "ship": "露比雅",
+  "name": "大海女帝 · Ultimate",
+  "painting": "cutscene_char000804",
+  "bundle": "cutscene_char000804",
+  "type": "spine",
+  "sort": 74
+ },
+ {
+  "ship": "露比雅",
+  "name": "女仆代号C",
+  "painting": "char000806",
+  "bundle": "char000806",
+  "type": "spine",
+  "sort": 116
+ },
+ {
+  "ship": "露比雅",
+  "name": "女仆代号C · Ultimate",
+  "painting": "cutscene_char000806",
+  "bundle": "cutscene_char000806",
+  "type": "spine",
+  "sort": 116
+ },
+ {
+  "ship": "露比雅",
+  "name": "女仆比基尼",
+  "painting": "char000807",
+  "bundle": "char000807",
+  "type": "spine",
+  "sort": 178
+ },
+ {
+  "ship": "露比雅",
+  "name": "女仆比基尼 · Ultimate",
+  "painting": "cutscene_char000807",
+  "bundle": "cutscene_char000807",
+  "type": "spine",
+  "sort": 178
+ },
+ {
+  "ship": "席比雅",
+  "name": "沙漠之花",
+  "painting": "char001001",
+  "bundle": "char001001",
+  "type": "spine",
+  "sort": 22
+ },
+ {
+  "ship": "席比雅",
+  "name": "沙漠之花 · Ultimate",
+  "painting": "cutscene_char001001",
+  "bundle": "cutscene_char001001",
+  "type": "spine",
+  "sort": 22
+ },
+ {
+  "ship": "席比雅",
+  "name": "沙漠之花 · 立绘",
+  "painting": "illust_char001001_22",
+  "bundle": "illust_char001001_22",
+  "type": "static",
+  "sort": 22
+ },
+ {
+  "ship": "席比雅",
+  "name": "剑后",
+  "painting": "char001002",
+  "bundle": "char001002",
+  "type": "spine",
+  "sort": 102
+ },
+ {
+  "ship": "席比雅",
+  "name": "剑后 · Ultimate",
+  "painting": "cutscene_char001002",
+  "bundle": "cutscene_char001002",
+  "type": "spine",
+  "sort": 102
+ },
+ {
+  "ship": "席比雅",
+  "name": "海军队长",
+  "painting": "char001004",
+  "bundle": "char001004",
+  "type": "spine",
+  "sort": 73
+ },
+ {
+  "ship": "席比雅",
+  "name": "海军队长 · Ultimate",
+  "painting": "cutscene_char001004",
+  "bundle": "cutscene_char001004",
+  "type": "spine",
+  "sort": 73
+ },
+ {
+  "ship": "席比雅",
+  "name": "比基尼特工",
+  "painting": "char001006",
+  "bundle": "char001006",
+  "type": "spine",
+  "sort": 177
+ },
+ {
+  "ship": "席比雅",
+  "name": "比基尼特工 · 约会",
+  "painting": "illust_dating8",
+  "bundle": "illust_dating8",
+  "type": "spine",
+  "sort": 177
+ },
+ {
+  "ship": "席比雅",
+  "name": "比基尼特工 · Ultimate",
+  "painting": "cutscene_char001006",
+  "bundle": "cutscene_char001006",
+  "type": "spine",
+  "sort": 177
+ },
+ {
+  "ship": "席比雅",
+  "name": "Crimson Lotus",
+  "painting": "char001092",
+  "bundle": "char001092",
+  "type": "spine",
+  "sort": 221
+ },
+ {
+  "ship": "席比雅",
+  "name": "Crimson Lotus · Ultimate",
+  "painting": "cutscene_char001092",
+  "bundle": "cutscene_char001092",
+  "type": "spine",
+  "sort": 221
+ },
+ {
+  "ship": "席比雅",
+  "name": "Crimson Lotus · 立绘",
+  "painting": "illust_char001092_221",
+  "bundle": "illust_char001092_221",
+  "type": "static",
+  "sort": 221
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "毁灭天使",
+  "painting": "char001101",
+  "bundle": "char001101",
+  "type": "spine",
+  "sort": 57
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "毁灭天使 · Ultimate",
+  "painting": "cutscene_char001101",
+  "bundle": "cutscene_char001101",
+  "type": "spine",
+  "sort": 57
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "毁灭天使 · 立绘",
+  "painting": "illust_char001101_57",
+  "bundle": "illust_char001101_57",
+  "type": "static",
+  "sort": 57
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "保健部",
+  "painting": "char001106",
+  "bundle": "char001106",
+  "type": "spine",
+  "sort": 117
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "保健部 · 约会",
+  "painting": "illust_dating4",
+  "bundle": "illust_dating4",
+  "type": "spine",
+  "sort": 117
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "保健部 · Ultimate",
+  "painting": "cutscene_char001106",
+  "bundle": "cutscene_char001106",
+  "type": "spine",
+  "sort": 117
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "海滨天使",
+  "painting": "char001107",
+  "bundle": "char001107",
+  "type": "spine",
+  "sort": 135
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "海滨天使 · Ultimate",
+  "painting": "cutscene_char001107",
+  "bundle": "cutscene_char001107",
+  "type": "spine",
+  "sort": 135
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "Milky Bikini",
+  "painting": "char001197",
+  "bundle": "char001197",
+  "type": "spine",
+  "sort": 179
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "Milky Bikini · 约会",
+  "painting": "illust_dating9",
+  "bundle": "illust_dating9",
+  "type": "spine",
+  "sort": 179
+ },
+ {
+  "ship": "泰瑞丝",
+  "name": "Milky Bikini · Ultimate",
+  "painting": "cutscene_char001197",
+  "bundle": "cutscene_char001197",
+  "type": "spine",
+  "sort": 179
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "罗戴夫之星",
+  "painting": "char001201",
+  "bundle": "char001201",
+  "type": "spine",
+  "sort": 23
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "罗戴夫之星 · Ultimate",
+  "painting": "cutscene_char001201",
+  "bundle": "cutscene_char001201",
+  "type": "spine",
+  "sort": 23
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "罗戴夫之星 · 立绘",
+  "painting": "illust_char001201_23",
+  "bundle": "illust_char001201_23",
+  "type": "static",
+  "sort": 23
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "霓虹跟踪狂",
+  "painting": "char001206",
+  "bundle": "char001206",
+  "type": "spine",
+  "sort": 97
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "霓虹跟踪狂 · Ultimate",
+  "painting": "cutscene_char001206",
+  "bundle": "cutscene_char001206",
+  "type": "spine",
+  "sort": 97
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "女仆代号R",
+  "painting": "char001207",
+  "bundle": "char001207",
+  "type": "spine",
+  "sort": 114
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "女仆代号R · Ultimate",
+  "painting": "cutscene_char001207",
+  "bundle": "cutscene_char001207",
+  "type": "spine",
+  "sort": 114
+ },
+ {
+  "ship": "黛安娜",
+  "name": "未知探究者",
+  "painting": "char002401",
+  "bundle": "char002401",
+  "type": "spine",
+  "sort": 58
+ },
+ {
+  "ship": "黛安娜",
+  "name": "未知探究者 · Ultimate",
+  "painting": "cutscene_char002401",
+  "bundle": "cutscene_char002401",
+  "type": "spine",
+  "sort": 58
+ },
+ {
+  "ship": "黛安娜",
+  "name": "魔法匠心",
+  "painting": "char002403",
+  "bundle": "char002403",
+  "type": "spine",
+  "sort": 195
+ },
+ {
+  "ship": "黛安娜",
+  "name": "魔法匠心 · Ultimate",
+  "painting": "cutscene_char002403",
+  "bundle": "cutscene_char002403",
+  "type": "spine",
+  "sort": 195
+ },
+ {
+  "ship": "黛安娜",
+  "name": "魔法匠心 · 立绘",
+  "painting": "illust_char002403_195",
+  "bundle": "illust_char002403_195",
+  "type": "static",
+  "sort": 195
+ },
+ {
+  "ship": "黛安娜",
+  "name": "反乌托邦",
+  "painting": "char002406",
+  "bundle": "char002406",
+  "type": "spine",
+  "sort": 108
+ },
+ {
+  "ship": "黛安娜",
+  "name": "反乌托邦 · Ultimate",
+  "painting": "cutscene_char002406",
+  "bundle": "cutscene_char002406",
+  "type": "spine",
+  "sort": 108
+ },
+ {
+  "ship": "蕾拉",
+  "name": "创造铁砧",
+  "painting": "char003001",
+  "bundle": "char003001",
+  "type": "spine",
+  "sort": 77
+ },
+ {
+  "ship": "蕾拉",
+  "name": "创造铁砧 · 立绘",
+  "painting": "illust_char003001_77",
+  "bundle": "illust_char003001_77",
+  "type": "static",
+  "sort": 77
+ },
+ {
+  "ship": "厄尔比斯",
+  "name": "救赎之手",
+  "painting": "char003101",
+  "bundle": "char003101",
+  "type": "spine",
+  "sort": 122
+ },
+ {
+  "ship": "厄尔比斯",
+  "name": "救赎之手 · Ultimate",
+  "painting": "cutscene_char003101",
+  "bundle": "cutscene_char003101",
+  "type": "spine",
+  "sort": 122
+ },
+ {
+  "ship": "罗安",
+  "name": "最后的希望",
+  "painting": "char003201",
+  "bundle": "char003201",
+  "type": "spine",
+  "sort": 123
+ },
+ {
+  "ship": "罗安",
+  "name": "最后的希望 · Ultimate",
+  "painting": "cutscene_char003201",
+  "bundle": "cutscene_char003201",
+  "type": "spine",
+  "sort": 123
+ },
+ {
+  "ship": "罗安",
+  "name": "田径社社员",
+  "painting": "char003202",
+  "bundle": "char003202",
+  "type": "spine",
+  "sort": 133
+ },
+ {
+  "ship": "罗安",
+  "name": "田径社社员 · Ultimate",
+  "painting": "cutscene_char003202",
+  "bundle": "cutscene_char003202",
+  "type": "spine",
+  "sort": 133
+ },
+ {
+  "ship": "罗安",
+  "name": "名人兔女郎",
+  "painting": "char003203",
+  "bundle": "char003203",
+  "type": "spine",
+  "sort": 153
+ },
+ {
+  "ship": "罗安",
+  "name": "名人兔女郎 · 约会",
+  "painting": "illust_dating3",
+  "bundle": "illust_dating3",
+  "type": "spine",
+  "sort": 153
+ },
+ {
+  "ship": "罗安",
+  "name": "名人兔女郎 · Ultimate",
+  "painting": "cutscene_char003203",
+  "bundle": "cutscene_char003203",
+  "type": "spine",
+  "sort": 153
+ },
+ {
+  "ship": "内布利斯",
+  "name": "迷宫的门卫",
+  "painting": "char003301",
+  "bundle": "char003301",
+  "type": "spine",
+  "sort": 146
+ },
+ {
+  "ship": "内布利斯",
+  "name": "迷宫的门卫 · Ultimate",
+  "painting": "cutscene_char003301",
+  "bundle": "cutscene_char003301",
+  "type": "spine",
+  "sort": 146
+ },
+ {
+  "ship": "内布利斯",
+  "name": "松散的救生员",
+  "painting": "char003302",
+  "bundle": "char003302",
+  "type": "spine",
+  "sort": 130
+ },
+ {
+  "ship": "内布利斯",
+  "name": "松散的救生员 · Ultimate",
+  "painting": "cutscene_char003302",
+  "bundle": "cutscene_char003302",
+  "type": "spine",
+  "sort": 130
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新进员工",
+  "painting": "char003303",
+  "bundle": "char003303",
+  "type": "spine",
+  "sort": 149
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新进员工 · 约会",
+  "painting": "illust_dating1",
+  "bundle": "illust_dating1",
+  "type": "spine",
+  "sort": 149
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新进员工 · Ultimate",
+  "painting": "cutscene_char003303",
+  "bundle": "cutscene_char003303",
+  "type": "spine",
+  "sort": 149
+ },
+ {
+  "ship": "内布利斯",
+  "name": "Lucky Bikini",
+  "painting": "char003392",
+  "bundle": "char003392",
+  "type": "spine",
+  "sort": 212
+ },
+ {
+  "ship": "内布利斯",
+  "name": "Lucky Bikini · Ultimate",
+  "painting": "cutscene_char003392",
+  "bundle": "cutscene_char003392",
+  "type": "spine",
+  "sort": 212
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "海滨度假",
+  "painting": "char003401",
+  "bundle": "char003401",
+  "type": "spine",
+  "sort": 136
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "海滨度假 · Ultimate",
+  "painting": "cutscene_char003401",
+  "bundle": "cutscene_char003401",
+  "type": "spine",
+  "sort": 136
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "白日梦兔女郎",
+  "painting": "char003402",
+  "bundle": "char003402",
+  "type": "spine",
+  "sort": 152
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "白日梦兔女郎 · 约会",
+  "painting": "illust_dating2",
+  "bundle": "illust_dating2",
+  "type": "spine",
+  "sort": 152
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "白日梦兔女郎 · Ultimate",
+  "painting": "cutscene_char003402",
+  "bundle": "cutscene_char003402",
+  "type": "spine",
+  "sort": 152
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "使徒",
+  "painting": "char003403",
+  "bundle": "char003403",
+  "type": "spine",
+  "sort": 169
+ },
+ {
+  "ship": "墨菲亚",
+  "name": "使徒 · Ultimate",
+  "painting": "cutscene_char003403",
+  "bundle": "cutscene_char003403",
+  "type": "spine",
+  "sort": 169
+ },
+ {
+  "ship": "神圣悠丝缇亚",
+  "name": "找回的命运",
+  "painting": "char003501",
+  "bundle": "char003501",
+  "type": "spine",
+  "sort": 131
+ },
+ {
+  "ship": "神圣悠丝缇亚",
+  "name": "找回的命运 · Ultimate",
+  "painting": "cutscene_char003501",
+  "bundle": "cutscene_char003501",
+  "type": "spine",
+  "sort": 131
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "信实之翼",
+  "painting": "char003601",
+  "bundle": "char003601",
+  "type": "spine",
+  "sort": 138
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "信实之翼 · Ultimate",
+  "painting": "cutscene_char003601",
+  "bundle": "cutscene_char003601",
+  "type": "spine",
+  "sort": 138
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "使徒",
+  "painting": "char003602",
+  "bundle": "char003602",
+  "type": "spine",
+  "sort": 176
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "使徒 · Ultimate",
+  "painting": "cutscene_char003602",
+  "bundle": "cutscene_char003602",
+  "type": "spine",
+  "sort": 176
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "堕落之翼",
+  "painting": "char003603",
+  "bundle": "char003603",
+  "type": "spine",
+  "sort": 175
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "堕落之翼 · Ultimate",
+  "painting": "cutscene_char003603",
+  "bundle": "cutscene_char003603",
+  "type": "spine",
+  "sort": 175
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役",
+  "painting": "char003604",
+  "bundle": "char003604",
+  "type": "spine",
+  "sort": 196
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · 约会",
+  "painting": "illust_dating16",
+  "bundle": "illust_dating16",
+  "type": "spine",
+  "sort": 196
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · Ultimate",
+  "painting": "cutscene_char003604",
+  "bundle": "cutscene_char003604",
+  "type": "spine",
+  "sort": 196
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · 立绘",
+  "painting": "illust_char003604_196",
+  "bundle": "illust_char003604_196",
+  "type": "static",
+  "sort": 196
+ },
+ {
+  "ship": "布莱德",
+  "name": "使徒",
+  "painting": "char003701",
+  "bundle": "char003701",
+  "type": "spine",
+  "sort": 165
+ },
+ {
+  "ship": "布莱德",
+  "name": "使徒 · Ultimate",
+  "painting": "cutscene_char003701",
+  "bundle": "cutscene_char003701",
+  "type": "spine",
+  "sort": 165
+ },
+ {
+  "ship": "布莱德",
+  "name": "温泉剑客",
+  "painting": "char003702",
+  "bundle": "char003702",
+  "type": "spine",
+  "sort": 158
+ },
+ {
+  "ship": "布莱德",
+  "name": "温泉剑客 · Ultimate",
+  "painting": "cutscene_char003702",
+  "bundle": "cutscene_char003702",
+  "type": "spine",
+  "sort": 158
+ },
+ {
+  "ship": "布莱德",
+  "name": "温泉剑客 · 立绘",
+  "painting": "illust_char003702_158",
+  "bundle": "illust_char003702_158",
+  "type": "static",
+  "sort": 158
+ },
+ {
+  "ship": "布莱德",
+  "name": "小公主",
+  "painting": "char003703",
+  "bundle": "char003703",
+  "type": "spine",
+  "sort": 166
+ },
+ {
+  "ship": "布莱德",
+  "name": "小公主 · Ultimate",
+  "painting": "cutscene_char003703",
+  "bundle": "cutscene_char003703",
+  "type": "spine",
+  "sort": 166
+ },
+ {
+  "ship": "布莱德",
+  "name": "Tender Dream",
+  "painting": "char003793",
+  "bundle": "char003793",
+  "type": "spine",
+  "sort": 223
+ },
+ {
+  "ship": "布莱德",
+  "name": "Tender Dream · Ultimate",
+  "painting": "cutscene_char003793",
+  "bundle": "cutscene_char003793",
+  "type": "spine",
+  "sort": 223
+ },
+ {
+  "ship": "黎维塔",
+  "name": "暗黑圣女",
+  "painting": "char003801",
+  "bundle": "char003801",
+  "type": "spine",
+  "sort": 164
+ },
+ {
+  "ship": "黎维塔",
+  "name": "暗黑圣女 · Ultimate",
+  "painting": "cutscene_char003801",
+  "bundle": "cutscene_char003801",
+  "type": "spine",
+  "sort": 164
+ },
+ {
+  "ship": "黎维塔",
+  "name": "温泉管理员",
+  "painting": "char003802",
+  "bundle": "char003802",
+  "type": "spine",
+  "sort": 159
+ },
+ {
+  "ship": "黎维塔",
+  "name": "温泉管理员 · Ultimate",
+  "painting": "cutscene_char003802",
+  "bundle": "cutscene_char003802",
+  "type": "spine",
+  "sort": 159
+ },
+ {
+  "ship": "黎维塔",
+  "name": "奇迹玫瑰",
+  "painting": "char003803",
+  "bundle": "char003803",
+  "type": "spine",
+  "sort": 201
+ },
+ {
+  "ship": "黎维塔",
+  "name": "奇迹玫瑰 · Ultimate",
+  "painting": "cutscene_char003803",
+  "bundle": "cutscene_char003803",
+  "type": "spine",
+  "sort": 201
+ },
+ {
+  "ship": "黎维塔",
+  "name": "Hedonist",
+  "painting": "char003892",
+  "bundle": "char003892",
+  "type": "spine",
+  "sort": 190
+ },
+ {
+  "ship": "黎维塔",
+  "name": "Hedonist · 约会",
+  "painting": "illust_dating14",
+  "bundle": "illust_dating14",
+  "type": "spine",
+  "sort": 190
+ },
+ {
+  "ship": "黎维塔",
+  "name": "Hedonist · Ultimate",
+  "painting": "cutscene_char003892",
+  "bundle": "cutscene_char003892",
+  "type": "spine",
+  "sort": 190
+ },
+ {
+  "ship": "黎维塔",
+  "name": "Hedonist · 立绘",
+  "painting": "illust_char003892_190",
+  "bundle": "illust_char003892_190",
+  "type": "static",
+  "sort": 190
+ },
+ {
+  "ship": "索尼娅",
+  "name": "潜藏的梦",
+  "painting": "char003901",
+  "bundle": "char003901",
+  "type": "spine",
+  "sort": 180
+ },
+ {
+  "ship": "索尼娅",
+  "name": "潜藏的梦 · Ultimate",
+  "painting": "cutscene_char003901",
+  "bundle": "cutscene_char003901",
+  "type": "spine",
+  "sort": 180
+ },
+ {
+  "ship": "索尼娅",
+  "name": "卖南瓜的少女",
+  "painting": "char003902",
+  "bundle": "char003902",
+  "type": "spine",
+  "sort": 184
+ },
+ {
+  "ship": "索尼娅",
+  "name": "卖南瓜的少女 · Ultimate",
+  "painting": "cutscene_char003902",
+  "bundle": "cutscene_char003902",
+  "type": "spine",
+  "sort": 184
+ },
+ {
+  "ship": "达丽安",
+  "name": "启示之梦",
+  "painting": "char004001",
+  "bundle": "char004001",
+  "type": "spine",
+  "sort": 181
+ },
+ {
+  "ship": "达丽安",
+  "name": "启示之梦 · Ultimate",
+  "painting": "cutscene_char004001",
+  "bundle": "cutscene_char004001",
+  "type": "spine",
+  "sort": 181
+ },
+ {
+  "ship": "达丽安",
+  "name": "半糖余韵兔女郎",
+  "painting": "char004002",
+  "bundle": "char004002",
+  "type": "spine",
+  "sort": 185
+ },
+ {
+  "ship": "达丽安",
+  "name": "半糖余韵兔女郎 · Ultimate",
+  "painting": "cutscene_char004002",
+  "bundle": "cutscene_char004002",
+  "type": "spine",
+  "sort": 185
+ },
+ {
+  "ship": "达丽安",
+  "name": "Herald of Enlightenment",
+  "painting": "char004091",
+  "bundle": "char004091",
+  "type": "spine",
+  "sort": 213
+ },
+ {
+  "ship": "达丽安",
+  "name": "Herald of Enlightenment · Ultimate",
+  "painting": "cutscene_char004091",
+  "bundle": "cutscene_char004091",
+  "type": "spine",
+  "sort": 213
+ },
+ {
+  "ship": "提尔",
+  "name": "星光守护者",
+  "painting": "char004101",
+  "bundle": "char004101",
+  "type": "spine",
+  "sort": 182
+ },
+ {
+  "ship": "提尔",
+  "name": "星光守护者 · Ultimate",
+  "painting": "cutscene_char004101",
+  "bundle": "cutscene_char004101",
+  "type": "spine",
+  "sort": 182
+ },
+ {
+  "ship": "提尔",
+  "name": "澄心无邪兔女郎",
+  "painting": "char004102",
+  "bundle": "char004102",
+  "type": "spine",
+  "sort": 186
+ },
+ {
+  "ship": "提尔",
+  "name": "澄心无邪兔女郎 · 约会",
+  "painting": "illust_dating13",
+  "bundle": "illust_dating13",
+  "type": "spine",
+  "sort": 186
+ },
+ {
+  "ship": "提尔",
+  "name": "澄心无邪兔女郎 · Ultimate",
+  "painting": "cutscene_char004102",
+  "bundle": "cutscene_char004102",
+  "type": "spine",
+  "sort": 186
+ },
+ {
+  "ship": "提尔",
+  "name": "Clumsy Wuff",
+  "painting": "char004192",
+  "bundle": "char004192",
+  "type": "spine",
+  "sort": 227
+ },
+ {
+  "ship": "提尔",
+  "name": "Clumsy Wuff · Ultimate",
+  "painting": "cutscene_char004192",
+  "bundle": "cutscene_char004192",
+  "type": "spine",
+  "sort": 227
+ },
+ {
+  "ship": "提尔",
+  "name": "Clumsy Wuff · 立绘",
+  "painting": "illust_char004192_227",
+  "bundle": "illust_char004192_227",
+  "type": "static",
+  "sort": 227
+ },
+ {
+  "ship": "帕莱特",
+  "name": "惊悚之梦",
+  "painting": "char004201",
+  "bundle": "char004201",
+  "type": "spine",
+  "sort": 191
+ },
+ {
+  "ship": "帕莱特",
+  "name": "惊悚之梦 · Ultimate",
+  "painting": "cutscene_char004201",
+  "bundle": "cutscene_char004201",
+  "type": "spine",
+  "sort": 191
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰",
+  "painting": "char004202",
+  "bundle": "char004202",
+  "type": "spine",
+  "sort": 200
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰 · 约会",
+  "painting": "illust_dating17",
+  "bundle": "illust_dating17",
+  "type": "spine",
+  "sort": 200
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰 · Ultimate",
+  "painting": "cutscene_char004202",
+  "bundle": "cutscene_char004202",
+  "type": "spine",
+  "sort": 200
+ },
+ {
+  "ship": "内肯达莉亚",
+  "name": "神枪手",
+  "painting": "char004301",
+  "bundle": "char004301",
+  "type": "spine",
+  "sort": 214
+ },
+ {
+  "ship": "内肯达莉亚",
+  "name": "神枪手 · Ultimate",
+  "painting": "cutscene_char004301",
+  "bundle": "cutscene_char004301",
+  "type": "spine",
+  "sort": 214
+ },
+ {
+  "ship": "内肯达莉亚",
+  "name": "白缕轻缠木乃伊",
+  "painting": "char004302",
+  "bundle": "char004302",
+  "type": "spine",
+  "sort": 225
+ },
+ {
+  "ship": "内肯达莉亚",
+  "name": "白缕轻缠木乃伊 · Ultimate",
+  "painting": "cutscene_char004302",
+  "bundle": "cutscene_char004302",
+  "type": "spine",
+  "sort": 225
+ },
+ {
+  "ship": "内肯达莉亚",
+  "name": "白缕轻缠木乃伊 · 立绘",
+  "painting": "illust_char004302_225",
+  "bundle": "illust_char004302_225",
+  "type": "static",
+  "sort": 225
+ },
+ {
+  "ship": "艾莉丝",
+  "name": "受祝福的冒险家",
+  "painting": "char020001",
+  "bundle": "char020001",
+  "type": "spine",
+  "sort": 124
+ },
+ {
+  "ship": "艾莉丝",
+  "name": "受祝福的冒险家 · Ultimate",
+  "painting": "cutscene_char020001",
+  "bundle": "cutscene_char020001",
+  "type": "spine",
+  "sort": 124
+ },
+ {
+  "ship": "艾莉丝",
+  "name": "只属于你的猫咪",
+  "painting": "char020002",
+  "bundle": "char020002",
+  "type": "spine",
+  "sort": 127
+ },
+ {
+  "ship": "艾莉丝",
+  "name": "只属于你的猫咪 · Ultimate",
+  "painting": "cutscene_char020002",
+  "bundle": "cutscene_char020002",
+  "type": "spine",
+  "sort": 127
+ },
+ {
+  "ship": "洛琪希",
+  "name": "受尊敬的师傅",
+  "painting": "char020101",
+  "bundle": "char020101",
+  "type": "spine",
+  "sort": 125
+ },
+ {
+  "ship": "洛琪希",
+  "name": "受尊敬的师傅 · Ultimate",
+  "painting": "cutscene_char020101",
+  "bundle": "cutscene_char020101",
+  "type": "spine",
+  "sort": 125
+ },
+ {
+  "ship": "洛琪希",
+  "name": "泄露的欲望",
+  "painting": "char020102",
+  "bundle": "char020102",
+  "type": "spine",
+  "sort": 126
+ },
+ {
+  "ship": "洛琪希",
+  "name": "泄露的欲望 · Ultimate",
+  "painting": "cutscene_char020102",
+  "bundle": "cutscene_char020102",
+  "type": "spine",
+  "sort": 126
+ },
+ {
+  "ship": "咏",
+  "name": "温和的破坏者",
+  "painting": "char020201",
+  "bundle": "char020201",
+  "type": "spine",
+  "sort": 140
+ },
+ {
+  "ship": "咏",
+  "name": "温和的破坏者 · Ultimate",
+  "painting": "cutscene_char020201",
+  "bundle": "cutscene_char020201",
+  "type": "spine",
+  "sort": 140
+ },
+ {
+  "ship": "夜樱",
+  "name": "信念之拳",
+  "painting": "char020301",
+  "bundle": "char020301",
+  "type": "spine",
+  "sort": 141
+ },
+ {
+  "ship": "夜樱",
+  "name": "信念之拳 · Ultimate",
+  "painting": "cutscene_char020301",
+  "bundle": "cutscene_char020301",
+  "type": "spine",
+  "sort": 141
+ },
+ {
+  "ship": "雪泉",
+  "name": "雪花之舞",
+  "painting": "char020401",
+  "bundle": "char020401",
+  "type": "spine",
+  "sort": 142
+ },
+ {
+  "ship": "雪泉",
+  "name": "雪花之舞 · Ultimate",
+  "painting": "cutscene_char020401",
+  "bundle": "cutscene_char020401",
+  "type": "spine",
+  "sort": 142
+ },
+ {
+  "ship": "日影",
+  "name": "和蔼的无情",
+  "painting": "char020501",
+  "bundle": "char020501",
+  "type": "spine",
+  "sort": 143
+ },
+ {
+  "ship": "日影",
+  "name": "和蔼的无情 · Ultimate",
+  "painting": "cutscene_char020501",
+  "bundle": "cutscene_char020501",
+  "type": "spine",
+  "sort": 143
+ },
+ {
+  "ship": "哥布林杀手",
+  "name": "小鬼杀手",
+  "painting": "char020601",
+  "bundle": "char020601",
+  "type": "spine",
+  "sort": 160
+ },
+ {
+  "ship": "哥布林杀手",
+  "name": "小鬼杀手 · Ultimate",
+  "painting": "cutscene_char020601",
+  "bundle": "cutscene_char020601",
+  "type": "spine",
+  "sort": 160
+ },
+ {
+  "ship": "女神官",
+  "name": "地母神的祭司",
+  "painting": "char020701",
+  "bundle": "char020701",
+  "type": "spine",
+  "sort": 161
+ },
+ {
+  "ship": "女神官",
+  "name": "地母神的祭司 · Ultimate",
+  "painting": "cutscene_char020701",
+  "bundle": "cutscene_char020701",
+  "type": "spine",
+  "sort": 161
+ },
+ {
+  "ship": "妖精弓手",
+  "name": "星风之女",
+  "painting": "char020801",
+  "bundle": "char020801",
+  "type": "spine",
+  "sort": 162
+ },
+ {
+  "ship": "妖精弓手",
+  "name": "星风之女 · Ultimate",
+  "painting": "cutscene_char020801",
+  "bundle": "cutscene_char020801",
+  "type": "spine",
+  "sort": 162
+ },
+ {
+  "ship": "剑之圣女",
+  "name": "至高神的大主教",
+  "painting": "char020901",
+  "bundle": "char020901",
+  "type": "spine",
+  "sort": 163
+ },
+ {
+  "ship": "剑之圣女",
+  "name": "至高神的大主教 · Ultimate",
+  "painting": "cutscene_char020901",
+  "bundle": "cutscene_char020901",
+  "type": "spine",
+  "sort": 163
+ },
+ {
+  "ship": "斑鸠",
+  "name": "纯净之焰",
+  "painting": "char021001",
+  "bundle": "char021001",
+  "type": "spine",
+  "sort": 198
+ },
+ {
+  "ship": "斑鸠",
+  "name": "纯净之焰 · Ultimate",
+  "painting": "cutscene_char021001",
+  "bundle": "cutscene_char021001",
+  "type": "spine",
+  "sort": 198
+ },
+ {
+  "ship": "斑鸠",
+  "name": "纯净之焰 · 立绘",
+  "painting": "illust_char021001_198",
+  "bundle": "illust_char021001_198",
+  "type": "static",
+  "sort": 198
+ },
+ {
+  "ship": "羽前京香",
+  "name": "无穷之锁",
+  "painting": "char021101",
+  "bundle": "char021101",
+  "type": "spine",
+  "sort": 215
+ },
+ {
+  "ship": "羽前京香",
+  "name": "无穷之锁 · Ultimate",
+  "painting": "cutscene_char021101",
+  "bundle": "cutscene_char021101",
+  "type": "spine",
+  "sort": 215
+ },
+ {
+  "ship": "出云天花",
+  "name": "天御鸟命",
+  "painting": "char021201",
+  "bundle": "char021201",
+  "type": "spine",
+  "sort": 216
+ },
+ {
+  "ship": "出云天花",
+  "name": "天御鸟命 · Ultimate",
+  "painting": "cutscene_char021201",
+  "bundle": "cutscene_char021201",
+  "type": "spine",
+  "sort": 216
+ },
+ {
+  "ship": "出云天花",
+  "name": "Special Date",
+  "painting": "char021291",
+  "bundle": "char021291",
+  "type": "spine",
+  "sort": 218
+ },
+ {
+  "ship": "出云天花",
+  "name": "Special Date · Ultimate",
+  "painting": "cutscene_char021291",
+  "bundle": "cutscene_char021291",
+  "type": "spine",
+  "sort": 218
+ },
+ {
+  "ship": "山城恋",
+  "name": "无限宇宙之全一",
+  "painting": "char021301",
+  "bundle": "char021301",
+  "type": "spine",
+  "sort": 217
+ },
+ {
+  "ship": "山城恋",
+  "name": "无限宇宙之全一 · Ultimate",
+  "painting": "cutscene_char021301",
+  "bundle": "cutscene_char021301",
+  "type": "spine",
+  "sort": 217
+ },
+ {
+  "ship": "山城恋",
+  "name": "Role Reversal",
+  "painting": "char021391",
+  "bundle": "char021391",
+  "type": "spine",
+  "sort": 219
+ },
+ {
+  "ship": "山城恋",
+  "name": "Role Reversal · Ultimate",
+  "painting": "cutscene_char021391",
+  "bundle": "cutscene_char021391",
+  "type": "spine",
+  "sort": 219
+ },
+ {
+  "ship": "山城恋",
+  "name": "Role Reversal · 立绘",
+  "painting": "illust_char021391_219",
+  "bundle": "illust_char021391_219",
+  "type": "static",
+  "sort": 219
+ },
+ {
+  "ship": "艾瑞克",
+  "name": "毁灭之星",
+  "painting": "char060301",
+  "bundle": "char060301",
+  "type": "spine",
+  "sort": 60
+ },
+ {
+  "ship": "艾瑞克",
+  "name": "破剑士",
+  "painting": "char060302",
+  "bundle": "char060302",
+  "type": "spine",
+  "sort": 56
+ },
+ {
+  "ship": "西利亚",
+  "name": "大魔女后裔",
+  "painting": "char060402",
+  "bundle": "char060402",
+  "type": "spine",
+  "sort": 28
+ },
+ {
+  "ship": "西利亚",
+  "name": "大魔女后裔 · Ultimate",
+  "painting": "cutscene_char060402",
+  "bundle": "cutscene_char060402",
+  "type": "spine",
+  "sort": 28
+ },
+ {
+  "ship": "西利亚",
+  "name": "大魔女后裔 · 立绘",
+  "painting": "illust_char060402_28",
+  "bundle": "illust_char060402_28",
+  "type": "static",
+  "sort": 28
+ },
+ {
+  "ship": "西利亚",
+  "name": "化妆舞会兔女郎",
+  "painting": "char060403",
+  "bundle": "char060403",
+  "type": "spine",
+  "sort": 109
+ },
+ {
+  "ship": "西利亚",
+  "name": "化妆舞会兔女郎 · Ultimate",
+  "painting": "cutscene_char060403",
+  "bundle": "cutscene_char060403",
+  "type": "spine",
+  "sort": 109
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "和善女仆",
+  "painting": "char060501",
+  "bundle": "char060501",
+  "type": "spine",
+  "sort": 79
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "和善女仆 · Ultimate",
+  "painting": "cutscene_char060501",
+  "bundle": "cutscene_char060501",
+  "type": "spine",
+  "sort": 79
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "和善女仆 · 立绘",
+  "painting": "illust_char060501_79",
+  "bundle": "illust_char060501_79",
+  "type": "static",
+  "sort": 79
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "热火涂鸦",
+  "painting": "char060502",
+  "bundle": "char060502",
+  "type": "spine",
+  "sort": 46
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "热火涂鸦 · Ultimate",
+  "painting": "cutscene_char060502",
+  "bundle": "cutscene_char060502",
+  "type": "spine",
+  "sort": 46
+ },
+ {
+  "ship": "安娜塔西亚",
+  "name": "热火涂鸦 · 立绘",
+  "painting": "illust_char060502_46",
+  "bundle": "illust_char060502_46",
+  "type": "static",
+  "sort": 46
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "杀人娃娃",
+  "painting": "char060601",
+  "bundle": "char060601",
+  "type": "spine",
+  "sort": 80
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "杀人娃娃 · Ultimate",
+  "painting": "cutscene_char060601",
+  "bundle": "cutscene_char060601",
+  "type": "spine",
+  "sort": 80
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "杀人娃娃 · 立绘",
+  "painting": "illust_char060601_80",
+  "bundle": "illust_char060601_80",
+  "type": "static",
+  "sort": 80
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "机械人女王",
+  "painting": "char060602",
+  "bundle": "char060602",
+  "type": "spine",
+  "sort": 47
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "机械人女王 · Ultimate",
+  "painting": "cutscene_char060602",
+  "bundle": "cutscene_char060602",
+  "type": "spine",
+  "sort": 47
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "机械人女王 · 立绘",
+  "painting": "illust_char060602_47",
+  "bundle": "illust_char060602_47",
+  "type": "static",
+  "sort": 47
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "钢铁引擎",
+  "painting": "char060701",
+  "bundle": "char060701",
+  "type": "spine",
+  "sort": 81
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "钢铁引擎 · Ultimate",
+  "painting": "cutscene_char060701",
+  "bundle": "cutscene_char060701",
+  "type": "spine",
+  "sort": 81
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "钢铁引擎 · 立绘",
+  "painting": "illust_char060701_81",
+  "bundle": "illust_char060701_81",
+  "type": "static",
+  "sort": 81
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "代号A",
+  "painting": "char060702",
+  "bundle": "char060702",
+  "type": "spine",
+  "sort": 49
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "代号A · Ultimate",
+  "painting": "cutscene_char060702",
+  "bundle": "cutscene_char060702",
+  "type": "spine",
+  "sort": 49
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "代号A · 立绘",
+  "painting": "illust_char060702_49",
+  "bundle": "illust_char060702_49",
+  "type": "static",
+  "sort": 49
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "游戏社",
+  "painting": "char060706",
+  "bundle": "char060706",
+  "type": "spine",
+  "sort": 118
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "游戏社 · Ultimate",
+  "painting": "cutscene_char060706",
+  "bundle": "cutscene_char060706",
+  "type": "spine",
+  "sort": 118
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "可爱小姐",
+  "painting": "char060801",
+  "bundle": "char060801",
+  "type": "spine",
+  "sort": 82
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "可爱小姐 · Ultimate",
+  "painting": "cutscene_char060801",
+  "bundle": "cutscene_char060801",
+  "type": "spine",
+  "sort": 82
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "可爱小姐 · 立绘",
+  "painting": "illust_char060801_82",
+  "bundle": "illust_char060801_82",
+  "type": "static",
+  "sort": 82
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "代号O",
+  "painting": "char060802",
+  "bundle": "char060802",
+  "type": "spine",
+  "sort": 50
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "代号O · 约会",
+  "painting": "illust_dating5",
+  "bundle": "illust_dating5",
+  "type": "spine",
+  "sort": 50
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "代号O · Ultimate",
+  "painting": "cutscene_char060802",
+  "bundle": "cutscene_char060802",
+  "type": "spine",
+  "sort": 50
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "代号O · 立绘",
+  "painting": "illust_char060802_50",
+  "bundle": "illust_char060802_50",
+  "type": "static",
+  "sort": 50
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "稚心佳人",
+  "painting": "char060804",
+  "bundle": "char060804",
+  "type": "spine",
+  "sort": 207
+ },
+ {
+  "ship": "爱丽洁",
+  "name": "稚心佳人 · Ultimate",
+  "painting": "cutscene_char060804",
+  "bundle": "cutscene_char060804",
+  "type": "spine",
+  "sort": 207
+ },
+ {
+  "ship": "海伦娜",
+  "name": "顶尖偶像",
+  "painting": "char061001",
+  "bundle": "char061001",
+  "type": "spine",
+  "sort": 83
+ },
+ {
+  "ship": "海伦娜",
+  "name": "顶尖偶像 · Ultimate",
+  "painting": "cutscene_char061001",
+  "bundle": "cutscene_char061001",
+  "type": "spine",
+  "sort": 83
+ },
+ {
+  "ship": "海伦娜",
+  "name": "顶尖偶像 · 立绘",
+  "painting": "illust_char061001_83",
+  "bundle": "illust_char061001_83",
+  "type": "static",
+  "sort": 83
+ },
+ {
+  "ship": "海伦娜",
+  "name": "B级偶像",
+  "painting": "char061002",
+  "bundle": "char061002",
+  "type": "spine",
+  "sort": 26
+ },
+ {
+  "ship": "海伦娜",
+  "name": "B级偶像 · Ultimate",
+  "painting": "cutscene_char061002",
+  "bundle": "cutscene_char061002",
+  "type": "spine",
+  "sort": 26
+ },
+ {
+  "ship": "海伦娜",
+  "name": "B级偶像 · 立绘",
+  "painting": "illust_char061002_26",
+  "bundle": "illust_char061002_26",
+  "type": "static",
+  "sort": 26
+ },
+ {
+  "ship": "海伦娜",
+  "name": "客栈晴晖",
+  "painting": "char061003",
+  "bundle": "char061003",
+  "type": "spine",
+  "sort": 210
+ },
+ {
+  "ship": "海伦娜",
+  "name": "客栈晴晖 · Ultimate",
+  "painting": "cutscene_char061003",
+  "bundle": "cutscene_char061003",
+  "type": "spine",
+  "sort": 210
+ },
+ {
+  "ship": "海伦娜",
+  "name": "客栈晴晖 · 立绘",
+  "painting": "illust_char061003_210",
+  "bundle": "illust_char061003_210",
+  "type": "static",
+  "sort": 210
+ },
+ {
+  "ship": "海伦娜",
+  "name": "Rising Star",
+  "painting": "char061092",
+  "bundle": "char061092",
+  "type": "spine",
+  "sort": 203
+ },
+ {
+  "ship": "海伦娜",
+  "name": "Rising Star · Ultimate",
+  "painting": "cutscene_char061092",
+  "bundle": "cutscene_char061092",
+  "type": "spine",
+  "sort": 203
+ },
+ {
+  "ship": "海伦娜",
+  "name": "Rising Star · 立绘",
+  "painting": "illust_char061092_203",
+  "bundle": "illust_char061092_203",
+  "type": "static",
+  "sort": 203
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "穿透魔弓",
+  "painting": "char061101",
+  "bundle": "char061101",
+  "type": "spine",
+  "sort": 84
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "穿透魔弓 · Ultimate",
+  "painting": "cutscene_char061101",
+  "bundle": "cutscene_char061101",
+  "type": "spine",
+  "sort": 84
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "穿透魔弓 · 立绘",
+  "painting": "illust_char061101_84",
+  "bundle": "illust_char061101_84",
+  "type": "static",
+  "sort": 84
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "B级偶像",
+  "painting": "char061102",
+  "bundle": "char061102",
+  "type": "spine",
+  "sort": 27
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "B级偶像 · Ultimate",
+  "painting": "cutscene_char061102",
+  "bundle": "cutscene_char061102",
+  "type": "spine",
+  "sort": 27
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "B级偶像 · 立绘",
+  "painting": "illust_char061102_27",
+  "bundle": "illust_char061102_27",
+  "type": "static",
+  "sort": 27
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "夜色流影兔女郎",
+  "painting": "char061103",
+  "bundle": "char061103",
+  "type": "spine",
+  "sort": 187
+ },
+ {
+  "ship": "艾尼尔",
+  "name": "夜色流影兔女郎 · Ultimate",
+  "painting": "cutscene_char061103",
+  "bundle": "cutscene_char061103",
+  "type": "spine",
+  "sort": 187
+ },
+ {
+  "ship": "达非",
+  "name": "明月",
+  "painting": "char061302",
+  "bundle": "char061302",
+  "type": "spine",
+  "sort": 104
+ },
+ {
+  "ship": "达非",
+  "name": "明月 · 约会",
+  "painting": "illust_dating20",
+  "bundle": "illust_dating20",
+  "type": "spine",
+  "sort": 104
+ },
+ {
+  "ship": "达非",
+  "name": "明月 · Ultimate",
+  "painting": "cutscene_char061302",
+  "bundle": "cutscene_char061302",
+  "type": "spine",
+  "sort": 104
+ },
+ {
+  "ship": "达非",
+  "name": "暑假",
+  "painting": "char061305",
+  "bundle": "char061305",
+  "type": "spine",
+  "sort": 128
+ },
+ {
+  "ship": "达非",
+  "name": "暑假 · Ultimate",
+  "painting": "cutscene_char061305",
+  "bundle": "cutscene_char061305",
+  "type": "spine",
+  "sort": 128
+ },
+ {
+  "ship": "达非",
+  "name": "机智恋人",
+  "painting": "char061306",
+  "bundle": "char061306",
+  "type": "spine",
+  "sort": 208
+ },
+ {
+  "ship": "达非",
+  "name": "机智恋人 · Ultimate",
+  "painting": "cutscene_char061306",
+  "bundle": "cutscene_char061306",
+  "type": "spine",
+  "sort": 208
+ },
+ {
+  "ship": "达非",
+  "name": "Butterfly Dream",
+  "painting": "char061392",
+  "bundle": "char061392",
+  "type": "spine",
+  "sort": 220
+ },
+ {
+  "ship": "达非",
+  "name": "Butterfly Dream · Ultimate",
+  "painting": "cutscene_char061392",
+  "bundle": "cutscene_char061392",
+  "type": "spine",
+  "sort": 220
+ },
+ {
+  "ship": "达非",
+  "name": "Butterfly Dream · 立绘",
+  "painting": "illust_char061392_220",
+  "bundle": "illust_char061392_220",
+  "type": "static",
+  "sort": 220
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "罗宾汉",
+  "painting": "char061402",
+  "bundle": "char061402",
+  "type": "spine",
+  "sort": 101
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "罗宾汉 · Ultimate",
+  "painting": "cutscene_char061402",
+  "bundle": "cutscene_char061402",
+  "type": "spine",
+  "sort": 101
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "罗宾汉 · 立绘",
+  "painting": "illust_char061402_101",
+  "bundle": "illust_char061402_101",
+  "type": "static",
+  "sort": 101
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "水上守护者",
+  "painting": "char061404",
+  "bundle": "char061404",
+  "type": "spine",
+  "sort": 172
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "水上守护者 · Ultimate",
+  "painting": "cutscene_char061404",
+  "bundle": "cutscene_char061404",
+  "type": "spine",
+  "sort": 172
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "Stranger Bunny",
+  "painting": "char061492",
+  "bundle": "char061492",
+  "type": "spine",
+  "sort": 188
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "Stranger Bunny · 约会",
+  "painting": "illust_dating12",
+  "bundle": "illust_dating12",
+  "type": "spine",
+  "sort": 188
+ },
+ {
+  "ship": "杰尼斯",
+  "name": "Stranger Bunny · Ultimate",
+  "painting": "cutscene_char061492",
+  "bundle": "cutscene_char061492",
+  "type": "spine",
+  "sort": 188
+ },
+ {
+  "ship": "安德鲁",
+  "name": "忠直管家",
+  "painting": "char062001",
+  "bundle": "char062001",
+  "type": "spine",
+  "sort": 68
+ },
+ {
+  "ship": "安德鲁",
+  "name": "忠直管家 · 立绘",
+  "painting": "illust_char062001_68",
+  "bundle": "illust_char062001_68",
+  "type": "static",
+  "sort": 68
+ },
+ {
+  "ship": "安德鲁",
+  "name": "专家",
+  "painting": "char062002",
+  "bundle": "char062002",
+  "type": "spine",
+  "sort": 51
+ },
+ {
+  "ship": "安德鲁",
+  "name": "专家 · 立绘",
+  "painting": "illust_char062002_51",
+  "bundle": "illust_char062002_51",
+  "type": "static",
+  "sort": 51
+ },
+ {
+  "ship": "英格利得",
+  "name": "卡迪斯的子弹",
+  "painting": "char063001",
+  "bundle": "char063001",
+  "type": "spine",
+  "sort": 62
+ },
+ {
+  "ship": "辛西亚",
+  "name": "寒日温暖",
+  "painting": "char063301",
+  "bundle": "char063301",
+  "type": "spine",
+  "sort": 63
+ },
+ {
+  "ship": "茱莉",
+  "name": "恢复师",
+  "painting": "char063401",
+  "bundle": "char063401",
+  "type": "spine",
+  "sort": 64
+ },
+ {
+  "ship": "尤里",
+  "name": "白雷",
+  "painting": "char065102",
+  "bundle": "char065102",
+  "type": "spine",
+  "sort": 105
+ },
+ {
+  "ship": "尤里",
+  "name": "白雷 · Ultimate",
+  "painting": "cutscene_char065102",
+  "bundle": "cutscene_char065102",
+  "type": "spine",
+  "sort": 105
+ },
+ {
+  "ship": "尤里",
+  "name": "回归偶像",
+  "painting": "char065103",
+  "bundle": "char065103",
+  "type": "spine",
+  "sort": 110
+ },
+ {
+  "ship": "尤里",
+  "name": "回归偶像 · Ultimate",
+  "painting": "cutscene_char065103",
+  "bundle": "cutscene_char065103",
+  "type": "spine",
+  "sort": 110
+ },
+ {
+  "ship": "尤里",
+  "name": "Forever Mascot",
+  "painting": "char065193",
+  "bundle": "char065193",
+  "type": "spine",
+  "sort": 224
+ },
+ {
+  "ship": "尤里",
+  "name": "Forever Mascot · 约会",
+  "painting": "illust_dating21",
+  "bundle": "illust_dating21",
+  "type": "spine",
+  "sort": 224
+ },
+ {
+  "ship": "尤里",
+  "name": "Forever Mascot · Ultimate",
+  "painting": "cutscene_char065193",
+  "bundle": "cutscene_char065193",
+  "type": "spine",
+  "sort": 224
+ },
+ {
+  "ship": "尤里",
+  "name": "Forever Mascot · 立绘",
+  "painting": "illust_char065193_224",
+  "bundle": "illust_char065193_224",
+  "type": "static",
+  "sort": 224
+ },
+ {
+  "ship": "纳罗达斯",
+  "name": "无名道士",
+  "painting": "char065802",
+  "bundle": "char065802",
+  "type": "spine",
+  "sort": 103
+ },
+ {
+  "ship": "纳罗达斯",
+  "name": "无名道士 · Ultimate",
+  "painting": "cutscene_char065802",
+  "bundle": "cutscene_char065802",
+  "type": "spine",
+  "sort": 103
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "堕落之星",
+  "painting": "char066401",
+  "bundle": "char066401",
+  "type": "spine",
+  "sort": 94
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "堕落之星 · Ultimate",
+  "painting": "cutscene_char066401",
+  "bundle": "cutscene_char066401",
+  "type": "spine",
+  "sort": 94
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "堕落之星 · 立绘",
+  "painting": "illust_char066401_94",
+  "bundle": "illust_char066401_94",
+  "type": "static",
+  "sort": 94
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "泳池派对",
+  "painting": "char066402",
+  "bundle": "char066402",
+  "type": "spine",
+  "sort": 95
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "泳池派对 · Ultimate",
+  "painting": "cutscene_char066402",
+  "bundle": "cutscene_char066402",
+  "type": "spine",
+  "sort": 95
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "泳池派对 · 立绘",
+  "painting": "illust_char066402_95",
+  "bundle": "illust_char066402_95",
+  "type": "static",
+  "sort": 95
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "霓虹救星",
+  "painting": "char066403",
+  "bundle": "char066403",
+  "type": "spine",
+  "sort": 96
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "霓虹救星 · 约会",
+  "painting": "illust_dating10",
+  "bundle": "illust_dating10",
+  "type": "spine",
+  "sort": 96
+ },
+ {
+  "ship": "安洁莉卡",
+  "name": "霓虹救星 · Ultimate",
+  "painting": "cutscene_char066403",
+  "bundle": "cutscene_char066403",
+  "type": "spine",
+  "sort": 96
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "贪婪之星",
+  "painting": "char066801",
+  "bundle": "char066801",
+  "type": "spine",
+  "sort": 120
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "贪婪之星 · Ultimate",
+  "painting": "cutscene_char066801",
+  "bundle": "cutscene_char066801",
+  "type": "spine",
+  "sort": 120
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "纯白祝福",
+  "painting": "char066802",
+  "bundle": "char066802",
+  "type": "spine",
+  "sort": 121
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "纯白祝福 · Ultimate",
+  "painting": "cutscene_char066802",
+  "bundle": "cutscene_char066802",
+  "type": "spine",
+  "sort": 121
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "水上精灵",
+  "painting": "char066803",
+  "bundle": "char066803",
+  "type": "spine",
+  "sort": 173
+ },
+ {
+  "ship": "芮彼泰雅",
+  "name": "水上精灵 · Ultimate",
+  "painting": "cutscene_char066803",
+  "bundle": "cutscene_char066803",
+  "type": "spine",
+  "sort": 173
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "爱丽丝",
+  "painting": "char066902",
+  "bundle": "char066902",
+  "type": "spine",
+  "sort": 100
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "爱丽丝 · Ultimate",
+  "painting": "cutscene_char066902",
+  "bundle": "cutscene_char066902",
+  "type": "spine",
+  "sort": 100
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "爱丽丝 · 立绘",
+  "painting": "illust_char066902_100",
+  "bundle": "illust_char066902_100",
+  "type": "static",
+  "sort": 100
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "纪律部",
+  "painting": "char066906",
+  "bundle": "char066906",
+  "type": "spine",
+  "sort": 119
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "纪律部 · Ultimate",
+  "painting": "cutscene_char066906",
+  "bundle": "cutscene_char066906",
+  "type": "spine",
+  "sort": 119
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "天守传人",
+  "painting": "char066907",
+  "bundle": "char066907",
+  "type": "spine",
+  "sort": 209
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "天守传人 · Ultimate",
+  "painting": "cutscene_char066907",
+  "bundle": "cutscene_char066907",
+  "type": "spine",
+  "sort": 209
+ },
+ {
+  "ship": "克蕾西亚",
+  "name": "天守传人 · 立绘",
+  "painting": "illust_char066907_209",
+  "bundle": "illust_char066907_209",
+  "type": "static",
+  "sort": 209
+ },
+ {
+  "ship": "班塔纳",
+  "name": "白雪公主",
+  "painting": "char067002",
+  "bundle": "char067002",
+  "type": "spine",
+  "sort": 99
+ },
+ {
+  "ship": "班塔纳",
+  "name": "白雪公主 · Ultimate",
+  "painting": "cutscene_char067002",
+  "bundle": "cutscene_char067002",
+  "type": "spine",
+  "sort": 99
+ },
+ {
+  "ship": "班塔纳",
+  "name": "白雪公主 · 立绘",
+  "painting": "illust_char067002_99",
+  "bundle": "illust_char067002_99",
+  "type": "static",
+  "sort": 99
+ },
+ {
+  "ship": "班塔纳",
+  "name": "回归偶像",
+  "painting": "char067003",
+  "bundle": "char067003",
+  "type": "spine",
+  "sort": 111
+ },
+ {
+  "ship": "班塔纳",
+  "name": "回归偶像 · Ultimate",
+  "painting": "cutscene_char067003",
+  "bundle": "cutscene_char067003",
+  "type": "spine",
+  "sort": 111
+ },
+ {
+  "ship": "班塔纳",
+  "name": "温泉修行者",
+  "painting": "char067004",
+  "bundle": "char067004",
+  "type": "spine",
+  "sort": 157
+ },
+ {
+  "ship": "班塔纳",
+  "name": "温泉修行者 · 约会",
+  "painting": "illust_dating15",
+  "bundle": "illust_dating15",
+  "type": "spine",
+  "sort": 157
+ },
+ {
+  "ship": "班塔纳",
+  "name": "温泉修行者 · Ultimate",
+  "painting": "cutscene_char067004",
+  "bundle": "cutscene_char067004",
+  "type": "spine",
+  "sort": 157
+ },
+ {
+  "ship": "格兰希特",
+  "name": "虚无之星",
+  "painting": "char067101",
+  "bundle": "char067101",
+  "type": "spine",
+  "sort": 113
+ },
+ {
+  "ship": "格兰希特",
+  "name": "虚无之星 · Ultimate",
+  "painting": "cutscene_char067101",
+  "bundle": "cutscene_char067101",
+  "type": "spine",
+  "sort": 113
+ },
+ {
+  "ship": "格兰希特",
+  "name": "回归偶像",
+  "painting": "char067102",
+  "bundle": "char067102",
+  "type": "spine",
+  "sort": 112
+ },
+ {
+  "ship": "格兰希特",
+  "name": "回归偶像 · Ultimate",
+  "painting": "cutscene_char067102",
+  "bundle": "cutscene_char067102",
+  "type": "spine",
+  "sort": 112
+ },
+ {
+  "ship": "格兰希特",
+  "name": "恶作剧幽灵",
+  "painting": "char067103",
+  "bundle": "char067103",
+  "type": "spine",
+  "sort": 183
+ },
+ {
+  "ship": "格兰希特",
+  "name": "恶作剧幽灵 · Ultimate",
+  "painting": "cutscene_char067103",
+  "bundle": "cutscene_char067103",
+  "type": "spine",
+  "sort": 183
+ },
+ {
+  "ship": "格兰希特",
+  "name": "战地医疗兵",
+  "painting": "char067104",
+  "bundle": "char067104",
+  "type": "spine",
+  "sort": 206
+ },
+ {
+  "ship": "格兰希特",
+  "name": "战地医疗兵 · 约会",
+  "painting": "illust_dating19",
+  "bundle": "illust_dating19",
+  "type": "spine",
+  "sort": 206
+ },
+ {
+  "ship": "格兰希特",
+  "name": "战地医疗兵 · Ultimate",
+  "painting": "cutscene_char067104",
+  "bundle": "cutscene_char067104",
+  "type": "spine",
+  "sort": 206
+ },
+ {
+  "ship": "贝那卡",
+  "name": "DJ",
+  "painting": "char067201",
+  "bundle": "char067201",
+  "type": "spine",
+  "sort": 129
+ },
+ {
+  "ship": "贝那卡",
+  "name": "DJ · Ultimate",
+  "painting": "cutscene_char067201",
+  "bundle": "cutscene_char067201",
+  "type": "spine",
+  "sort": 129
+ },
+ {
+  "ship": "贝那卡",
+  "name": "风之舞姬",
+  "painting": "char067202",
+  "bundle": "char067202",
+  "type": "spine",
+  "sort": 147
+ },
+ {
+  "ship": "贝那卡",
+  "name": "风之舞姬 · Ultimate",
+  "painting": "cutscene_char067202",
+  "bundle": "cutscene_char067202",
+  "type": "spine",
+  "sort": 147
+ },
+ {
+  "ship": "莱维亚",
+  "name": "田径社社长",
+  "painting": "char067301",
+  "bundle": "char067301",
+  "type": "spine",
+  "sort": 132
+ },
+ {
+  "ship": "莱维亚",
+  "name": "田径社社长 · Ultimate",
+  "painting": "cutscene_char067301",
+  "bundle": "cutscene_char067301",
+  "type": "spine",
+  "sort": 132
+ },
+ {
+  "ship": "莱维亚",
+  "name": "猜忌之夜",
+  "painting": "char067302",
+  "bundle": "char067302",
+  "type": "spine",
+  "sort": 139
+ },
+ {
+  "ship": "莱维亚",
+  "name": "猜忌之夜 · Ultimate",
+  "painting": "cutscene_char067302",
+  "bundle": "cutscene_char067302",
+  "type": "spine",
+  "sort": 139
+ },
+ {
+  "ship": "莱维亚",
+  "name": "过热",
+  "painting": "char067303",
+  "bundle": "char067303",
+  "type": "spine",
+  "sort": 154
+ },
+ {
+  "ship": "莱维亚",
+  "name": "过热 · Ultimate",
+  "painting": "cutscene_char067303",
+  "bundle": "cutscene_char067303",
+  "type": "spine",
+  "sort": 154
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "海滨正义",
+  "painting": "char067401",
+  "bundle": "char067401",
+  "type": "spine",
+  "sort": 137
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "海滨正义 · Ultimate",
+  "painting": "cutscene_char067401",
+  "bundle": "cutscene_char067401",
+  "type": "spine",
+  "sort": 137
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "签名女王",
+  "painting": "char067402",
+  "bundle": "char067402",
+  "type": "spine",
+  "sort": 151
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "签名女王 · Ultimate",
+  "painting": "cutscene_char067402",
+  "bundle": "cutscene_char067402",
+  "type": "spine",
+  "sort": 151
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "神圣者",
+  "painting": "char067403",
+  "bundle": "char067403",
+  "type": "spine",
+  "sort": 168
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "神圣者 · Ultimate",
+  "painting": "cutscene_char067403",
+  "bundle": "cutscene_char067403",
+  "type": "spine",
+  "sort": 168
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "True Liberation",
+  "painting": "char067491",
+  "bundle": "char067491",
+  "type": "spine",
+  "sort": 211
+ },
+ {
+  "ship": "米卡艾拉",
+  "name": "True Liberation · Ultimate",
+  "painting": "cutscene_char067491",
+  "bundle": "cutscene_char067491",
+  "type": "spine",
+  "sort": 211
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者",
+  "painting": "char067502",
+  "bundle": "char067502",
+  "type": "spine",
+  "sort": 148
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者 · Ultimate",
+  "painting": "cutscene_char067502",
+  "bundle": "cutscene_char067502",
+  "type": "spine",
+  "sort": 148
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "野犬",
+  "painting": "char067503",
+  "bundle": "char067503",
+  "type": "spine",
+  "sort": 155
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "野犬 · Ultimate",
+  "painting": "cutscene_char067503",
+  "bundle": "cutscene_char067503",
+  "type": "spine",
+  "sort": 155
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "海洋先锋",
+  "painting": "char067504",
+  "bundle": "char067504",
+  "type": "spine",
+  "sort": 205
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "海洋先锋 · Ultimate",
+  "painting": "cutscene_char067504",
+  "bundle": "cutscene_char067504",
+  "type": "spine",
+  "sort": 205
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "钢铁君主",
+  "painting": "char067601",
+  "bundle": "char067601",
+  "type": "spine",
+  "sort": 167
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "钢铁君主 · Ultimate",
+  "painting": "cutscene_char067601",
+  "bundle": "cutscene_char067601",
+  "type": "spine",
+  "sort": 167
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "水上乐园女王",
+  "painting": "char067603",
+  "bundle": "char067603",
+  "type": "spine",
+  "sort": 171
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "水上乐园女王 · 约会",
+  "painting": "illust_dating6",
+  "bundle": "illust_dating6",
+  "type": "spine",
+  "sort": 171
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "水上乐园女王 · Ultimate",
+  "painting": "cutscene_char067603",
+  "bundle": "cutscene_char067603",
+  "type": "spine",
+  "sort": 171
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "银雪凝光女王",
+  "painting": "char067604",
+  "bundle": "char067604",
+  "type": "spine",
+  "sort": 189
+ },
+ {
+  "ship": "威廉明娜",
+  "name": "银雪凝光女王 · Ultimate",
+  "painting": "cutscene_char067604",
+  "bundle": "cutscene_char067604",
+  "type": "spine",
+  "sort": 189
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "净化巫女",
+  "painting": "char067701",
+  "bundle": "char067701",
+  "type": "spine",
+  "sort": 193
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "净化巫女 · Ultimate",
+  "painting": "cutscene_char067701",
+  "bundle": "cutscene_char067701",
+  "type": "spine",
+  "sort": 193
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "净化巫女 · 立绘",
+  "painting": "illust_char067701_193",
+  "bundle": "illust_char067701_193",
+  "type": "static",
+  "sort": 193
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "葛洛堤的女王",
+  "painting": "char067702",
+  "bundle": "char067702",
+  "type": "spine",
+  "sort": 194
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "葛洛堤的女王 · Ultimate",
+  "painting": "cutscene_char067702",
+  "bundle": "cutscene_char067702",
+  "type": "spine",
+  "sort": 194
+ },
+ {
+  "ship": "葛拉娜德",
+  "name": "葛洛堤的女王 · 立绘",
+  "painting": "illust_char067702_194",
+  "bundle": "illust_char067702_194",
+  "type": "static",
+  "sort": 194
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "玄夜",
+  "painting": "char067801",
+  "bundle": "char067801",
+  "type": "spine",
+  "sort": 192
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "玄夜 · Ultimate",
+  "painting": "cutscene_char067801",
+  "bundle": "cutscene_char067801",
+  "type": "spine",
+  "sort": 192
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "奇迹海洋",
+  "painting": "char067803",
+  "bundle": "char067803",
+  "type": "spine",
+  "sort": 199
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "奇迹海洋 · Ultimate",
+  "painting": "cutscene_char067803",
+  "bundle": "cutscene_char067803",
+  "type": "spine",
+  "sort": 199
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "战场猛兽",
+  "painting": "char067901",
+  "bundle": "char067901",
+  "type": "spine",
+  "sort": 222
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "战场猛兽 · Ultimate",
+  "painting": "cutscene_char067901",
+  "bundle": "cutscene_char067901",
+  "type": "spine",
+  "sort": 222
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "被封印的欲望",
+  "painting": "char067902",
+  "bundle": "char067902",
+  "type": "spine",
+  "sort": 226
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "被封印的欲望 · 约会",
+  "painting": "illust_dating22",
+  "bundle": "illust_dating22",
+  "type": "spine",
+  "sort": 226
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "被封印的欲望 · Ultimate",
+  "painting": "cutscene_char067902",
+  "bundle": "cutscene_char067902",
+  "type": "spine",
+  "sort": 226
+ },
+ {
+  "ship": "阿奇拉",
+  "name": "被封印的欲望 · 立绘",
+  "painting": "illust_char067902_226",
+  "bundle": "illust_char067902_226",
+  "type": "static",
+  "sort": 226
+ },
+ {
+  "ship": "斐杰",
+  "name": "叛夜",
+  "painting": "char068001",
+  "bundle": "char068001",
+  "type": "spine",
+  "sort": 228
+ },
+ {
+  "ship": "斐杰",
+  "name": "叛夜 · Ultimate",
+  "painting": "cutscene_char068001",
+  "bundle": "cutscene_char068001",
+  "type": "spine",
+  "sort": 228
+ },
+ {
+  "ship": "斐杰",
+  "name": "叛夜 · 立绘",
+  "painting": "illust_char068001_228",
+  "bundle": "illust_char068001_228",
+  "type": "static",
+  "sort": 228
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "女仆代号R · 尊爵",
+  "painting": "char001297",
+  "bundle": "char001297",
+  "type": "spine",
+  "sort": 229
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "女仆代号R · 尊爵 · Ultimate",
+  "painting": "cutscene_char001297",
+  "bundle": "cutscene_char001297",
+  "type": "spine",
+  "sort": 229
+ },
+ {
+  "ship": "莉亚特里斯",
+  "name": "女仆代号R · 尊爵 · 立绘",
+  "painting": "illust_char001297_229",
+  "bundle": "illust_char001297_229",
+  "type": "static",
+  "sort": 229
+ },
+ {
+  "ship": "贝那卡",
+  "name": "折桂之姿",
+  "painting": "char067203",
+  "bundle": "char067203",
+  "type": "spine",
+  "sort": 230
+ },
+ {
+  "ship": "贝那卡",
+  "name": "折桂之姿 · Ultimate",
+  "painting": "cutscene_char067203",
+  "bundle": "cutscene_char067203",
+  "type": "spine",
+  "sort": 230
+ }
+]

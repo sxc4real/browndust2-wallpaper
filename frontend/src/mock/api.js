@@ -16,17 +16,33 @@ export function invalidateCache() {
   cache = null
 }
 
+async function fetchRequiredJson(rel) {
+  const resp = await fetch(metadataUrl(rel), { cache: 'no-store' })
+  if (!resp.ok) throw new Error(`${rel} HTTP ${resp.status}`)
+  return resp.json()
+}
+
+async function fetchOptionalJson(rel, fallback) {
+  try {
+    const resp = await fetch(metadataUrl(rel), { cache: 'no-store' })
+    if (!resp.ok) return fallback
+    return await resp.json()
+  } catch {
+    return fallback
+  }
+}
+
 async function loadAll() {
   if (cache) return cache
   // 打包版静态服务器默认允许浏览器缓存（Last-Modified 启发式缓存）：
   // 下载/提取后 local_skins.json 会更新，若不禁用缓存会读到旧文件，
   // 导致"下载完但界面仍显示未下载、预览不出来"。统一 no-store。
-  const noCache = { cache: 'no-store' }
+  // 首次运行尚无任何已下载皮肤时，local_skins.json / pinyin.json 允许安全回退为空。
   const [ships, skins, local, pinyinData] = await Promise.all([
-    (await fetch(metadataUrl('ships.json'), noCache)).json(),
-    (await fetch(metadataUrl('skins.json'), noCache)).json(),
-    (await fetch(metadataUrl('local_skins.json'), noCache)).json(),
-    (await fetch(metadataUrl('pinyin.json'), noCache)).json().catch(() => ({})),
+    fetchRequiredJson('ships.json'),
+    fetchRequiredJson('skins.json'),
+    fetchOptionalJson('local_skins.json', []),
+    fetchOptionalJson('pinyin.json', {}),
   ])
   const pyShips = (pinyinData && pinyinData.ships) || {}
   const pySkins = (pinyinData && pinyinData.skins) || {}
