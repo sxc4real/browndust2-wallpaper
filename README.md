@@ -1,64 +1,59 @@
-# Brown Dust 2 立绘壁纸工坊
+# 棕色尘埃2立绘壁纸工坊（browndust2-wallpaper）
 
-棕色尘埃2（Brown Dust 2）国际服立绘提取工具。从官方 CDN 下载并提取 **Spine 4.1 动态立绘**（主立绘 / Fated Guest 约会 / 尊爵 / Ultimate 技能演出）、**静态立绘** 与 **互动语音**，在图鉴式 Web 界面中预览，然后导出为 Wallpaper Engine 壁纸项目。
+《棕色尘埃2》（Brown Dust 2）国际服立绘提取与 Wallpaper Engine 动态壁纸工具。从官方 CDN 下载并提取 Spine 4.1 动态立绘、静态立绘与互动语音，在本地界面中预览与调校构图后导出为 Wallpaper Engine 网页壁纸。
 
-> 由 [azurlane-dynamic-wallpaper](https://github.com/your-username/azurlane-dynamic-wallpaper)（碧蓝航线动态壁纸工具）复刻改造而来，碧蓝遗留代码已全部清理，仅保留其插件化架构。
+## 基本功能
 
-## 功能特性
-
-- **四类动态内容**：主立绘（`charXXXXXX`）/ 约会立绘（`illust_datingN`）/ 尊爵立绘 / Ultimate 技能演出（`cutscene_charXXXXXX`），全部 Spine 4.1
-  - Ultimate 演出自动提取独立背景图（正方形场景），在角色背后渲染，支持独立缩放
-- **静态立绘**（`illust_charXXXXXX_NNN`）直接导出大图
-- **互动语音**：官方 FEV+FSB5 语音包 → FSB5 切片 → vgmstream 解码为 wav，点击角色播放情绪语音
-- **BD2 拟官方互动系统**：点击角色触发整段演出（mix 序列），连续点击立即切换下一段，原生 160ms 交叉淡化过渡
-- 官方 CDN 目录（Addressables catalog）按需下载 + AssetBundle 本地解包提取
-- 图鉴式 Web 预览（背景样式含取色、莫奈、毛玻璃、星空等；独立背景缩放滑块）
-- 导出 Wallpaper Engine 壁纸项目（project.json 原生属性 + 一键应用）
-- 角色缩放与背景缩放独立控制，16:9 预览舞台
-- **四套主题**：水彩画风（默认）/ 少女漫画风 / 赛博朋克 / 太阳朋克
+- **图鉴管理**：直连官方 CDN 目录自动同步最新角色、服装与官方头像，并可选结合 GameKee（`zsca2/role`）补充简体中文名称；支持中文全拼与首字母检索。
+- **四类资源获取**：支持主立绘、约会立绘（含多阶段骨架与多场景背景切换）、尊爵立绘、Ultimate 技能演出（Spine 4.1）以及静态大图按需下载与本地解包。
+- **动态预览与互动**：还原点击部位反应、表情切换、多阶段章节演出、动作音效（SFX）与互动语音播放，支持 16:9 画布缩放、人物旋转、偏移调整与多套壁纸预设保存。
+- **背景与超分**：支持取色 / 莫奈 / 毛玻璃等多种背景样式，内置外扩图工作流与 Waifu2x / Real-CUGAN / Real-ESRGAN 本地 GPU 超分放大。
+- **壁纸导出**：一键生成并应用到 Wallpaper Engine，支持缩放、偏移、帧率、互动/语音开关、预设切换等原生侧边栏属性，自动截取预览构图作为壁纸封面。
 
 ## 快速开始
 
-```bash
-# 首次运行先安装 Python 依赖（前端 Vite 依赖会在 start_dev.bat 中自动安装）
+### 环境要求
+
+- Windows 10 / 11（需要 WebView2 运行时，Win11 通常自带）
+- Python 3.10+
+- Node.js 18+
+
+### 启动（源码版）
+
+```bat
+:: 1. 安装 Python 依赖
 pip install -r requirements.txt
 
-# 启动（后端 8860 + Vite 5180 + 桌面窗口）
-python scripts/start_dev.py
+:: 2. 安装前端依赖（start_dev.bat 也会在缺失时自动执行）
+cd frontend && npm install && cd ..
+
+:: 3. 一键启动（默认后端 8860 / 前端 5180 / 桌面窗口）
+start_dev.bat
 ```
 
-或直接双击根目录 `start_dev.bat`（自动检测 Python 与前端依赖并启动）。
+- 关闭应用窗口后启动器会自动清理后端与 Vite 进程；也可执行 `python scripts/start_dev.py --stop` 手动关闭。
+- 打包桌面版可执行 `python scripts/build_pack.py`（产物位于 `dist/browndust2-wallpaper/`，内置后端 8872 / 静态前端 5190）。
 
-首次使用：图鉴中选择角色 → 下载 → 预览 → 导出/应用。
+## 第三方开源代码与协议
 
-## 技术要点（详见 AGENTS.md）
+### 参考项目与集成工具
 
-- 版本：`PUT mt.bd2.pmang.cloud/MaintenanceInfo`（protobuf 解析）
-- 目录：`cdn.bd2.pmang.cloud/ServerData/Android/{HD|SD}/{version}/catalog_alpha.json`（AssetBundle Addressables 格式）
-- 主立绘/约会/尊爵为全角色共享大包（86MB/434MB/438MB），一次下载全角色复用
-- UnityPy 解包需 `FALLBACK_UNITY_VERSION=2022.3.22f1`（新版 bundle 版本头被抹除）
-- BD2 贴图为直通 alpha，渲染时上传预乘（`BD2_PREMULTIPLY_UPLOAD=true`）
-- 互动引擎单源文件 `templates/shared/bd2-interact.js`，预览与壁纸模板共用
-- 互动模式：`mix` 风格（第二代约会）走官方顺序播放序列，每段演出 ~160ms 交叉淡化
+| 项目 / 工具 | 用途 | 开源协议 |
+|---|---|---|
+| [azurlane-dynamic-wallpaper](https://github.com/sxc4real/azurlane-dynamic-wallpaper) | 本项目基础插件化框架与导出模板来源 | 同作者衍生项目 |
+| [Jelosus2/ReDustX](https://github.com/Jelosus2/ReDustX) | Unity Addressables `catalog_alpha.json` 解码逻辑参考 | MIT |
+| [vgmstream](https://github.com/vgmstream/vgmstream) | 官方 FEV+FSB5 语音包解码（需自备放入 `tools/vgmstream/`） | 宽松自定义开源协议（Permissive，ISC-like） |
+| [nihui/realcugan-ncnn-vulkan](https://github.com/nihui/realcugan-ncnn-vulkan) | 本地 Real-CUGAN Vulkan 超分引擎 | MIT |
+| [nihui/waifu2x-ncnn-vulkan](https://github.com/nihui/waifu2x-ncnn-vulkan) | 本地 Waifu2x Vulkan 超分引擎 | MIT |
+| [xinntao/Real-ESRGAN](https://github.com/xinntao/Real-ESRGAN) | 本地 Real-ESRGAN 超分引擎与模型 | BSD-3-Clause |
+| [EsotericSoftware/spine-runtimes](https://github.com/EsotericSoftware/spine-runtimes) | Spine 4.1 WebGL 渲染运行时（`spine-webgl`） | Spine Runtimes License Agreement |
 
-## 项目结构
+### 核心依赖库
 
-```
-├── frontend/            # Vue 3 前端（Vite）
-│   └── src/
-│       ├── components/  # SpinePreview.vue（预览引擎 + 互动系统）
-│       └── features/    # GalleryView（图鉴）、PreviewView（预览页）
-├── templates/           # 壁纸模板 + 运行时
-│   ├── wallpaper_spine.html  # 导出壁纸的 HTML 模板
-│   ├── shared/bd2-interact.js # BD2 互动引擎（单源文件）
-│   └── spine41/         # spine-webgl 4.1 运行时
-├── plugins/             # 插件体系
-│   ├── sources/         # CDN 数据源（BD2 协议）
-│   ├── extractors/      # Spine/静态提取器
-│   └── exporters/       # Wallpaper Engine 导出器
-├── core/                # 核心库（元数据、资源库、取色、壁纸配置）
-├── tools/               # 元数据构建、CDN 自检、端到端测试
-└── scripts/             # 开发/打包脚本
-```
+- **Python**：`pywebview`（BSD-3-Clause）、`UnityPy`（MIT）、`Pillow`（MIT-CMU）、`requests`（Apache-2.0）、`protobuf`（BSD-3-Clause）、`pypinyin`（MIT）
+- **前端**：`Vue` / `Vue Router` / `Naive UI`（MIT）
 
-## 资源仅供个人学习交流使用
+## 免责声明
+
+- 本工具仅作为个人学习、桌面预览与 Wallpaper Engine 壁纸制作用途，仓库不内置、不传播任何游戏版权素材。
+- 所有提取的立绘、骨骼动画、语音与音效版权均归《棕色尘埃2》开发商与发行商（GAMFS N / NEOWIZ）所有，请遵守游戏服务条款，勿用于商业用途。
