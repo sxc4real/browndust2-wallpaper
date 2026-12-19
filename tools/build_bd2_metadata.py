@@ -296,13 +296,22 @@ def build_prefix4_map(seed: dict) -> dict[str, tuple[str, str]]:
     return out
 
 
+# 官方 CDN 的 dating prefab / VP 资产不含所属 charXXXXXX，GameKee 也未必列出
+# illust_datingN；实测确认的归属在此登记，确保每次重建元数据都能稳定绑定。
+KNOWN_DATING_OVERRIDES = {
+    "067902": "illust_dating22",  # 阿奇拉 · 被封印的欲望
+    "067592": "illust_dating23",  # 卢班希亚 · 印鉴掠夺者 · 尊爵（圣诞尊爵，atlas 含 Santa_suit/big_candy）
+    "061103": "illust_dating24",  # 艾尼尔 · 夜色流影兔女郎（atlas 含 rabbit_ear/twin_tail）
+}
+
+
 def build_entry(uid: str, meta: dict, assets: AssetIndex) -> dict:
     base = asset_uid(uid, meta).zfill(6)
     spine = assets.spine.get(base)
     static = assets.static.get(base)
     has_cutscene = base in assets.cutscene
 
-    dating = meta.get("dating") or ""
+    dating = meta.get("dating") or KNOWN_DATING_OVERRIDES.get(uid) or ""
     if dating:
         m = re.fullmatch(r"illust_dating(\d+)", dating)
         if not m or f"illust_dating{m.group(1)}" not in assets.dating:

@@ -2152,11 +2152,14 @@ async function batchDownload() {
 function onSpineAnims(names) {
   animOptions.value = names.map((n) => ({ label: n, value: n }))
   if (!animation.value || !names.includes(animation.value)) {
+    // 约会互动皮常同时存在 idle1..idleN 与后阶段演出 loop*，必须优先选 idle（跳过变体 _v2）
+    const idle = names.find((n) => /^idle1?$/i.test(n))
+      || names.find((n) => /^idle\d+$/i.test(n))
+      || names.find((n) => /idle/i.test(n))
     const loop = names.find((n) => /^loop/i.test(n))
-    const idle = names.find((n) => /idle/i.test(n))
     const normal = names.find((n) => n === 'normal')
     const home = names.find((n) => n === 'home')
-    animation.value = loop || idle || normal || home || names[0] || ''
+    animation.value = idle || loop || normal || home || names[0] || ''
   }
 }
 

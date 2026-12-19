@@ -985,6 +985,10 @@
     var queuedTimer = null;
     var fullPlaying = false;
     var holdUntilStopMix = false;
+    var holdStopAnim = null;      // unlock/hold 结束时要播放的收尾动画（如 mix4_22_end）
+    var holdDurationMs = 0;       // onComplete 后继续保持该姿势多久（ms）；0=由 clickTimers 自行管理
+    var holdUnlockKeys = null;    // 关联的隐藏解锁点 key 列表（在 onComplete 同步刷新过期时间）
+    var holdOwnerPoint = null;    // 发起 hold 的点位对象（用于收尾 stopMix 播放）
     var activeDrag = null;
     var activeGyro = null;
     var activeLongPress = null;
@@ -1171,8 +1175,33 @@
       queuedIdle = null;
     }
 
-    function resetTimersAndTransient() {
+    function clearHoldState() {
       if (holdResetTimer) { clearTimeout(holdResetTimer); holdResetTimer = null; }
+      holdUntilStopMix = false;
+      holdStopAnim = null;
+      holdDurationMs = 0;
+      holdUnlockKeys = null;
+      holdOwnerPoint = null;
+    }
+
+    function isHoldChildPoint(pt) {
+      return Boolean(
+        pt && pt.hidden &&
+        holdUntilStopMix &&
+        holdUnlockKeys && holdUnlockKeys.indexOf(pt.key) >= 0 &&
+        !pt.nextStage &&
+        !(pt.motions && pt.motions.length)
+      );
+    }
+
+    function extendHoldUnlockWindow() {
+      if (!holdUnlockKeys || !holdUnlockKeys.length || holdDurationMs <= 0) return;
+      var exp = Date.now() + holdDurationMs + 10000;
+      for (var i = 0; i < holdUnlockKeys.length; i++) unlockedUntil[holdUnlockKeys[i]] = exp;
+    }
+
+    function resetTimersAndTransient() {
+      clearHoldState();
       clearQueuedTransitions();
       Object.keys(clickTimers).forEach(function (k) { clearTimeout(clickTimers[k]); });
       clickTimers = {};
@@ -1185,7 +1214,6 @@
       pendingLastAnim = null;
       activeSeqTrack = 0;
       fullPlaying = false;
-      holdUntilStopMix = false;
       clickHint = null;
     }
 
@@ -1518,15 +1546,19 @@
     }
 
     function applyPointUnlocksAndGauge(pt, scoreIdx) {
+      var unlockDurMs = 0;
       if (pt.unlocks && pt.unlocks.length) {
-        var durMs = Math.max(6000, (pt.unlockDuration || 5) * 1000);
-        var exp = Date.now() + durMs;
+        // 最少保持 3s，方便在动画展开后看清并点击后续隐藏热区；
+        // 实际过期时间会在开场动画 onComplete 时再刷新一次，避免开场动画本身吃掉窗口。
+        unlockDurMs = Math.max(3000, (pt.unlockDuration || 0) * 1000);
+        var exp = Date.now() + unlockDurMs + 10000;
         for (var i = 0; i < pt.unlocks.length; i++) unlockedUntil[pt.unlocks[i]] = exp;
       }
       if (pt.gauge && pt.gauge.scores && pt.gauge.scores.length) {
         var idx = Math.min(scoreIdx || 0, pt.gauge.scores.length - 1);
         addGaugeScore(pt.gauge.scores[idx]);
       }
+      return unlockDurMs;
     }
 
     function playSequence(anims, pt, allowStageAdvance) {
@@ -1554,6 +1586,9 @@
 
       if (useOverlayTrack) {
         var holdFinal = Boolean(holdUntilStopMix || nextStg != null);
+        // 快速连点维持 0.08s 灵敏手感；常规切换与收尾 stopMix 适度放宽混合时长，减少骨架速度突变
+        var isRapidTap = Boolean(pt && pt.clickMax > 0 && holdUntilStopMix);
+        var mixIn = isRapidTap ? 0.08 : 0.15;
         var ls = getLayers();
         var activeIdle = currentIdleName();
         for (var j = 0; j < ls.length; j++) {
@@ -1564,7 +1599,7 @@
             if (l.state.data) l.state.data.defaultMix = 0;
             l.state.setAnimation(0, activeIdle, true);
           }
-          if (l.state.data) l.state.data.defaultMix = 0.08;
+          if (l.state.data) l.state.data.defaultMix = mixIn;
           var seqForLayer = [];
           for (var si = 0; si < seq.length; si++) {
             for (var a = 0; a < l.data.animations.length; a++) {
@@ -1573,13 +1608,16 @@
           }
           if (!seqForLayer.length) continue;
           var e0 = l.state.setAnimation(1, seqForLayer[0], false);
-          if (e0) e0.mixDuration = 0.08;
+          if (e0) e0.mixDuration = mixIn;
           for (var s2 = 1; s2 < seqForLayer.length; s2++) {
             var en = l.state.addAnimation(1, seqForLayer[s2], false, 0);
-            if (en) en.mixDuration = 0.08;
+            if (en) en.mixDuration = mixIn;
           }
           if (!holdFinal && l.state.addEmptyAnimation) {
-            l.state.addEmptyAnimation(1, 0.12, 0);
+            // 回落待机的淡出窗口按末段时长夹紧到 [0.12, 0.25]s，兼顾短动画完整性与收尾顺滑度
+            var lastDur = animDuration(seqForLayer[seqForLayer.length - 1]);
+            var mixOut = Math.max(0.12, Math.min(0.25, lastDur * 0.35));
+            l.state.addEmptyAnimation(1, mixOut, 0);
           }
         }
         return true;
@@ -1634,14 +1672,13 @@
           ? mixList[Math.floor(Math.random() * mixList.length)]
           : mixList[Math.min(next - 1, Math.max(0, mixList.length - 1))];
         var seq = [];
+        clearHoldState();
         if (complete && pt.nextStage && motions.length) {
           // 切阶段演出直入 motion*，避免先播 2s 前摇 + 1s stopMix 导致误触打断
-          holdUntilStopMix = false;
           seq = motions.slice();
         } else {
           if (anim) seq.push(anim);
           if (complete) {
-            holdUntilStopMix = false;
             if (pt.stopMix) seq.push(pt.stopMix);
             seq = seq.concat(motions);
           } else {
@@ -1662,7 +1699,7 @@
             if (pt.stopMix && hasAnimOnLayers(pt.stopMix)) {
               playSequence([pt.stopMix], pt, false);
             } else {
-              clearOverlayTrack(0.12);
+              clearOverlayTrack(0.22);
             }
           }, resetMs);
         }
@@ -1670,6 +1707,8 @@
       }
 
       if (!pt.randomMix && mixList.length > 1) {
+        if (isHoldChildPoint(pt)) extendHoldUnlockWindow();
+        else clearHoldState();
         var now2 = Date.now();
         var resetMs2 = Math.max(400, (pt.clickReset || 1.2) * 1000);
         var prev2 = clickProgress[uid];
@@ -1684,6 +1723,8 @@
         return;
       }
 
+      if (isHoldChildPoint(pt)) extendHoldUnlockWindow();
+      else clearHoldState();
       fireFeedback(pt, clientX, clientY, { step: 0 });
       var chosen = pt.randomMix && mixList.length
         ? mixList[Math.floor(Math.random() * mixList.length)]
@@ -1691,7 +1732,16 @@
       var seq3 = [];
       if (chosen) seq3.push(chosen);
       seq3 = seq3.concat(motions);
-      applyPointUnlocksAndGauge(pt, 0);
+      var unlockDurMs = applyPointUnlocksAndGauge(pt, 0);
+      // 带有 unlocks（展开隐藏后续热区，如 illust_dating24 的 4_8/4_16/4_22/5_14）的动作：
+      // 播完后必须保持末帧姿势等待用户点击后续热区，超时再播 stopMix（或平滑淡出）收回。
+      if (unlockDurMs > 0 && chosen && hasAnimOnLayers(chosen) && !motions.length && !pt.nextStage) {
+        holdUntilStopMix = true;
+        holdStopAnim = (pt.stopMix && hasAnimOnLayers(pt.stopMix)) ? pt.stopMix : null;
+        holdDurationMs = unlockDurMs;
+        holdUnlockKeys = pt.unlocks.slice();
+        holdOwnerPoint = pt;
+      }
       playSequence(seq3, pt, true);
     }
 
@@ -1704,7 +1754,7 @@
       var loopAnim = (lp.loops || []).map(trimName).find(hasAnimOnLayers);
       fullPlaying = false;
       pendingNextStage = null;
-      holdUntilStopMix = false;
+      clearHoldState();
       if (startAnim || loopAnim) {
         // BD2 真机机制：长按起始/循环段同属 mix* 叠播，必须在 Track 1 播，保持 Track 0 idle 基底不断
         var ls = getLayers();
@@ -1744,7 +1794,7 @@
           clearOverlayTrack(0);
           setStage(nextStageOf(pt, null));
         } else {
-          clearOverlayTrack(0.15);
+          clearOverlayTrack(0.22);
         }
       }, Math.max(150, (lp.threshold || 1) * 1000));
       activeLongPress = rec;
@@ -1766,12 +1816,12 @@
         var shortAnim = (pt.mix || []).map(trimName).find(hasAnimOnLayers);
         applyPointUnlocksAndGauge(pt, 0);
         if (shortAnim) playSequence([shortAnim], pt, false);
-        else clearOverlayTrack(0.15);
+        else clearOverlayTrack(0.22);
         return;
       }
       var failAnim = (lp.fails || []).map(trimName).find(hasAnimOnLayers);
       if (failAnim) playSequence([failAnim], pt, false);
-      else clearOverlayTrack(0.15);
+      else clearOverlayTrack(0.22);
     }
 
     function startDragFollow(pt, box) {
@@ -1804,17 +1854,32 @@
       if (!fromRelease || !d.engaged || d.resolved) return;
       var pt = d.pt;
       applyPointUnlocksAndGauge(pt, 0);
+      var keepHold = isHoldChildPoint(pt);
+      if (keepHold) extendHoldUnlockWindow();
       var rel = (pt.mix || []).slice(1).filter(hasAnimOnLayers);
       if (rel.length) {
-        playOverlayAnim(rel[0], false, 0.08);
-        var ls = getLayers();
-        for (var i = 0; i < ls.length; i++) {
-          if (ls[i] && ls[i].state && ls[i].state.addEmptyAnimation) {
-            try { ls[i].state.addEmptyAnimation(1, 0.14, 0); } catch (e) {}
+        if (keepHold) {
+          playSequence([rel[0]], pt, false);
+        } else {
+          playOverlayAnim(rel[0], false, 0.15);
+          var ls = getLayers();
+          for (var i = 0; i < ls.length; i++) {
+            if (ls[i] && ls[i].state && ls[i].state.addEmptyAnimation) {
+              try { ls[i].state.addEmptyAnimation(1, 0.22, 0); } catch (e) {}
+            }
           }
         }
-      } else {
-        clearOverlayTrack(0.14);
+      } else if (!keepHold) {
+        clearOverlayTrack(0.22);
+      } else if (holdResetTimer == null && holdDurationMs > 0) {
+        fullPlaying = false;
+        pendingLastAnim = null;
+        var beginMix = (pt.mix || []).find(hasAnimOnLayers);
+        if (beginMix) {
+          fullPlaying = true;
+          pendingLastAnim = beginMix;
+          activeSeqTrack = 1;
+        }
       }
     }
 
@@ -1846,6 +1911,7 @@
     }
 
     function fireGyro(g, dirSign) {
+      clearHoldState();
       var gpt = g.pt;
       fireFeedback(gpt, g.startX, g.startY);
       var gseq = [].concat(gpt.mix || []);
@@ -1872,8 +1938,12 @@
         d.engaged = true;
         d.engagedAt = Date.now();
         fireFeedback(d.pt, d.startX, d.startY);
+        if (isHoldChildPoint(d.pt)) {
+          if (holdResetTimer) { clearTimeout(holdResetTimer); holdResetTimer = null; }
+          extendHoldUnlockWindow();
+        }
         var beginMix = (d.pt.mix || []).find(hasAnimOnLayers);
-        if (beginMix) playOverlayAnim(beginMix, false, 0.08);
+        if (beginMix) playOverlayAnim(beginMix, false, 0.15);
         startDragFollow(d.pt, d.box);
       }
       if (dragFollow) {
@@ -1972,8 +2042,33 @@
         queuedTimer = setTimeout(flushPending, 0);
         return true;
       }
-      if (holdUntilStopMix) return true;
-      // Track 1 序列在播放前已排队 addEmptyAnimation(1, 0.12, 0)，自动平滑淡回 Track 0 待机，无需重置 Track 0
+      if (holdUntilStopMix) {
+        if (holdDurationMs > 0 && !holdResetTimer) {
+          var dur = holdDurationMs;
+          var keysNow = holdUnlockKeys;
+          if (keysNow) {
+            var expNow = Date.now() + dur;
+            for (var ki = 0; ki < keysNow.length; ki++) unlockedUntil[keysNow[ki]] = expNow;
+          }
+          holdResetTimer = setTimeout(function () {
+            var stopAnim = holdStopAnim;
+            var ownerPt = holdOwnerPoint;
+            var keys = holdUnlockKeys;
+            clearHoldState();
+            if (keys) {
+              for (var k2 = 0; k2 < keys.length; k2++) delete unlockedUntil[keys[k2]];
+              emitState();
+            }
+            if (stopAnim && hasAnimOnLayers(stopAnim)) {
+              playSequence([stopAnim], ownerPt || null, false);
+            } else {
+              clearOverlayTrack(0.25);
+            }
+          }, dur);
+        }
+        return true;
+      }
+      // Track 1 序列在播放前已排队 addEmptyAnimation，自动平滑淡回 Track 0 待机，无需重置 Track 0
       if (activeSeqTrack === 1) return true;
       queuedIdle = currentIdleName();
       if (queuedTimer) clearTimeout(queuedTimer);
@@ -2041,7 +2136,7 @@
   }
 
   window.BD2Interact = {
-    VERSION: 'v9-20261130', // 便于确认页面加载的引擎版本（调试 HUD 会显示）
+    VERSION: 'v12-20261219', // 便于确认页面加载的引擎版本（调试 HUD 会显示）
     detect: detect,
     computeMotionTargets: computeMotionTargets,
     createPrefabController: createPrefabController,

@@ -2761,6 +2761,14 @@
  },
  {
   "ship": "艾尼尔",
+  "name": "夜色流影兔女郎 · 约会",
+  "painting": "illust_dating24",
+  "bundle": "illust_dating24",
+  "type": "spine",
+  "sort": 187
+ },
+ {
+  "ship": "艾尼尔",
   "name": "夜色流影兔女郎 · Ultimate",
   "painting": "cutscene_char061103",
   "bundle": "cutscene_char061103",
@@ -3806,5 +3814,173 @@
   "bundle": "cutscene_char067203",
   "type": "spine",
   "sort": 230
+ },
+ {
+  "ship": "神圣悠丝缇亚",
+  "name": "纯白圣诞",
+  "painting": "char003502",
+  "bundle": "char003502",
+  "type": "spine",
+  "sort": 231
+ },
+ {
+  "ship": "神圣悠丝缇亚",
+  "name": "纯白圣诞 · Ultimate",
+  "painting": "cutscene_char003502",
+  "bundle": "cutscene_char003502",
+  "type": "spine",
+  "sort": 231
+ },
+ {
+  "ship": "神圣悠丝缇亚",
+  "name": "纯白圣诞 · 立绘",
+  "painting": "illust_char003502_231",
+  "bundle": "illust_char003502_231",
+  "type": "static",
+  "sort": 231
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · 尊爵",
+  "painting": "char003694",
+  "bundle": "char003694",
+  "type": "spine",
+  "sort": 234
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · 尊爵 · Ultimate",
+  "painting": "cutscene_char003694",
+  "bundle": "cutscene_char003694",
+  "type": "spine",
+  "sort": 234
+ },
+ {
+  "ship": "奥利维耶",
+  "name": "传奇退役 · 尊爵 · 立绘",
+  "painting": "illust_char003694_234",
+  "bundle": "illust_char003694_234",
+  "type": "static",
+  "sort": 234
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰 · 尊爵",
+  "painting": "char004292",
+  "bundle": "char004292",
+  "type": "spine",
+  "sort": 235
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰 · 尊爵 · Ultimate",
+  "painting": "cutscene_char004292",
+  "bundle": "cutscene_char004292",
+  "type": "spine",
+  "sort": 235
+ },
+ {
+  "ship": "帕莱特",
+  "name": "奇迹紫罗兰 · 尊爵 · 立绘",
+  "painting": "illust_char004292_235",
+  "bundle": "illust_char004292_235",
+  "type": "static",
+  "sort": 235
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者 · 尊爵",
+  "painting": "char067592",
+  "bundle": "char067592",
+  "type": "spine",
+  "sort": 233
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者 · 尊爵 · 约会",
+  "painting": "illust_dating23",
+  "bundle": "illust_dating23",
+  "type": "spine",
+  "sort": 233
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者 · 尊爵 · Ultimate",
+  "painting": "cutscene_char067592",
+  "bundle": "cutscene_char067592",
+  "type": "spine",
+  "sort": 233
+ },
+ {
+  "ship": "卢班希亚",
+  "name": "印鉴掠夺者 · 尊爵 · 立绘",
+  "painting": "illust_char067592_233",
+  "bundle": "illust_char067592_233",
+  "type": "static",
+  "sort": 233
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "奇迹圣诞",
+  "painting": "char067804",
+  "bundle": "char067804",
+  "type": "spine",
+  "sort": 232
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "奇迹圣诞 · Ultimate",
+  "painting": "cutscene_char067804",
+  "bundle": "cutscene_char067804",
+  "type": "spine",
+  "sort": 232
+ },
+ {
+  "ship": "马莫尼勒",
+  "name": "奇迹圣诞 · 立绘",
+  "painting": "illust_char067804_232",
+  "bundle": "illust_char067804_232",
+  "type": "static",
+  "sort": 232
+ },
+ {
+  "ship": "斐杰",
+  "name": "禁忌圣诞",
+  "painting": "char068002",
+  "bundle": "char068002",
+  "type": "spine",
+  "sort": 236
+ },
+ {
+  "ship": "斐杰",
+  "name": "禁忌圣诞 · Ultimate",
+  "painting": "cutscene_char068002",
+  "bundle": "cutscene_char068002",
+  "type": "spine",
+  "sort": 236
+ },
+ {
+  "ship": "斐杰",
+  "name": "禁忌圣诞 · 立绘",
+  "painting": "illust_char068002_236",
+  "bundle": "illust_char068002_236",
+  "type": "static",
+  "sort": 236
+ },
+ {
+  "ship": "斐杰",
+  "name": "新服装 068092",
+  "painting": "char068092",
+  "bundle": "char068092",
+  "type": "spine",
+  "sort": 237
+ },
+ {
+  "ship": "斐杰",
+  "name": "新服装 068092 · Ultimate",
+  "painting": "cutscene_char068092",
+  "bundle": "cutscene_char068092",
+  "type": "spine",
+  "sort": 237
  }
 ]

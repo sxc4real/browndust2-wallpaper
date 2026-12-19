@@ -134,6 +134,10 @@ let boundsCache = null
 let charCenterCache = null
 
 function computeCharCenter() {
+  const hole = matteHoleFrame()
+  if (hole) {
+    return { x: (hole.minX + hole.maxX) / 2, y: (hole.minY + hole.maxY) / 2 }
+  }
   const per = layers
     .filter((l) => l.skeleton && !isBgLayer(l) && isActiveSkel(l))
     .map(layerBounds)
@@ -338,6 +342,7 @@ async function initPrefabInteract() {
     const data = await res.json()
     if (disposed || !data || !Array.isArray(data.points) || !data.points.length) return
     prefabInteractData = data
+    let lastPrefabStage = null
     prefabCtrl = window.BD2Interact.createPrefabController(data, {
       getLayers: () => layers,
       isActiveSkel: (l) => isActiveSkel(l),
@@ -345,6 +350,14 @@ async function initPrefabInteract() {
       onStateChange: (st) => {
         prefabState.value = st
         emit('prefab-state', st)
+        if (st && st.stage != null && lastPrefabStage != null && st.stage !== lastPrefabStage && layers.length) {
+          markMaskSlots()
+          boundsCache = charCenterCache = null
+          applyCharacterFit()
+          computeBounds()
+          applyLayout()
+        }
+        if (st && st.stage != null) lastPrefabStage = st.stage
       },
       onVoice: (_pointKey, mood, meta) => {
         const now = Date.now()
@@ -378,6 +391,7 @@ async function initPrefabInteract() {
 function selectPrefabStage(s) {
   if (!prefabCtrl) return
   prefabCtrl.setStage(s)
+  markMaskSlots()
   boundsCache = charCenterCache = null
   applyCharacterFit()
   computeBounds()
@@ -520,12 +534,15 @@ async function loadBg(cfg) {
 
 function pickAnim(data) {
   const names = data.animations.map((a) => a.name)
-  // 与壁纸模板同步：优先角色常驻的循环/待机（loop_N/idle/normal），跳过转场
-  // （chain/cut_*/login 等 t=0 人物不在构图，取其取景会框错——Ultimate 演出皮
-  //  默认选到 chain 会导致导出后只见背景不见人物，已实测）
+  // 与壁纸模板同步：优先待机（idle/idle1），其次常驻循环（loop_N），最后 normal，跳过转场
+  // （chain/cut_*/login 等 t=0 人物不在构图）；约会皮常同时含 idle* 与后阶段 loop*，
+  // 若 loop 优先会把默认画面切到后阶段 loop（如 illust_dating7/9/12/18/21/23）。
+  const idle = names.find((n) => /^idle1?$/i.test(n))
+    || names.find((n) => /^idle\d+$/i.test(n))
+    || names.find((n) => /idle/i.test(n))
   const loop = names.find((n) => /^loop/i.test(n))
-  const idle = names.find((n) => /idle/i.test(n)) || names.find((n) => n === 'normal')
-  return loop || idle || names[0] || ''
+  const normal = names.find((n) => n === 'normal')
+  return idle || loop || normal || names[0] || ''
 }
 
 // 表情类动画判定：碧蓝 spine 的数字动画（1/2/3...）是"表情集"——只含 1 帧
@@ -1032,6 +1049,11 @@ function computeBaseBounds() {
       }
     }
   }
+  const matte = matteHoleFrame()
+  if (matte) {
+    boundsCache = matte
+    return boundsCache
+  }
   const dense = contentFrame()
   if (dense) {
     boundsCache = dense
@@ -1386,6 +1408,70 @@ function isMaskSlotName(nm) {
   if (nm.indexOf('hit_cut_bg') === 0) return true // hit_cut_BG1-5 四侧板
   if (nm.indexOf('bg_front') === 0) return true // ID2_BG_front* 四侧围板
   return false
+}
+
+// 四侧黑幕围板名（用于反推中央取景窗孔洞，不含叠加雾效 black_all/black_blur）：
+// 额外识别 b_bg_black* / bg_black*（如 illust_dating23_1 四周遮罩框）。与模板同步。
+function isFrameWallName(nm) {
+  nm = (nm + '').toLowerCase().trim().replace(/^id\d+_/, '')
+  if (nm === 'black_all' || nm === 'black_blur') return false
+  if (nm.indexOf('b_bg_black') === 0 || nm.indexOf('bg_black') === 0) return true
+  return isMaskSlotName(nm)
+}
+
+// 四侧黑幕围板围出的中央取景窗：BD2 约会皮常把未启用阶段整套场景藏在围板外侧
+// （如 illust_dating23_2 把 ID_S1 168 个槽位停在 x=-3923），仅跳过围板本身测框仍会被
+// 屏外场景拖偏并缩小一半。反推四面围板内沿得到作者原定视口，各阶段稳稳居中对齐。
+function matteHoleFrame() {
+  const infos = []
+  const areas = []
+  for (const l of layers) {
+    if (!l.skeleton || !isActiveSkel(l)) continue
+    for (const slot of l.skeleton.slots) {
+      const att = slot.getAttachment()
+      if (!att) continue
+      if (slot.color && slot.color.a < 0.01) continue
+      if ((att.name || '').toLowerCase().startsWith('kkkkk')) continue
+      const isRegion = att instanceof spineRt.RegionAttachment
+      const isMesh = att instanceof spineRt.MeshAttachment
+      if (!isRegion && !isMesh) continue
+      const len = isRegion ? 8 : att.worldVerticesLength
+      if (!len) continue
+      const verts = spineRt.Utils.newFloatArray(len)
+      if (isRegion) att.computeWorldVertices(slot, verts, 0, 2)
+      else att.computeWorldVertices(slot, 0, len, verts, 0, 2)
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity
+      for (let j = 0; j < len; j += 2) {
+        if (verts[j] < minX) minX = verts[j]
+        if (verts[j] > maxX) maxX = verts[j]
+        if (verts[j + 1] < minY) minY = verts[j + 1]
+        if (verts[j + 1] > maxY) maxY = verts[j + 1]
+      }
+      const w = maxX - minX, h = maxY - minY, a = w * h
+      if (a > 0) {
+        areas.push(a)
+        infos.push({ name: (slot.data && slot.data.name) || '', minX, maxX, minY, maxY, w, h, area: a })
+      }
+    }
+  }
+  if (!areas.length) return null
+  areas.sort((x, y) => x - y)
+  const median = areas[Math.floor(areas.length / 2)] || 1
+  const panels = infos.filter((p) => p.area >= median * 8 && isFrameWallName(p.name))
+  if (panels.length < 4) return null
+  const lefts = panels.filter((p) => p.maxX < 200 && p.h > p.w * 0.5 && p.maxX > -5000).map((p) => p.maxX)
+  const rights = panels.filter((p) => p.minX > -200 && p.h > p.w * 0.5 && p.minX < 5000).map((p) => p.minX)
+  const bottoms = panels.filter((p) => p.maxY < 200 && p.w > p.h * 0.5 && p.maxY > -5000).map((p) => p.maxY)
+  const tops = panels.filter((p) => p.minY > -200 && p.w > p.h * 0.5 && p.minY < 5000).map((p) => p.minY)
+  const L = lefts.length ? Math.max(...lefts) : Math.max(...panels.filter((p) => p.maxX < 0).map((p) => p.maxX), -Infinity)
+  const R = rights.length ? Math.min(...rights) : Math.min(...panels.filter((p) => p.minX > 0).map((p) => p.minX), Infinity)
+  const B = bottoms.length ? Math.max(...bottoms) : Math.max(...panels.filter((p) => p.maxY < 0).map((p) => p.maxY), -Infinity)
+  const T = tops.length ? Math.min(...tops) : Math.min(...panels.filter((p) => p.minY > 0).map((p) => p.minY), Infinity)
+  if (Number.isFinite(L) && Number.isFinite(R) && Number.isFinite(B) && Number.isFinite(T)
+    && R - L >= 500 && T - B >= 500 && R - L <= 6000 && T - B <= 6000) {
+    return { minX: L, maxX: R, minY: B, maxY: T }
+  }
+  return null
 }
 
 // 在骨架加载后（t=0 姿态）调用一次：给命中的插槽打 _maskPanel 标记
@@ -2212,6 +2298,7 @@ onMounted(async () => {
     enableInteraction()
     if (prefabCtrl && defaultIdle) {
       prefabCtrl.init()
+      markMaskSlots()
       boundsCache = charCenterCache = null
       applyCharacterFit()
       computeBounds()

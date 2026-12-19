@@ -435,14 +435,16 @@ function drawBgImage(img) {
 
 function pickAnim(sd) {
   var names = sd.animations.map(function (a) { return a.name; });
-  // 默认动画选择：优先角色常驻的循环/待机（loop_N/idle/normal），
-  // 跳过转场/演出开场（chain/cut_*/login 等 t=0 人物不在构图，取景会框错——
+  // 默认动画选择：优先待机（idle/idle1），其次常驻循环（loop_N），最后 normal，
+  // 跳过转场/演出开场（chain/cut_*/login 等 t=0 人物不在构图——
   // 已实测 cutscene_char067901 默认选到 chain 时导出后只有背景、人物不可见）。
-  // BD2 演出骨架动画常为 chain/cut_A/cut_B/loop_1/loop_2 结构。
+  // 约会皮常同时含 idle* 与后阶段 loop*（如 illust_dating23），idle 必须优先于 loop。
+  var idle = names.find(function (n) { return /^idle1?$/i.test(n); })
+    || names.find(function (n) { return /^idle\d+$/i.test(n); })
+    || names.find(function (n) { return /idle/i.test(n); });
   var loop = names.find(function (n) { return /^loop/i.test(n); });
-  var idle = names.find(function (n) { return /idle/i.test(n); });
   var normal = names.find(function (n) { return n === "normal"; });
-  return loop || idle || normal || names[0] || "";
+  return idle || loop || normal || names[0] || "";
 }
 
 // 表情类动画判定：碧蓝 spine 的数字动画（1/2/3...）是"表情集"——只含 1 帧
@@ -523,6 +525,69 @@ function isMaskSlotName(nm) {
   if (nm.indexOf('hit_cut_bg') === 0) return true;           // hit_cut_BG1-5 四侧板
   if (nm.indexOf('bg_front') === 0) return true;             // ID2_BG_front* 四侧围板
   return false;
+}
+
+// 四侧黑幕围板名（用于反推中央取景窗孔洞，不含叠加雾效 black_all/black_blur）：
+// 额外识别 b_bg_black* / bg_black*（如 illust_dating23_1 四周遮罩框）。与预览组件同步。
+function isFrameWallName(nm) {
+  nm = (nm + '').toLowerCase().trim().replace(/^id\d+_/, '');
+  if (nm === 'black_all' || nm === 'black_blur') return false;
+  if (nm.indexOf('b_bg_black') === 0 || nm.indexOf('bg_black') === 0) return true;
+  return isMaskSlotName(nm);
+}
+
+// 四侧黑幕围板围出的中央取景窗（与 SpinePreview.vue 同步）：
+// 排除停在屏外的未启用阶段场景（如 illust_dating23_2 的 ID_S1），让各阶段居中且比例一致。
+function matteHoleFrame() {
+  var infos = [];
+  var areas = [];
+  skeletons.forEach(function (l) {
+    if (!l.skeleton || !isActiveSkel(l)) return;
+    for (var i = 0; i < l.skeleton.slots.length; i++) {
+      var slot = l.skeleton.slots[i], att = slot.getAttachment();
+      if (!att) continue;
+      if (slot.color && slot.color.a < 0.01) continue;
+      if ((att.name || '').toLowerCase().indexOf('kkkkk') === 0) continue;
+      var isRegion = att instanceof spine.RegionAttachment;
+      var isMesh = att instanceof spine.MeshAttachment;
+      if (!isRegion && !isMesh) continue;
+      var len = isRegion ? 8 : att.worldVerticesLength;
+      if (!len) continue;
+      var verts = spine.Utils.newFloatArray(len);
+      if (isRegion) att.computeWorldVertices(slot, verts, 0, 2);
+      else att.computeWorldVertices(slot, 0, len, verts, 0, 2);
+      var minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (var j = 0; j < len; j += 2) {
+        if (verts[j] < minX) minX = verts[j];
+        if (verts[j] > maxX) maxX = verts[j];
+        if (verts[j + 1] < minY) minY = verts[j + 1];
+        if (verts[j + 1] > maxY) maxY = verts[j + 1];
+      }
+      var w = maxX - minX, h = maxY - minY, a = w * h;
+      if (a > 0) {
+        areas.push(a);
+        infos.push({ name: (slot.data && slot.data.name) || '', minX: minX, maxX: maxX, minY: minY, maxY: maxY, w: w, h: h, area: a });
+      }
+    }
+  });
+  if (!areas.length) return null;
+  areas.sort(function (x, y) { return x - y; });
+  var median = areas[Math.floor(areas.length / 2)] || 1;
+  var panels = infos.filter(function (p) { return p.area >= median * 8 && isFrameWallName(p.name); });
+  if (panels.length < 4) return null;
+  var lefts = panels.filter(function (p) { return p.maxX < 200 && p.h > p.w * 0.5 && p.maxX > -5000; }).map(function (p) { return p.maxX; });
+  var rights = panels.filter(function (p) { return p.minX > -200 && p.h > p.w * 0.5 && p.minX < 5000; }).map(function (p) { return p.minX; });
+  var bottoms = panels.filter(function (p) { return p.maxY < 200 && p.w > p.h * 0.5 && p.maxY > -5000; }).map(function (p) { return p.maxY; });
+  var tops = panels.filter(function (p) { return p.minY > -200 && p.w > p.h * 0.5 && p.minY < 5000; }).map(function (p) { return p.minY; });
+  var L = lefts.length ? Math.max.apply(null, lefts) : Math.max.apply(null, panels.filter(function (p) { return p.maxX < 0; }).map(function (p) { return p.maxX; }).concat([-Infinity]));
+  var R = rights.length ? Math.min.apply(null, rights) : Math.min.apply(null, panels.filter(function (p) { return p.minX > 0; }).map(function (p) { return p.minX; }).concat([Infinity]));
+  var B = bottoms.length ? Math.max.apply(null, bottoms) : Math.max.apply(null, panels.filter(function (p) { return p.maxY < 0; }).map(function (p) { return p.maxY; }).concat([-Infinity]));
+  var T = tops.length ? Math.min.apply(null, tops) : Math.min.apply(null, panels.filter(function (p) { return p.minY > 0; }).map(function (p) { return p.minY; }).concat([Infinity]));
+  if (isFinite(L) && isFinite(R) && isFinite(B) && isFinite(T)
+    && R - L >= 500 && T - B >= 500 && R - L <= 6000 && T - B <= 6000) {
+    return { minX: L, maxX: R, minY: B, maxY: T };
+  }
+  return null;
 }
 
 // 在 buildScene（t=0 姿态）时调用一次：给命中的插槽打 _maskPanel 标记
@@ -865,6 +930,10 @@ function denseAreaFrame() {
 }
 
 function computeCharCenter() {
+  var hole = matteHoleFrame();
+  if (hole) {
+    return { x: (hole.minX + hole.maxX) / 2, y: (hole.minY + hole.maxY) / 2 };
+  }
   // 人物层（非背景层、当前阶段）并集包围盒中心——旋转支点基础值
   var per = [];
   for (var i = 0; i < skeletons.length; i++) {
@@ -962,6 +1031,8 @@ function computeBaseBounds() {
       }
     }
   }
+  var matte = matteHoleFrame();
+  if (matte) { boundsCache = matte; return boundsCache; }
   var dense = contentFrame();
   if (dense) { boundsCache = dense; return boundsCache; }
   var areaFrame = denseAreaFrame();
@@ -1863,7 +1934,15 @@ function renderDockUI(st) {
       var b = document.createElement("button");
       b.textContent = "阶段 " + sid;
       if (st.stage === sid) b.className = "active";
-      b.onclick = function () { if (_prefabCtrl) _prefabCtrl.setStage(sid); };
+      b.onclick = function () {
+        if (!_prefabCtrl) return;
+        _prefabCtrl.setStage(sid);
+        markMaskSlots();
+        boundsCache = charCenterCache = null;
+        applyCharacterFit();
+        computeBounds();
+        applyLayout();
+      };
       seg.appendChild(b);
     });
     _dockEl.appendChild(seg);
@@ -1960,6 +2039,7 @@ function renderDockUI(st) {
 function initPrefabCtrl() {
   if (!PREFAB_INTERACT || !window.BD2Interact || !BD2Interact.createPrefabController) return false;
   if (!Array.isArray(PREFAB_INTERACT.points) || !PREFAB_INTERACT.points.length) return false;
+  var _lastPrefabStage = null;
   _prefabCtrl = BD2Interact.createPrefabController(PREFAB_INTERACT, {
     getLayers: function () { return skeletons; },
     isActiveSkel: function (l) { return isActiveSkel(l); },
@@ -1968,7 +2048,17 @@ function initPrefabCtrl() {
       if (ok) syncActivePhase(name);
       return ok;
     },
-    onStateChange: function (st) { renderDockUI(st); },
+    onStateChange: function (st) {
+      renderDockUI(st);
+      if (st && st.stage != null && _lastPrefabStage != null && st.stage !== _lastPrefabStage && skeletons.length) {
+        markMaskSlots();
+        boundsCache = charCenterCache = null;
+        applyCharacterFit();
+        computeBounds();
+        applyLayout();
+      }
+      if (st && st.stage != null) _lastPrefabStage = st.stage;
+    },
     onVoice: function (_pointKey, mood, meta) {
       var now = Date.now();
       var minGap = meta && meta.phase === 'motion' ? 250 : 500;
@@ -2015,6 +2105,11 @@ function initPrefabCtrl() {
     _prefabCtrl.setMotionTargets(mMap);
   }
   _prefabCtrl.init();
+  markMaskSlots();
+  boundsCache = charCenterCache = null;
+  applyCharacterFit();
+  computeBounds();
+  applyLayout();
   boundsCache = charCenterCache = null;
   applyCharacterFit();
   computeBounds();

@@ -1,71 +1,53 @@
 {
   "source": "https://www.gamekee.com/zsca2/role",
-  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261202110630.413775",
-  "fetched_at": 1796188613,
+  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261217194854.245718",
+  "fetched_at": 1797680754,
   "costumes": {
-    "062002": {
-      "char_cn": "安德鲁",
-      "name_cn": "专家",
+    "004202": {
+      "char_cn": "帕莱特",
+      "name_cn": "奇迹紫罗兰",
       "kind": "normal"
     },
-    "062001": {
-      "char_cn": "安德鲁",
-      "name_cn": "忠直管家",
+    "004292": {
+      "char_cn": "帕莱特",
+      "name_cn": "奇迹紫罗兰 · 尊爵",
+      "base_name_cn": "奇迹紫罗兰",
+      "kind": "honor"
+    },
+    "004201": {
+      "char_cn": "帕莱特",
+      "name_cn": "惊悚之梦",
       "kind": "normal"
     },
-    "101201": {
-      "char_cn": "杰登",
-      "name_cn": "美少女信奉者",
+    "068002": {
+      "char_cn": "斐杰",
+      "name_cn": "禁忌圣诞",
       "kind": "normal"
     },
-    "101202": {
-      "char_cn": "杰登",
-      "name_cn": "漫画研究社",
+    "068001": {
+      "char_cn": "英格利得",
+      "name_cn": "卡迪斯的子弹",
       "kind": "normal"
     },
-    "003001": {
-      "char_cn": "蕾拉",
-      "name_cn": "创造铁砧",
+    "065103": {
+      "char_cn": "尤里",
+      "name_cn": "回归偶像",
       "kind": "normal"
     },
-    "100801": {
-      "char_cn": "维尔尼",
-      "name_cn": "侠盗少女",
+    "065193": {
+      "char_cn": "尤里",
+      "name_cn": "回归偶像 · 尊爵",
+      "base_name_cn": "回归偶像",
+      "kind": "honor"
+    },
+    "065102": {
+      "char_cn": "尤里",
+      "name_cn": "白雷",
       "kind": "normal"
     },
-    "100301": {
-      "char_cn": "莉西安",
-      "name_cn": "流浪神职者",
-      "kind": "normal"
-    },
-    "101501": {
-      "char_cn": "克莱",
-      "name_cn": "解放掠夺者",
-      "kind": "normal"
-    },
-    "101502": {
-      "char_cn": "克莱",
-      "name_cn": "粗暴学生",
-      "kind": "normal"
-    },
-    "101401": {
-      "char_cn": "莎美",
-      "name_cn": "深情解放者",
-      "kind": "normal"
-    },
-    "101402": {
-      "char_cn": "莎美",
-      "name_cn": "和善学生",
-      "kind": "normal"
-    },
-    "100601": {
-      "char_cn": "卢克雷齐亚",
-      "name_cn": "诱惑之翼",
-      "kind": "normal"
-    },
-    "003101": {
-      "char_cn": "厄尔比斯",
-      "name_cn": "救赎之手",
+    "003502": {
+      "char_cn": "神圣悠丝缇亚",
+      "name_cn": "纯白圣诞",
       "kind": "normal"
     },
     "003501": {
@@ -104,14 +86,29 @@
       "base_name_cn": "启示之梦",
       "kind": "honor"
     },
-    "003201": {
-      "char_cn": "罗安",
-      "name_cn": "最后的希望",
+    "067804": {
+      "char_cn": "马莫尼勒",
+      "name_cn": "奇迹圣诞",
+      "kind": "normal"
+    },
+    "067801": {
+      "char_cn": "马莫尼勒",
+      "name_cn": "玄夜",
+      "kind": "normal"
+    },
+    "067803": {
+      "char_cn": "马莫尼勒",
+      "name_cn": "奇迹海洋",
       "kind": "normal"
     },
     "003203": {
       "char_cn": "罗安",
       "name_cn": "名人兔女郎",
+      "kind": "normal"
+    },
+    "003201": {
+      "char_cn": "罗安",
+      "name_cn": "最后的希望",
       "kind": "normal"
     },
     "003202": {
@@ -155,11 +152,6 @@
       "name_cn": "风之舞姬",
       "kind": "normal"
     },
-    "068001": {
-      "char_cn": "英格利得",
-      "name_cn": "卡迪斯的子弹",
-      "kind": "normal"
-    },
     "004102": {
       "char_cn": "提尔",
       "name_cn": "澄心无邪兔女郎",
@@ -201,22 +193,22 @@
       "name_cn": "白日梦兔女郎",
       "kind": "normal"
     },
-    "060402": {
-      "char_cn": "西利亚",
-      "name_cn": "大魔女后裔",
-      "kind": "normal"
-    },
     "060403": {
       "char_cn": "西利亚",
       "name_cn": "化妆舞会兔女郎",
       "kind": "normal"
     },
-    "060401": {
+    "060402": {
+      "char_cn": "西利亚",
+      "name_cn": "大魔女后裔",
+      "kind": "normal"
+    },
+    "101601": {
       "char_cn": "西利亚",
       "name_cn": "诅咒之星",
       "kind": "normal"
     },
-    "101601": {
+    "060401": {
       "char_cn": "西利亚",
       "name_cn": "诅咒之星",
       "kind": "normal"
@@ -258,14 +250,20 @@
       "base_name_cn": "天御鸟命",
       "kind": "honor"
     },
-    "003601": {
-      "char_cn": "奥利维耶",
-      "name_cn": "信实之翼",
-      "kind": "normal"
-    },
     "003604": {
       "char_cn": "奥利维耶",
       "name_cn": "传奇退役",
+      "kind": "normal"
+    },
+    "003694": {
+      "char_cn": "奥利维耶",
+      "name_cn": "传奇退役 · 尊爵",
+      "base_name_cn": "传奇退役",
+      "kind": "honor"
+    },
+    "003601": {
+      "char_cn": "奥利维耶",
+      "name_cn": "信实之翼",
       "kind": "normal"
     },
     "003602": {
@@ -307,22 +305,6 @@
     "060302": {
       "char_cn": "艾瑞克",
       "name_cn": "破剑士",
-      "kind": "normal"
-    },
-    "065103": {
-      "char_cn": "尤里",
-      "name_cn": "回归偶像",
-      "kind": "normal"
-    },
-    "065193": {
-      "char_cn": "尤里",
-      "name_cn": "回归偶像 · 尊爵",
-      "base_name_cn": "回归偶像",
-      "kind": "honor"
-    },
-    "065102": {
-      "char_cn": "尤里",
-      "name_cn": "白雷",
       "kind": "normal"
     },
     "060601": {
@@ -513,6 +495,17 @@
       "name_cn": "新进员工",
       "kind": "normal"
     },
+    "067502": {
+      "char_cn": "卢班希亚",
+      "name_cn": "印鉴掠夺者",
+      "kind": "normal"
+    },
+    "067592": {
+      "char_cn": "卢班希亚",
+      "name_cn": "印鉴掠夺者 · 尊爵",
+      "base_name_cn": "印鉴掠夺者",
+      "kind": "honor"
+    },
     "067504": {
       "char_cn": "卢班希亚",
       "name_cn": "海洋先锋",
@@ -521,11 +514,6 @@
     "067503": {
       "char_cn": "卢班希亚",
       "name_cn": "野犬",
-      "kind": "normal"
-    },
-    "067502": {
-      "char_cn": "卢班希亚",
-      "name_cn": "印鉴掠夺者",
       "kind": "normal"
     },
     "067401": {
@@ -547,16 +535,6 @@
     "067402": {
       "char_cn": "米卡艾拉",
       "name_cn": "签名女王",
-      "kind": "normal"
-    },
-    "004202": {
-      "char_cn": "帕莱特",
-      "name_cn": "奇迹紫罗兰",
-      "kind": "normal"
-    },
-    "004201": {
-      "char_cn": "帕莱特",
-      "name_cn": "惊悚之梦",
       "kind": "normal"
     },
     "000807": {
@@ -646,16 +624,6 @@
       "name_cn": "沙漠之花",
       "kind": "normal"
     },
-    "067801": {
-      "char_cn": "马莫尼勒",
-      "name_cn": "玄夜",
-      "kind": "normal"
-    },
-    "067803": {
-      "char_cn": "马莫尼勒",
-      "name_cn": "奇迹海洋",
-      "kind": "normal"
-    },
     "002403": {
       "char_cn": "黛安娜",
       "name_cn": "魔法匠心",
@@ -727,11 +695,6 @@
       "name_cn": "青云道士",
       "kind": "normal"
     },
-    "061404": {
-      "char_cn": "杰尼斯",
-      "name_cn": "水上守护者",
-      "kind": "normal"
-    },
     "061402": {
       "char_cn": "杰尼斯",
       "name_cn": "罗宾汉",
@@ -742,6 +705,11 @@
       "name_cn": "罗宾汉 · 尊爵",
       "base_name_cn": "罗宾汉",
       "kind": "honor"
+    },
+    "061404": {
+      "char_cn": "杰尼斯",
+      "name_cn": "水上守护者",
+      "kind": "normal"
     },
     "067303": {
       "char_cn": "莱维亚",
@@ -945,6 +913,11 @@
       "name_cn": "代号S",
       "kind": "normal"
     },
+    "020201": {
+      "char_cn": "咏",
+      "name_cn": "温和的破坏者",
+      "kind": "normal"
+    },
     "060501": {
       "char_cn": "安娜塔西亚",
       "name_cn": "和善女仆",
@@ -953,11 +926,6 @@
     "060502": {
       "char_cn": "安娜塔西亚",
       "name_cn": "热火涂鸦",
-      "kind": "normal"
-    },
-    "020201": {
-      "char_cn": "咏",
-      "name_cn": "温和的破坏者",
       "kind": "normal"
     },
     "020601": {
@@ -1059,16 +1027,85 @@
       "char_cn": "玛丽亚",
       "name_cn": "大魔法师",
       "kind": "normal"
+    },
+    "062002": {
+      "char_cn": "安德鲁",
+      "name_cn": "专家",
+      "kind": "normal"
+    },
+    "062001": {
+      "char_cn": "安德鲁",
+      "name_cn": "忠直管家",
+      "kind": "normal"
+    },
+    "101201": {
+      "char_cn": "杰登",
+      "name_cn": "美少女信奉者",
+      "kind": "normal"
+    },
+    "101202": {
+      "char_cn": "杰登",
+      "name_cn": "漫画研究社",
+      "kind": "normal"
+    },
+    "003001": {
+      "char_cn": "蕾拉",
+      "name_cn": "创造铁砧",
+      "kind": "normal"
+    },
+    "100801": {
+      "char_cn": "维尔尼",
+      "name_cn": "侠盗少女",
+      "kind": "normal"
+    },
+    "100301": {
+      "char_cn": "莉西安",
+      "name_cn": "流浪神职者",
+      "kind": "normal"
+    },
+    "101501": {
+      "char_cn": "克莱",
+      "name_cn": "解放掠夺者",
+      "kind": "normal"
+    },
+    "101502": {
+      "char_cn": "克莱",
+      "name_cn": "粗暴学生",
+      "kind": "normal"
+    },
+    "101401": {
+      "char_cn": "莎美",
+      "name_cn": "深情解放者",
+      "kind": "normal"
+    },
+    "101402": {
+      "char_cn": "莎美",
+      "name_cn": "和善学生",
+      "kind": "normal"
+    },
+    "100601": {
+      "char_cn": "卢克雷齐亚",
+      "name_cn": "诱惑之翼",
+      "kind": "normal"
+    },
+    "003101": {
+      "char_cn": "厄尔比斯",
+      "name_cn": "救赎之手",
+      "kind": "normal"
     }
   },
   "dating": {
-    "illust_dating13": {
-      "char_cn": "提尔",
-      "name_cn": "澄心无邪兔女郎"
+    "illust_dating17": {
+      "char_cn": "帕莱特",
+      "name_cn": "奇迹紫罗兰"
     },
     "illust_dating21": {
       "char_cn": "尤里",
       "name_cn": "回归偶像"
+    },
+    "illust_dating13": {
+      "char_cn": "提尔",
+      "name_cn": "澄心无邪兔女郎"
     },
     "illust_dating1": {
       "char_cn": "内布利斯",
@@ -1081,10 +1118,6 @@
     "illust_dating20": {
       "char_cn": "达非",
       "name_cn": "明月"
-    },
-    "illust_dating17": {
-      "char_cn": "帕莱特",
-      "name_cn": "奇迹紫罗兰"
     },
     "illust_dating11": {
       "char_cn": "伊柯利普斯",
