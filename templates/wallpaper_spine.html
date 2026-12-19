@@ -960,8 +960,20 @@ function computeBaseBounds() {
   // 缺第二道时，背景被云朵/大面积装饰撑爆的皮肤（战士的小憩等）会取到巨大
   // 包围盒，导出后角色明显偏小——这就是“预览合适、壁纸偏小”的根因。
   if (boundsCache) return boundsCache;
-  // 旋转支点与取景同源（首次冷路径计算，随 boundsCache 失效）
-  if (charCenterCache === null) charCenterCache = computeCharCenter();
+  // 测框与计算旋转支点期间临时还原到基准位置（不含 CHAR_OFFSET），与预览端同步：
+  // 避免 render() 写进 skeleton.x/y 的实时偏移在切换预设/阶段重算边界时被相机抵消。
+  var savedPos = [];
+  skeletons.forEach(function (l) {
+    if (!l.skeleton) return;
+    if (l.charBaseX === undefined && l.charBaseY === undefined) return;
+    savedPos.push({ l: l, x: l.skeleton.x, y: l.skeleton.y });
+    if (l.charBaseX !== undefined) l.skeleton.x = l.charBaseX;
+    if (l.charBaseY !== undefined) l.skeleton.y = l.charBaseY;
+    l.skeleton.updateWorldTransform();
+  });
+  try {
+    // 旋转支点与取景同源（首次冷路径计算，随 boundsCache 失效）
+    if (charCenterCache === null) charCenterCache = computeCharCenter();
   // 独立背景图（Ultimate 正方形背景图等）：以背景图世界尺寸为取景框，
   // 角色在背景内自然显示、不填满整个画面（与预览 SpinePreview.vue 一致）。
   // 背景世界尺寸与 drawBgImage 一致：cover 铺满角色取景框 + 15% 外扩，
@@ -1062,6 +1074,13 @@ function computeBaseBounds() {
     maxY: Math.max.apply(null, frame.map(function (b) { return b.maxY; })),
   };
   return boundsCache;
+  } finally {
+    savedPos.forEach(function (s) {
+      s.l.skeleton.x = s.x;
+      s.l.skeleton.y = s.y;
+      s.l.skeleton.updateWorldTransform();
+    });
+  }
 }
 
 // 取景 = 基础取景框（缓存）按人物旋转外扩。取景支点【不含人物独立偏移】
@@ -1224,7 +1243,22 @@ function applyPreset(name, keepStoredLayout) {
   var bgLayer = document.getElementById("bg-layer");
   if (bgLayer) bgLayer.setAttribute("style", "position:fixed;inset:0;z-index:0;" + (p.bgCss || ""));
   if (p.animation) playAnim(p.animation);
-  if (skeletons.length) applyLayout();
+  if (skeletons.length) {
+    // 切换预设后动画/背景（HIDE_DEFAULT_BG）可能已变，必须作废旧边界缓存并重算取景，
+    // 否则第二个预设会沿用第一个预设动画的 boundsCache/相机，导致缩放与位置全部错位。
+    // （computeBaseBounds 内置 charBase 还原保护，实时 CHAR_OFFSET 不会污染新取景。）
+    skeletons.forEach(function (l) {
+      if (!l.skeleton || !l.state) return;
+      l.state.update(0);
+      l.state.apply(l.skeleton);
+      l.skeleton.updateWorldTransform();
+    });
+    markMaskSlots();
+    boundsCache = charCenterCache = null;
+    applyCharacterFit();
+    computeBounds();
+    applyLayout();
+  }
 }
 
 // WE 首推恢复规则由 layoutController 统一处理：无本地布局时采纳首推；已有本地布局时
@@ -1875,9 +1909,7 @@ function hasDockControls(st) {
   return !!(
     (st && (st.stages.length > 1 || st.tools.length > 1 || st.gauge)) ||
     (VOICE_ON && (VOICE_JSON || SFX_JSON)) ||
-    INTERACT_ON ||
-    _prefabCtrl ||
-    layoutControl
+    _prefabCtrl
   );
 }
 
@@ -1903,11 +1935,15 @@ function renderDockUI(st) {
   var show = hasDockControls(_prefabState);
   if (!show) {
     if (_dockEl.classList) _dockEl.classList.remove("open");
+    if (_dockEl.style) _dockEl.style.display = "none";
     if (_dockHandle && _dockHandle.classList) _dockHandle.classList.remove("visible");
+    if (_dockHandle && _dockHandle.style) _dockHandle.style.display = "none";
     _dockEl.innerHTML = "";
     _dockSwitchBtns = {};
     return;
   }
+  if (_dockEl.style) _dockEl.style.display = "";
+  if (_dockHandle && _dockHandle.style) _dockHandle.style.display = "";
   _dockEl.innerHTML = "";
   _dockSwitchBtns = {};
   var head = document.createElement("div");

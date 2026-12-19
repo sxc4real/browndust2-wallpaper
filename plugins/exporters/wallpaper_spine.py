@@ -149,8 +149,12 @@ class WallpaperSpineExporter(ExporterPlugin):
                 prefab_interact = None
         show_hit_areas = bool(options.get("showHitAreas", False))
         show_interact_panel = bool(options.get("showInteractPanel", True))
-        # 互动面板已合并语音/互动/显示互动区域/调整位置及 Prefab 阶段道具，所有 Spine 壁纸均提供该开关
-        has_interact_panel = True
+        # 仅在确实存在 Prefab 互动热区或语音/音效时才提供「互动控制台」面板与开关；
+        # 纯展示型壁纸（如无互动/无语音的 Ultimate 演出）完全隐藏悬浮控制台与边缘拉手。
+        has_interact_panel = bool(
+            prefab_interact is not None
+            or (voice_on and (voice_cfg or sfx_cfg))
+        )
 
         # 背景图导出：官方(background) / 扩图导入(custom) / 临时超分(preview) 三处统一解析
         bg_image_opt = base_opts.get("bgImage")

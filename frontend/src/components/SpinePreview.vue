@@ -976,8 +976,22 @@ function computeBaseBounds() {
   // 边界只算一次并缓存：动画帧里的超大特效部件会瞬间撑爆边界，
   // 导致拖拽/缩放时相机拉远出现“全屏虚影”。
   if (boundsCache) return boundsCache
-  // 旋转支点与取景同源：人物层并集中心（首次冷路径计算，随 boundsCache 失效）
-  if (charCenterCache === null) charCenterCache = computeCharCenter()
+  // 测框与计算旋转支点期间临时还原到基准位置（不含 charOffset）：
+  // render() 每帧把 charOffset 写进 skeleton.x/y，切换动画/背景/阶段重算
+  // boundsCache 时若带着偏移，相机会同步平移并抵消预览中的 charOffset，
+  // 导致"预览看着居中、导出到 WE 却偏了 charOffset"。
+  const savedPos = []
+  for (const l of layers) {
+    if (!l.skeleton) continue
+    if (l.charBaseX === undefined && l.charBaseY === undefined) continue
+    savedPos.push({ l, x: l.skeleton.x, y: l.skeleton.y })
+    if (l.charBaseX !== undefined) l.skeleton.x = l.charBaseX
+    if (l.charBaseY !== undefined) l.skeleton.y = l.charBaseY
+    l.skeleton.updateWorldTransform()
+  }
+  try {
+    // 旋转支点与取景同源：人物层并集中心（首次冷路径计算，随 boundsCache 失效）
+    if (charCenterCache === null) charCenterCache = computeCharCenter()
   // 独立背景图（Ultimate 正方形背景图等）：以背景图世界尺寸为取景框，
   // 角色在背景内自然显示、不填满整个画面（避免“角色太大”）。
   // 背景世界尺寸与 drawBg 一致：cover 铺满角色取景框 + 15% 外扩，中心对齐
@@ -1090,6 +1104,13 @@ function computeBaseBounds() {
     maxY: Math.max(...frame.map((b) => b.maxY)),
   }
   return boundsCache
+  } finally {
+    for (const s of savedPos) {
+      s.l.skeleton.x = s.x
+      s.l.skeleton.y = s.y
+      s.l.skeleton.updateWorldTransform()
+    }
+  }
 }
 
 // 面积过滤取景：保留面积 ≤ 最大附件 40% 的部件（跨所有层），滤掉超大背景/云朵。
