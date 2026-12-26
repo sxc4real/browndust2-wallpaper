@@ -23,6 +23,24 @@
             {{ multiMode ? '✓ 多选中' : '多选' }}
           </span>
         </div>
+        <div class="filter-sort-bar">
+          <div class="sort-seg" role="group" aria-label="排序方式">
+            <button
+              v-for="opt in sortOptions"
+              :key="opt.value"
+              type="button"
+              class="sort-seg-btn"
+              :class="{ active: sortMode === opt.value }"
+              @click="sortMode = opt.value"
+            >
+              {{ opt.label }}
+            </button>
+          </div>
+          <button type="button" class="clear-filter-btn" title="清空搜索与筛选" @click="clearFilters">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            清空
+          </button>
+        </div>
         <div ref="railListRef" class="rail-list">
           <template v-if="skinMode">
             <div
@@ -37,37 +55,165 @@
                 <span v-else class="rail-char">{{ item.ship.name[0] }}</span>
               </div>
               <div class="rail-info">
-                <div class="rail-name">{{ item.ship.name }}</div>
+                <div class="rail-name-row">
+                  <span class="rail-name">{{ item.ship.name }}</span>
+                  <div class="rail-name-actions">
+                    <button
+                      type="button"
+                      class="rail-fav-mini"
+                      :class="{ on: isSkinFav(item.skin.key) }"
+                      :title="isSkinFav(item.skin.key) ? '取消收藏该皮肤' : '收藏该皮肤'"
+                      @click.stop="toggleSkinFav(item.skin.key)"
+                    >
+                      {{ isSkinFav(item.skin.key) ? '★' : '☆' }}
+                    </button>
+                    <button
+                      v-if="item.skin.status === 'remote' && canDownload(item.skin)"
+                      type="button"
+                      class="rail-dl-btn"
+                      :class="{ busy: downloadingKeys.has(item.skin.key) }"
+                      :disabled="downloadingKeys.has(item.skin.key)"
+                      @click.stop="downloadSingleSkin(item.ship, item.skin)"
+                    >
+                      <span v-if="downloadingKeys.has(item.skin.key)" class="rail-mini-spin"></span>
+                      <svg v-else viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                      <span>{{ downloadingKeys.has(item.skin.key) ? '中' : '下载' }}</span>
+                    </button>
+                    <span v-else-if="item.skin.status === 'downloaded'" class="rail-dl-done" title="已下载">
+                      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                    </span>
+                    <span v-if="multiMode" class="rail-check inline" :class="{ on: isSelected(item.skin.key) }">✓</span>
+                  </div>
+                </div>
                 <div class="rail-skin" :title="item.skin.name">{{ item.skin.name }}</div>
                 <div class="rail-meta">
                   <span class="wc-pill" :class="item.skin.type === 'spine' ? 'green' : 'blue'">
                     {{ item.skin.type === 'spine' ? 'Spine' : '静态' }}
                   </span>
+                  <span v-if="skinDateText(item.skin)" class="rail-date">{{ skinDateText(item.skin) }}</span>
                 </div>
               </div>
-              <span v-if="multiMode" class="rail-check" :class="{ on: isSelected(item.skin.key) }">✓</span>
             </div>
           </template>
           <template v-else>
             <div
               v-for="ship in filtered"
               :key="ship.id"
-              class="rail-card"
-              :class="{ active: ship.id === selectedId }"
-              @click="onCardClick(ship)"
+              class="rail-group"
+              :class="{ expanded: expandedShipId === ship.id }"
             >
-              <div class="rail-avatar" :style="avatarStyle(ship)">
-                <img v-if="avatarUrl(ship)" :src="avatarUrl(ship)" class="rail-avatar-img" @error="onAvatarError(ship)" />
-                <span v-else class="rail-char">{{ ship.name[0] }}</span>
-              </div>
-              <div class="rail-info">
-                <div class="rail-name">{{ ship.name }}</div>
-                <div class="rail-meta">
-                  <span class="wc-pill" :class="rarityClass(ship.rarity)">{{ ship.rarity }}</span>
-                  <span v-for="t in shipTypes(ship)" :key="t" class="wc-pill green">Spine</span>
+              <div
+                class="rail-card"
+                :class="{ active: ship.id === selectedId }"
+                @click="onCardClick(ship)"
+              >
+                <div class="rail-avatar" :style="avatarStyle(ship)">
+                  <img v-if="avatarUrl(ship)" :src="avatarUrl(ship)" class="rail-avatar-img" @error="onAvatarError(ship)" />
+                  <span v-else class="rail-char">{{ ship.name[0] }}</span>
+                </div>
+                <div class="rail-info">
+                  <div class="rail-name-row">
+                    <span class="rail-name" :title="ship.name">{{ ship.name }}</span>
+                    <div class="rail-name-actions">
+                      <button
+                        v-if="pendingSkinCount(ship) > 0"
+                        type="button"
+                        class="rail-dl-btn ship-dl"
+                        :class="{ busy: downloadingShipIds.has(ship.id) }"
+                        :disabled="downloadingShipIds.has(ship.id)"
+                        :title="downloadingShipIds.has(ship.id) ? '正在下载全部皮肤…' : `下载该角色全部未下载皮肤（${pendingSkinCount(ship)}）`"
+                        @click.stop="downloadShipAll(ship)"
+                      >
+                        <span v-if="downloadingShipIds.has(ship.id)" class="rail-mini-spin"></span>
+                        <svg v-else viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                        <span>{{ downloadingShipIds.has(ship.id) ? '中' : pendingSkinCount(ship) }}</span>
+                      </button>
+                      <span v-else-if="ship.skins.length" class="rail-dl-done" title="全部皮肤已下载">
+                        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                      </span>
+                      <span v-if="multiMode" class="rail-check inline" :class="{ on: isSelected(ship.id) }">✓</span>
+                      <span
+                        v-else-if="ship.skins.length"
+                        class="rail-expand-arrow"
+                        :class="{ open: expandedShipId === ship.id }"
+                        :title="expandedShipId === ship.id ? '收起皮肤列表' : '展开皮肤列表'"
+                      >
+                        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="rail-meta">
+                    <span v-if="ship.rarity" class="wc-pill" :class="rarityClass(ship.rarity)">{{ ship.rarity }}</span>
+                    <span v-for="t in shipTypes(ship)" :key="t" class="wc-pill green">Spine</span>
+                    <span v-if="ship.skins.length > 1" class="rail-skin-count">{{ ship.skins.length }}款</span>
+                  </div>
                 </div>
               </div>
-              <span v-if="multiMode" class="rail-check" :class="{ on: isSelected(ship.id) }">✓</span>
+              <transition
+                :css="false"
+                @before-enter="onDrawerBeforeEnter"
+                @enter="onDrawerEnter"
+                @after-enter="onDrawerAfterEnter"
+                @before-leave="onDrawerBeforeLeave"
+                @leave="onDrawerLeave"
+                @after-leave="onDrawerAfterLeave"
+              >
+                <div v-if="expandedShipId === ship.id && ship.skins.length" class="rail-skin-drawer-wrap">
+                  <div class="rail-skin-drawer">
+                    <div
+                      v-for="(skin, idx) in getShipSkins(ship)"
+                      :key="skin.key"
+                      class="rail-skin-item"
+                      :class="{ active: ship.id === selectedId && idx === currentSkinIndex }"
+                      @click="onExpandedSkinClick(ship, idx)"
+                    >
+                      <div class="rail-skin-main">
+                        <div class="rail-skin-head">
+                          <span class="rail-skin-label" :title="skin.name">{{ skin.name }}</span>
+                          <div class="rail-skin-actions">
+                            <button
+                              type="button"
+                              class="rail-fav-mini"
+                              :class="{ on: isSkinFav(skin.key) }"
+                              :title="isSkinFav(skin.key) ? '取消收藏该皮肤' : '收藏该皮肤'"
+                              @click.stop="toggleSkinFav(skin.key)"
+                            >
+                              {{ isSkinFav(skin.key) ? '★' : '☆' }}
+                            </button>
+                            <button
+                              v-if="skin.status === 'remote' && canDownload(skin)"
+                              type="button"
+                              class="rail-dl-btn"
+                              :class="{ busy: downloadingKeys.has(skin.key) }"
+                              :disabled="downloadingKeys.has(skin.key)"
+                              :title="downloadingKeys.has(skin.key) ? '正在下载…' : '下载该皮肤'"
+                              @click.stop="downloadSingleSkin(ship, skin)"
+                            >
+                              <span v-if="downloadingKeys.has(skin.key)" class="rail-mini-spin"></span>
+                              <svg v-else viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>
+                              <span>{{ downloadingKeys.has(skin.key) ? '中' : '下载' }}</span>
+                            </button>
+                            <span v-else-if="skin.status === 'downloaded'" class="rail-dl-done" title="已下载">
+                              <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+                              <span>已下</span>
+                            </span>
+                            <span v-else class="rail-dl-na">暂不支持</span>
+                          </div>
+                        </div>
+                        <div class="rail-skin-tags">
+                          <span class="skin-mini-pill" :class="skin.type === 'spine' ? 'green' : 'blue'">
+                            {{ skin.type === 'spine' ? 'Spine' : '静态' }}
+                          </span>
+                          <span v-if="/ultimate/i.test(skin.name)" class="skin-mini-pill gold">Ultimate</span>
+                          <span v-else-if="/约会|dating/i.test(skin.name)" class="skin-mini-pill dual">约会</span>
+                          <span v-else-if="/尊爵/i.test(skin.name)" class="skin-mini-pill gold">尊爵</span>
+                          <span v-if="skinDateText(skin)" class="rail-date">{{ skinDateText(skin) }}</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </transition>
             </div>
           </template>
         </div>
@@ -244,55 +390,6 @@
             <button class="stage-fullscreen-btn" @click="toggleFullscreen" :title="fullscreen ? '退出全屏' : '全屏预览'">
               {{ fullscreen ? '✕' : '⛶' }}
             </button>
-          </div>
-        </div>
-
-        <!-- 皮肤切换条 -->
-        <div class="skin-bar">
-          <div class="skin-strip">
-            <div
-              v-for="(skin, i) in (selectedShip ? selectedShip.skins : [])"
-              :key="skin.key"
-              class="skin-chip"
-              :class="{ active: i === currentSkinIndex }"
-              @click="currentSkinIndex = i"
-            >
-              {{ skin.name }}
-            </div>
-            <span v-if="selectedShip && !selectedShip.skins.length" class="bar-dim">无皮肤</span>
-          </div>
-          <div class="skin-status">
-            <template v-if="selectedShip">
-              <button
-                v-if="currentSkin && currentSkin.status === 'remote' && canDownload(currentSkin)"
-                class="wc-btn gradient dl-btn"
-                :disabled="downloading"
-                @click="downloadCurrent"
-              >
-                {{ downloading ? '下载中…' : '下载当前' }}
-              </button>
-              <span v-else-if="currentSkin && currentSkin.status === 'downloaded'" class="dl-ok">✓ 当前已下载</span>
-              <span v-else-if="currentSkin && currentSkin.status === 'remote' && !canDownload(currentSkin)" class="bar-dim">
-                暂不支持
-              </span>
-              <button
-                v-if="hasRemote(selectedShip)"
-                class="wc-btn gradient dl-btn"
-                :disabled="allDownloading"
-                @click="downloadAll"
-              >
-                {{ allDownloading ? `下载全部 ${allDone}/${allTotal}` : '下载全部' }}
-              </button>
-              <button
-                v-if="currentSkin"
-                class="skin-fav-btn"
-                :class="{ on: isSkinFav(currentSkin.key) }"
-                :title="isSkinFav(currentSkin.key) ? '取消收藏该皮肤' : '收藏该皮肤'"
-                @click="toggleSkinFav(currentSkin.key)"
-              >
-                {{ isSkinFav(currentSkin.key) ? '★' : '☆' }}
-              </button>
-            </template>
           </div>
         </div>
       </div>
@@ -848,6 +945,9 @@ const router = useRouter()
 const ships = ref([])
 const loading = ref(true)
 const selectedId = ref(null)
+const expandedShipId = ref(null)
+const downloadingKeys = ref(new Set())
+const downloadingShipIds = ref(new Set())
 const railListRef = ref(null)
 const currentSkinIndex = ref(0)
 const fullscreen = ref(false)
@@ -1057,10 +1157,58 @@ const bgOptions = [
   { label: '星空', value: 'star' },
 ]
 
+// 排序：按官方历史版本快照首次出现日期 + 递增 sort 编号
+const sortOptions = [
+  { label: '默认顺序', value: 'default' },
+  { label: '最新更新', value: 'newest' },
+]
+const sortMode = ref(localStorage.getItem('bd2_sort') === 'newest' ? 'newest' : 'default')
+const releaseOrder = ref({ skins_order: {}, skins_date: {}, ships_order: {}, ships_date: {} })
+watch(sortMode, (v) => {
+  try { localStorage.setItem('bd2_sort', v) } catch (e) {}
+})
+function shipOrderVal(ship) {
+  return (releaseOrder.value.ships_order && releaseOrder.value.ships_order[ship.name]) || (ship.sort || 0)
+}
+function skinOrderVal(ship, skin) {
+  const pt = String(skin.painting || skin.bundle || '').toLowerCase()
+  const so = releaseOrder.value.skins_order && releaseOrder.value.skins_order[pt]
+  return so || shipOrderVal(ship) || 0
+}
+function skinDateText(skin) {
+  const pt = String((skin && (skin.painting || skin.bundle)) || '').toLowerCase()
+  const d = (releaseOrder.value.skins_date && releaseOrder.value.skins_date[pt]) || ''
+  return d ? d.slice(5) : ''
+}
+
 const totalSkins = computed(() => ships.value.reduce((n, s) => n + s.skins.length, 0))
 
+const shipMetaMap = computed(() => {
+  const map = new Map()
+  for (const ship of ships.value) {
+    const skins = Array.isArray(ship.skins) ? ship.skins : []
+    let pendingCount = 0
+    for (const k of skins) {
+      if (k.status === 'remote' && canDownload(k)) pendingCount++
+    }
+    map.set(ship.id, { pendingCount })
+  }
+  return map
+})
+
+function getShipSkins(ship) {
+  return (ship && Array.isArray(ship.skins)) ? ship.skins : []
+}
+
+function pendingSkinCount(ship) {
+  if (!ship) return 0
+  const meta = shipMetaMap.value.get(ship.id)
+  if (meta) return meta.pendingCount
+  return (ship.skins || []).filter((k) => k.status === 'remote' && canDownload(k)).length
+}
+
 const filtered = computed(() => {
-  return ships.value.filter((s) => {
+  const list = ships.value.filter((s) => {
     const kw = filters.search.trim().toLowerCase()
     const skinHit = kw && s.skins.some((k) => (k.name || '').toLowerCase().includes(kw))
     if (
@@ -1073,6 +1221,14 @@ const filtered = computed(() => {
     ) return false
     return true
   })
+  if (sortMode.value === 'newest') {
+    return [...list].sort((a, b) => {
+      const oa = shipOrderVal(a), ob = shipOrderVal(b)
+      if (oa !== ob) return ob - oa
+      return String(a.name || '').localeCompare(String(b.name || ''), 'zh-CN')
+    })
+  }
+  return list
 })
 
 // 只看收藏时切换到皮肤级列表，展示的是收藏的单个皮肤
@@ -1096,6 +1252,13 @@ const filteredSkins = computed(() => {
       }
       out.push({ ship, skin })
     }
+  }
+  if (sortMode.value === 'newest') {
+    out.sort((a, b) => {
+      const oa = skinOrderVal(a.ship, a.skin), ob = skinOrderVal(b.ship, b.skin)
+      if (oa !== ob) return ob - oa
+      return String(a.ship.name || '').localeCompare(String(b.ship.name || ''), 'zh-CN')
+    })
   }
   return out
 })
@@ -1969,9 +2132,168 @@ async function runPoolWithRetry(targets, limit, onProgress, batchId) {
 
 function selectShip(ship) {
   selectedId.value = ship.id
+  expandedShipId.value = ship.id
   currentSkinIndex.value = 0
   animOptions.value = []
   animation.value = 'normal'
+}
+
+// 丝滑 60fps 高度展开/收起钩子（支持快速连点取消上一帧）
+function _clearDrawerAnim(el) {
+  if (el._drawerTimer) {
+    clearTimeout(el._drawerTimer)
+    el._drawerTimer = null
+  }
+  if (el._drawerEnd) {
+    el.removeEventListener('transitionend', el._drawerEnd)
+    el._drawerEnd = null
+  }
+}
+function onDrawerBeforeEnter(el) {
+  _clearDrawerAnim(el)
+  el.style.height = '0px'
+  el.style.opacity = '0'
+  el.style.overflow = 'hidden'
+}
+function onDrawerEnter(el, done) {
+  _clearDrawerAnim(el)
+  const target = el.scrollHeight
+  el.style.transition = 'height 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease'
+  void el.offsetHeight
+  requestAnimationFrame(() => {
+    el.style.height = `${target}px`
+    el.style.opacity = '1'
+  })
+  const finish = () => { _clearDrawerAnim(el); done() }
+  el._drawerEnd = (e) => { if (e.propertyName === 'height') finish() }
+  el.addEventListener('transitionend', el._drawerEnd)
+  el._drawerTimer = setTimeout(finish, 260)
+}
+function onDrawerAfterEnter(el) {
+  _clearDrawerAnim(el)
+  el.style.height = ''
+  el.style.opacity = ''
+  el.style.overflow = ''
+  el.style.transition = ''
+}
+function onDrawerBeforeLeave(el) {
+  _clearDrawerAnim(el)
+  el.style.height = `${el.scrollHeight}px`
+  el.style.opacity = '1'
+  el.style.overflow = 'hidden'
+}
+function onDrawerLeave(el, done) {
+  _clearDrawerAnim(el)
+  el.style.transition = 'height 0.17s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.12s ease'
+  void el.offsetHeight
+  requestAnimationFrame(() => {
+    el.style.height = '0px'
+    el.style.opacity = '0'
+  })
+  const finish = () => { _clearDrawerAnim(el); done() }
+  el._drawerEnd = (e) => { if (e.propertyName === 'height') finish() }
+  el.addEventListener('transitionend', el._drawerEnd)
+  el._drawerTimer = setTimeout(finish, 210)
+}
+function onDrawerAfterLeave(el) {
+  _clearDrawerAnim(el)
+  el.style.height = ''
+  el.style.opacity = ''
+  el.style.overflow = ''
+  el.style.transition = ''
+}
+
+function onExpandedSkinClick(ship, idx) {
+  if (!ship) return
+  if (selectedId.value !== ship.id) {
+    selectedId.value = ship.id
+    expandedShipId.value = ship.id
+    animOptions.value = []
+    animation.value = 'normal'
+  }
+  currentSkinIndex.value = idx
+}
+
+async function downloadSingleSkin(ship, skin) {
+  if (!ship || !skin || downloadingKeys.value.has(skin.key)) return
+  warmAudio()
+  const nextSet = new Set(downloadingKeys.value)
+  nextSet.add(skin.key)
+  downloadingKeys.value = nextSet
+  startDl(`下载：${ship.name} · ${skin.name}`, 1)
+  downloading.value = true
+  try {
+    const res = await bridge.downloadSkin(ship.name, skin.bundle, skin.name, downloadBatchId.value)
+    if (res && res.cancelled) {
+      dlProgress.cancelled = 1
+      showMsg('已取消下载')
+    } else if (res && res.ok) {
+      dlProgress.done = 1
+      playChime()
+      showMsg(`✓ 已下载：${ship.name} · ${skin.name}`)
+      ships.value = await bridge.listShips()
+    } else {
+      dlProgress.failed = 1
+      showMsg(`✗ 下载失败：${(res && res.error) || '未知错误'}`)
+    }
+  } catch (e) {
+    showMsg(downloadCancelled ? '已取消下载' : `✗ 下载异常：${e.message}`)
+  } finally {
+    const clean = new Set(downloadingKeys.value)
+    clean.delete(skin.key)
+    downloadingKeys.value = clean
+    downloading.value = false
+    finishDl()
+  }
+}
+
+async function downloadShipAll(ship) {
+  if (!ship || downloadingShipIds.value.has(ship.id)) return
+  warmAudio()
+  const targets = (ship.skins || []).filter((sk) => sk.status === 'remote' && canDownload(sk))
+  if (!targets.length) {
+    showMsg('该角色没有可下载的资源')
+    return
+  }
+  const sIds = new Set(downloadingShipIds.value)
+  sIds.add(ship.id)
+  downloadingShipIds.value = sIds
+  const keyList = targets.map((sk) => sk.key)
+  const kSet = new Set(downloadingKeys.value)
+  keyList.forEach((k) => kSet.add(k))
+  downloadingKeys.value = kSet
+  startDl(`下载全部：${ship.name}`, targets.length)
+  allDownloading.value = true
+  allDone.value = 0
+  allFailed.value = 0
+  allTotal.value = targets.length
+  try {
+    const res = await runPoolWithRetry(targets, getConcurrency(), ({ done, failed, cancelled }) => {
+      allDone.value = done
+      allFailed.value = failed
+      dlProgress.done = done
+      dlProgress.failed = failed
+      dlProgress.cancelled = cancelled
+    }, downloadBatchId.value)
+    ships.value = await bridge.listShips()
+    if (res.done > 0) playChime()
+    if (res.cancelled) {
+      showMsg(`已取消：完成 ${res.done} 个，失败 ${res.failed} 个，取消 ${res.cancelledCount || 0} 个`)
+    } else {
+      showMsg(res.failed
+        ? `下载全部完成：${res.done} 成功，${res.failed} 失败（已自动重试一轮）`
+        : `✓ 已下载全部 ${allTotal.value} 个资源`)
+    }
+  } finally {
+    const cleanIds = new Set(downloadingShipIds.value)
+    cleanIds.delete(ship.id)
+    downloadingShipIds.value = cleanIds
+    const cleanKeys = new Set(downloadingKeys.value)
+    keyList.forEach((k) => cleanKeys.delete(k))
+    downloadingKeys.value = cleanKeys
+    allDownloading.value = false
+    finishDl()
+  }
 }
 
 function loadFavs() {
@@ -2027,8 +2349,15 @@ function selectAllFiltered() {
 }
 
 function onCardClick(ship) {
-  if (multiMode.value) toggleSelect(ship.id)
-  else selectShip(ship)
+  if (multiMode.value) {
+    toggleSelect(ship.id)
+    return
+  }
+  if (selectedId.value === ship.id) {
+    expandedShipId.value = expandedShipId.value === ship.id ? null : ship.id
+    return
+  }
+  selectShip(ship)
 }
 
 function selectSkinItem(item) {
@@ -2427,6 +2756,12 @@ onMounted(async () => {
     avatars.value = {}
   }
   try {
+    const ro = await (await fetch(metadataUrl('release_order.json'), { cache: 'no-store' })).json()
+    if (ro && typeof ro === 'object') releaseOrder.value = ro
+  } catch (e) {
+    /* 排序索引缺失时回退默认顺序 */
+  }
+  try {
     ships.value = await bridge.listShips()
   } catch (e) {
     showMsg(`✗ 加载资源库失败：${e.message}`)
@@ -2458,6 +2793,12 @@ onActivated(async () => {
     avatarFailed.value = new Set()
   } catch (e) {
     /* 头像缺失时回退首字 */
+  }
+  try {
+    const ro = await (await fetch(metadataUrl('release_order.json'), { cache: 'no-store' })).json()
+    if (ro && typeof ro === 'object') releaseOrder.value = ro
+  } catch (e) {
+    /* 忽略 */
   }
 })
 
@@ -2512,10 +2853,10 @@ onBeforeUnmount(() => {
 
 /* ---- 左侧角色库 ---- */
 .ship-rail {
-  width: 300px;
+  width: 324px;
   flex-shrink: 0;
   border-right: 1px solid var(--line);
-  background: rgba(250, 248, 245, 0.8);
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
   display: flex;
   flex-direction: column;
   padding: 12px;
@@ -2530,6 +2871,72 @@ onBeforeUnmount(() => {
 .rail-tools {
   display: flex;
   gap: 6px;
+}
+
+.filter-sort-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sort-seg {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 75%, transparent);
+}
+
+.sort-seg-btn {
+  height: 24px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sort-seg-btn:hover {
+  color: var(--blue);
+}
+
+.sort-seg-btn.active {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 22%, transparent), color-mix(in srgb, var(--green) 16%, transparent));
+  color: var(--blue);
+  font-weight: 500;
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--blue) 18%, transparent);
+}
+
+.clear-filter-btn {
+  flex-shrink: 0;
+  height: 32px;
+  padding: 0 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 78%, transparent);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.clear-filter-btn:hover {
+  color: var(--blue);
+  border-color: color-mix(in srgb, var(--blue) 45%, transparent);
+  background: color-mix(in srgb, var(--blue) 8%, transparent);
 }
 
 
@@ -2591,10 +2998,18 @@ onBeforeUnmount(() => {
 .rail-list {
   flex: 1;
   overflow-y: auto;
+  overscroll-behavior: contain;
   display: flex;
   flex-direction: column;
   gap: 8px;
   padding-right: 4px;
+  will-change: scroll-position;
+}
+
+.rail-group {
+  display: flex;
+  flex-direction: column;
+  contain: layout style;
 }
 
 .rail-card {
@@ -2603,32 +3018,33 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 10px;
   padding: 8px 10px;
-  border-radius: 16px;
-  border: 1px solid transparent;
-  background: rgba(250, 248, 245, 0.9);
+  border-radius: 15px;
+  background-clip: padding-box;
+  border: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
   cursor: pointer;
-  transition: all 0.3s ease-out;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
 }
 
 .rail-card:hover {
-  border-color: rgba(74, 111, 165, 0.3);
-  transform: scale(1.015);
+  border-color: color-mix(in srgb, var(--blue) 38%, transparent);
 }
 
 .rail-card.active {
-  border-color: rgba(74, 111, 165, 0.5);
-  background: linear-gradient(135deg, rgba(74, 111, 165, 0.16), rgba(180, 120, 140, 0.12));
+  border-color: color-mix(in srgb, var(--blue) 52%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 16%, transparent), color-mix(in srgb, var(--rose) 11%, transparent));
   box-shadow: var(--shadow-soft);
 }
 
 .rail-avatar {
   width: 40px;
   height: 40px;
-  border-radius: 14px;
+  border-radius: 13px;
   display: grid;
   place-items: center;
   flex-shrink: 0;
   overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--line) 65%, transparent);
 }
 
 .rail-avatar-img {
@@ -2641,7 +3057,7 @@ onBeforeUnmount(() => {
 .rail-char {
   font-family: var(--font-serif);
   font-size: 16px;
-  color: rgba(58, 58, 58, 0.8);
+  color: color-mix(in srgb, var(--ink) 80%, transparent);
 }
 
 .rail-info {
@@ -2649,14 +3065,30 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 
+.rail-name-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
 .rail-name {
+  min-width: 0;
+  flex: 1;
   font-family: var(--font-serif);
   font-size: 14px;
-  letter-spacing: 1px;
+  letter-spacing: 0.6px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  margin-bottom: 4px;
+}
+
+.rail-name-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .rail-skin {
@@ -2670,8 +3102,226 @@ onBeforeUnmount(() => {
 
 .rail-meta {
   display: flex;
+  align-items: center;
   gap: 4px;
   flex-wrap: wrap;
+}
+
+.rail-skin-count {
+  margin-left: auto;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.rail-date {
+  margin-left: auto;
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.8;
+  font-variant-numeric: tabular-nums;
+}
+
+.rail-expand-arrow {
+  width: 18px;
+  height: 18px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--muted);
+  transition: transform 0.25s ease, color 0.2s ease;
+}
+
+.rail-expand-arrow.open {
+  transform: rotate(180deg);
+  color: var(--blue);
+}
+
+.rail-dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-clip: padding-box;
+  border: 1px solid color-mix(in srgb, var(--blue) 40%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 14%, transparent), color-mix(in srgb, var(--green) 14%, transparent));
+  color: var(--blue);
+  font-size: 10.5px;
+  line-height: 1;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.rail-dl-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 88%, transparent), color-mix(in srgb, var(--green) 78%, transparent));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--blue) 28%, transparent);
+}
+
+.rail-dl-btn:disabled,
+.rail-dl-btn.busy {
+  opacity: 0.72;
+  cursor: wait;
+}
+
+.rail-dl-done {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--green) 14%, transparent);
+  color: var(--green);
+  font-size: 10.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.rail-dl-na {
+  font-size: 10px;
+  color: var(--muted);
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.rail-fav-mini {
+  border: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  opacity: 0.55;
+  font-size: 13px;
+  line-height: 1;
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.rail-fav-mini:hover {
+  opacity: 1;
+  color: var(--gold);
+  transform: scale(1.12);
+}
+
+.rail-fav-mini.on {
+  opacity: 1;
+  color: var(--gold);
+}
+
+.rail-mini-spin {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1.6px solid color-mix(in srgb, var(--blue) 25%, transparent);
+  border-top-color: var(--blue);
+  animation: rail-spin 0.7s linear infinite;
+}
+
+@keyframes rail-spin {
+  to { transform: rotate(360deg); }
+}
+
+.rail-skin-drawer-wrap {
+  will-change: height, opacity;
+  contain: layout style;
+}
+
+.rail-skin-drawer {
+  margin-left: 14px;
+  padding: 6px 0 4px 10px;
+  border-left: 2px solid color-mix(in srgb, var(--blue) 26%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.rail-skin-item {
+  display: flex;
+  align-items: center;
+  padding: 6px 9px;
+  border-radius: 11px;
+  border: 1px solid color-mix(in srgb, var(--line) 48%, transparent);
+  background: color-mix(in srgb, var(--paper) 72%, transparent);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.rail-skin-item:hover {
+  border-color: color-mix(in srgb, var(--blue) 42%, transparent);
+  background: color-mix(in srgb, var(--blue) 6%, var(--paper));
+}
+
+.rail-skin-item.active {
+  border-color: color-mix(in srgb, var(--blue) 58%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--blue) 15%, transparent), color-mix(in srgb, var(--green) 11%, transparent));
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--blue) 14%, transparent);
+}
+
+.rail-skin-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.rail-skin-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.rail-skin-label {
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rail-skin-item.active .rail-skin-label {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.rail-skin-actions {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.rail-skin-tags {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 3px;
+  flex-wrap: wrap;
+}
+
+.skin-mini-pill {
+  font-size: 10px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  line-height: 1.4;
+}
+
+.skin-mini-pill.blue { color: var(--blue); background: color-mix(in srgb, var(--blue) 13%, transparent); }
+.skin-mini-pill.green { color: var(--green); background: color-mix(in srgb, var(--green) 15%, transparent); }
+.skin-mini-pill.gold { color: var(--gold); background: color-mix(in srgb, var(--gold) 16%, transparent); }
+.skin-mini-pill.dual { color: var(--rose); background: color-mix(in srgb, var(--rose) 15%, transparent); }
+
+.rail-check.inline {
+  position: static;
+  flex-shrink: 0;
 }
 
 .rail-star {
@@ -2767,15 +3417,31 @@ onBeforeUnmount(() => {
 }
 
 /* ---- L2D 互动控制面板（方案 A · 航海指挥面板） ---- */
+@keyframes bd2-panel-in {
+  from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.92); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes bd2-chip-in {
+  from { opacity: 0; transform: scale(0.82); }
+  to { transform: scale(1); }
+}
+
+@keyframes bd2-body-in {
+  from { opacity: 0; transform: translate3d(0, -4px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+
 .l2d-panel-a {
   position: absolute;
   right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 16px;
   z-index: 6;
   width: 252px;
-  max-height: calc(100% - 28px);
+  max-height: calc(100% - 32px);
   overflow-y: auto;
+  overscroll-behavior: contain;
+  transform-origin: top right;
   background: linear-gradient(165deg, rgba(24, 34, 58, 0.78), rgba(10, 14, 24, 0.66));
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 18px;
@@ -2783,25 +3449,51 @@ onBeforeUnmount(() => {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(14px);
   font-family: var(--font-sans);
-  transition: all 0.25s ease;
+  animation: bd2-panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: opacity 0.18s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.l2d-panel-a::-webkit-scrollbar {
+  width: 4px;
+}
+.l2d-panel-a::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
 }
 
 .l2d-panel-a.collapsed {
-  width: 46px;
-  padding: 10px 0;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 13px;
+  opacity: 0.72;
+  animation: bd2-chip-in 0.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.l2d-panel-a.collapsed:hover {
+  opacity: 1;
+  border-color: rgba(201, 168, 76, 0.55);
 }
 
 .l2d-panel-a-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 8px;
+  min-height: 24px;
   margin-bottom: 10px;
 }
 
 .l2d-panel-a-title {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 7px;
+  height: 24px;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   font-family: var(--font-serif);
   font-size: 13px;
   letter-spacing: 3px;
@@ -2809,6 +3501,8 @@ onBeforeUnmount(() => {
 }
 
 .l2d-panel-a-dot {
+  display: block;
+  flex-shrink: 0;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -2819,6 +3513,7 @@ onBeforeUnmount(() => {
 .l2d-panel-a-collapse {
   width: 24px;
   height: 24px;
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2830,7 +3525,7 @@ onBeforeUnmount(() => {
   line-height: 1;
   cursor: pointer;
   padding: 0;
-  transition: all 0.2s ease;
+  transition: background 0.18s ease, color 0.18s ease;
 }
 
 .l2d-panel-a-collapse:hover {
@@ -2838,9 +3533,28 @@ onBeforeUnmount(() => {
   color: #fff;
 }
 
+.l2d-panel-a.collapsed .l2d-panel-a-title {
+  display: none;
+}
+
 .l2d-panel-a.collapsed .l2d-panel-a-head {
+  width: 100%;
+  height: 100%;
   margin-bottom: 0;
   justify-content: center;
+  gap: 0;
+}
+
+.l2d-panel-a.collapsed .l2d-panel-a-collapse {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  background: transparent;
+  font-size: 17px;
+}
+
+.l2d-panel-a-body {
+  animation: bd2-body-in 0.26s cubic-bezier(0.22, 1, 0.36, 1) 0.03s backwards;
 }
 
 .l2d-panel-a.collapsed .l2d-panel-a-body {
@@ -3223,11 +3937,14 @@ onBeforeUnmount(() => {
 
 .stage-fullscreen-btn {
   position: absolute;
-  top: 14px;
+  bottom: 12px;
   right: 16px;
   z-index: 5;
   width: 34px;
   height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(10, 14, 24, 0.42);
@@ -3235,7 +3952,7 @@ onBeforeUnmount(() => {
   color: rgba(255, 255, 255, 0.9);
   font-size: 14px;
   cursor: pointer;
-  transition: all 0.3s ease-out;
+  transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .stage-fullscreen-btn:hover {
@@ -3570,9 +4287,9 @@ onBeforeUnmount(() => {
 
 .zoom-hint {
   position: absolute;
-  right: 16px;
-  bottom: 14px;
-  color: rgba(255, 255, 255, 0.55);
+  right: 60px;
+  bottom: 16px;
+  color: rgba(255, 255, 255, 0.72);
   font-size: 12px;
   background: rgba(0, 0, 0, 0.35);
   padding: 3px 10px;

@@ -137,7 +137,7 @@
   {
     "id": "101101_c",
     "char": "赛尔",
-    "costume": "Demon's Daughter (Censored)",
+    "costume": "恶魔之女（和谐版）",
     "spine": "char101101_c",
     "dating": "",
     "cutscene": "cutscene_char101101",
@@ -167,7 +167,7 @@
   {
     "id": "101102_c",
     "char": "赛尔",
-    "costume": "B-Rank Idol (Censored)",
+    "costume": "B级偶像（和谐版）",
     "spine": "char101102_c",
     "dating": "",
     "cutscene": "cutscene_char101102",
@@ -587,7 +587,7 @@
   {
     "id": "000296",
     "char": "悠丝缇亚",
-    "costume": "Hot Summer Dream",
+    "costume": "泳池派对 · 尊爵",
     "spine": "char000296",
     "dating": "illust_dating7",
     "cutscene": "cutscene_char000296",
@@ -662,7 +662,7 @@
   {
     "id": "000396",
     "char": "莎赫拉查德",
-    "costume": "Deliberate Ace",
+    "costume": "泳池派对 · 尊爵",
     "spine": "char000396",
     "dating": "illust_dating18",
     "cutscene": "cutscene_char000396",
@@ -767,7 +767,7 @@
   {
     "id": "000502_c",
     "char": "鲁",
-    "costume": "Red Riding Hood (Censored)",
+    "costume": "小红帽（和谐版）",
     "spine": "char000502_c",
     "dating": "",
     "cutscene": "cutscene_char000502",
@@ -1022,7 +1022,7 @@
   {
     "id": "001092",
     "char": "席比雅",
-    "costume": "Crimson Lotus",
+    "costume": "剑后 · 尊爵",
     "spine": "char001092",
     "dating": "",
     "cutscene": "cutscene_char001092",
@@ -1082,7 +1082,7 @@
   {
     "id": "001197",
     "char": "泰瑞丝",
-    "costume": "Milky Bikini",
+    "costume": "海滨天使 · 尊爵",
     "spine": "char001197",
     "dating": "illust_dating9",
     "cutscene": "cutscene_char001197",
@@ -1307,7 +1307,7 @@
   {
     "id": "003392",
     "char": "内布利斯",
-    "costume": "Lucky Bikini",
+    "costume": "松散的救生员 · 尊爵",
     "spine": "char003392",
     "dating": "",
     "cutscene": "cutscene_char003392",
@@ -1487,7 +1487,7 @@
   {
     "id": "003793",
     "char": "布莱德",
-    "costume": "Tender Dream",
+    "costume": "小公主 · 尊爵",
     "spine": "char003793",
     "dating": "",
     "cutscene": "cutscene_char003793",
@@ -1547,7 +1547,7 @@
   {
     "id": "003892",
     "char": "黎维塔",
-    "costume": "Hedonist",
+    "costume": "温泉管理员 · 尊爵",
     "spine": "char003892",
     "dating": "illust_dating14",
     "cutscene": "cutscene_char003892",
@@ -1622,7 +1622,7 @@
   {
     "id": "004091",
     "char": "达丽安",
-    "costume": "Herald of Enlightenment",
+    "costume": "启示之梦 · 尊爵",
     "spine": "char004091",
     "dating": "",
     "cutscene": "cutscene_char004091",
@@ -1667,7 +1667,7 @@
   {
     "id": "004192",
     "char": "提尔",
-    "costume": "Clumsy Wuff",
+    "costume": "澄心无邪兔女郎 · 尊爵",
     "spine": "char004192",
     "dating": "",
     "cutscene": "cutscene_char004192",
@@ -1967,7 +1967,7 @@
   {
     "id": "021291",
     "char": "出云天花",
-    "costume": "Special Date",
+    "costume": "天御鸟命 · 尊爵",
     "spine": "char021291",
     "dating": "",
     "cutscene": "cutscene_char021291",
@@ -1997,7 +1997,7 @@
   {
     "id": "021391",
     "char": "山城恋",
-    "costume": "Role Reversal",
+    "costume": "无限宇宙之全一 · 尊爵",
     "spine": "char021391",
     "dating": "",
     "cutscene": "cutscene_char021391",
@@ -2267,7 +2267,7 @@
   {
     "id": "061092",
     "char": "海伦娜",
-    "costume": "Rising Star",
+    "costume": "B级偶像 · 尊爵",
     "spine": "char061092",
     "dating": "",
     "cutscene": "cutscene_char061092",
@@ -2372,7 +2372,7 @@
   {
     "id": "061392",
     "char": "达非",
-    "costume": "Butterfly Dream",
+    "costume": "明月 · 尊爵",
     "spine": "char061392",
     "dating": "",
     "cutscene": "cutscene_char061392",
@@ -2417,7 +2417,7 @@
   {
     "id": "061492",
     "char": "杰尼斯",
-    "costume": "Stranger Bunny",
+    "costume": "罗宾汉 · 尊爵",
     "spine": "char061492",
     "dating": "illust_dating12",
     "cutscene": "cutscene_char061492",
@@ -2537,7 +2537,7 @@
   {
     "id": "065193",
     "char": "尤里",
-    "costume": "Forever Mascot",
+    "costume": "回归偶像 · 尊爵",
     "spine": "char065193",
     "dating": "illust_dating21",
     "cutscene": "cutscene_char065193",
@@ -2642,7 +2642,7 @@
   {
     "id": "066802_c",
     "char": "芮彼泰雅",
-    "costume": "Pure White Blessing (Censored)",
+    "costume": "纯白祝福（和谐版）",
     "spine": "char066802_c",
     "dating": "",
     "cutscene": "cutscene_char066802",
@@ -2942,7 +2942,7 @@
   {
     "id": "067491",
     "char": "米卡艾拉",
-    "costume": "True Liberation",
+    "costume": "海滨正义 · 尊爵",
     "spine": "char067491",
     "dating": "",
     "cutscene": "cutscene_char067491",

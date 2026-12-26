@@ -465,10 +465,14 @@ def apply_cn_names(entries: list[dict], cn_by_id: dict) -> tuple[int, int]:
             e["char_en"] = e["char"]
         if not e.get("costume_en"):
             e["costume_en"] = e["costume"]
-        rec = cn_by_id.get(e["id"]) or {}
+        rec = cn_by_id.get(e["id"])
+        if not rec and e["id"].endswith("_c"):
+            rec = cn_by_id.get(e["id"][:-2])
+        rec = rec or {}
         rec_char = (rec.get("char_cn") or "").strip()
         rec_cost = (rec.get("name_cn") or "").strip()
-        is_honor = rec.get("kind") == "honor"
+        if rec_cost and e["id"].endswith("_c") and "和谐" not in rec_cost:
+            rec_cost = f"{rec_cost}（和谐版）"
 
         # 角色名：只更新占位符或非中文名
         if _is_placeholder_char(e["char"]) or not _has_cjk(e["char"]):
@@ -481,9 +485,10 @@ def apply_cn_names(entries: list[dict], cn_by_id: dict) -> tuple[int, int]:
                 e["char"] = cand_char
                 char_n += 1
 
-        # 服装名：占位符无条件更新；非中文名仅由 normal 记录更新（honor 不盖英文原副标题）
+        # 服装名：占位符或无中文名时用中文名（含 GameKee 的 `原皮 · 尊爵`，保留 costume_en）；
+        # 已有中文名的条目不会被覆盖。
         if rec_cost and rec_cost != e["costume"]:
-            if _is_placeholder_costume(e["costume"]) or (not is_honor and not _has_cjk(e["costume"])):
+            if _is_placeholder_costume(e["costume"]) or not _has_cjk(e["costume"]):
                 e["costume"] = rec_cost
                 skin_n += 1
 

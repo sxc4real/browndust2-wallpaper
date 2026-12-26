@@ -452,8 +452,43 @@ def run_tool(name: str, args: list[str] | None = None, timeout: int = 600) -> tu
 
 
 def finish_metadata_update() -> None:
-    """同步完成后重建本地索引并刷新内存元数据/资源库。"""
+    """同步完成后重建本地索引、更新排序表并刷新内存元数据/资源库。"""
     _sync_skins_and_index()
+    try:
+        run_tool("build_release_order", timeout=60)
+    except Exception:  # noqa: BLE001
+        pass
+
+
+def get_metadata_status() -> dict:
+    """图鉴与数据更新面板汇总状态（供设置页首屏回显）。"""
+    md = ROOT / "resources" / "metadata"
+    ro = {}
+    gk = {}
+    ro_path = md / "release_order.json"
+    gk_path = md / "gamekee_names.json"
+    if ro_path.is_file():
+        try:
+            ro = json.loads(ro_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            ro = {}
+    if gk_path.is_file():
+        try:
+            gk = json.loads(gk_path.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            gk = {}
+    return {
+        "ok": True,
+        "ships_total": len(metadata.ships()),
+        "skins_total": len(metadata.skins()),
+        "downloaded_total": len(downloaded_with_painting()),
+        "order_covered": ro.get("skins_covered", 0),
+        "snapshots_count": ro.get("snapshots_count", 0),
+        "latest_version": ro.get("latest_version", ""),
+        "order_updated_at": ro.get("updated_at", ""),
+        "gamekee_updated_at": gk.get("updated_at") or gk.get("fetched_at") or "",
+        "recent_added": ro.get("recent_added", []),
+    }
 
 
 def run_metadata_update() -> dict:
@@ -1144,6 +1179,8 @@ class Handler(BaseHTTPRequestHandler):
             if self.path.startswith("/api/health"):            self._send(200, {"ok": True, "plugins": registry.summary()})
             elif self.path.startswith("/api/library/downloaded"):
                 self._send(200, {"ok": True, "skins": downloaded_with_painting()})
+            elif self.path.startswith("/api/metadata/status"):
+                self._send(200, get_metadata_status())
             elif self.path.startswith("/api/voice/status"):
                 self._send(200, voice_status(self._query("painting", "")))
             elif self.path.startswith("/api/backgrounds"):

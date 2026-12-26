@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    太阳朋克主题（Solarpunk）— body.theme-solarpunk 覆盖层
    乐观生态未来 · 温暖浅色 #f0fdf4 / #fef3c7 ·
    叶绿 / 金黄 / 天蓝 · 有机大圆角 rounded-2xl/3xl ·
@@ -637,13 +637,15 @@ body.theme-solarpunk .n-button[disabled] {
   color: #6b7280 !important;
   box-shadow: none !important;
 }
-body.theme-solarpunk .n-button--secondary-type {
+body.theme-solarpunk .n-button--secondary,
+.n-button--secondary-type {
   background-image: linear-gradient(180deg, #ffffff, rgba(240, 253, 244, 0.9)) !important;
   border: 1.5px solid rgba(34, 197, 94, 0.4) !important;
   color: #15803d !important;
   box-shadow: 0 4px 16px rgba(74, 222, 128, 0.18) !important;
 }
-body.theme-solarpunk .n-button--secondary-type:hover {
+body.theme-solarpunk .n-button--secondary:hover,
+.n-button--secondary-type:hover {
   border-color: rgba(34, 197, 94, 0.7) !important;
   color: #14532d !important;
   box-shadow: 0 10px 30px rgba(74, 222, 128, 0.28) !important;

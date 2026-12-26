@@ -561,7 +561,7 @@
  },
  {
   "ship": "悠丝缇亚",
-  "name": "Hot Summer Dream",
+  "name": "泳池派对 · 尊爵",
   "painting": "char000296",
   "bundle": "char000296",
   "type": "spine",
@@ -569,7 +569,7 @@
  },
  {
   "ship": "悠丝缇亚",
-  "name": "Hot Summer Dream · 约会",
+  "name": "泳池派对 · 尊爵 · 约会",
   "painting": "illust_dating7",
   "bundle": "illust_dating7",
   "type": "spine",
@@ -577,7 +577,7 @@
  },
  {
   "ship": "悠丝缇亚",
-  "name": "Hot Summer Dream · Ultimate",
+  "name": "泳池派对 · 尊爵 · Ultimate",
   "painting": "cutscene_char000296",
   "bundle": "cutscene_char000296",
   "type": "spine",
@@ -665,7 +665,7 @@
  },
  {
   "ship": "莎赫拉查德",
-  "name": "Deliberate Ace",
+  "name": "泳池派对 · 尊爵",
   "painting": "char000396",
   "bundle": "char000396",
   "type": "spine",
@@ -673,7 +673,7 @@
  },
  {
   "ship": "莎赫拉查德",
-  "name": "Deliberate Ace · 约会",
+  "name": "泳池派对 · 尊爵 · 约会",
   "painting": "illust_dating18",
   "bundle": "illust_dating18",
   "type": "spine",
@@ -681,7 +681,7 @@
  },
  {
   "ship": "莎赫拉查德",
-  "name": "Deliberate Ace · Ultimate",
+  "name": "泳池派对 · 尊爵 · Ultimate",
   "painting": "cutscene_char000396",
   "bundle": "cutscene_char000396",
   "type": "spine",
@@ -1105,7 +1105,7 @@
  },
  {
   "ship": "席比雅",
-  "name": "Crimson Lotus",
+  "name": "剑后 · 尊爵",
   "painting": "char001092",
   "bundle": "char001092",
   "type": "spine",
@@ -1113,7 +1113,7 @@
  },
  {
   "ship": "席比雅",
-  "name": "Crimson Lotus · Ultimate",
+  "name": "剑后 · 尊爵 · Ultimate",
   "painting": "cutscene_char001092",
   "bundle": "cutscene_char001092",
   "type": "spine",
@@ -1121,7 +1121,7 @@
  },
  {
   "ship": "席比雅",
-  "name": "Crimson Lotus · 立绘",
+  "name": "剑后 · 尊爵 · 立绘",
   "painting": "illust_char001092_221",
   "bundle": "illust_char001092_221",
   "type": "static",
@@ -1193,7 +1193,7 @@
  },
  {
   "ship": "泰瑞丝",
-  "name": "Milky Bikini",
+  "name": "海滨天使 · 尊爵",
   "painting": "char001197",
   "bundle": "char001197",
   "type": "spine",
@@ -1201,7 +1201,7 @@
  },
  {
   "ship": "泰瑞丝",
-  "name": "Milky Bikini · 约会",
+  "name": "海滨天使 · 尊爵 · 约会",
   "painting": "illust_dating9",
   "bundle": "illust_dating9",
   "type": "spine",
@@ -1209,7 +1209,7 @@
  },
  {
   "ship": "泰瑞丝",
-  "name": "Milky Bikini · Ultimate",
+  "name": "海滨天使 · 尊爵 · Ultimate",
   "painting": "cutscene_char001197",
   "bundle": "cutscene_char001197",
   "type": "spine",
@@ -1473,7 +1473,7 @@
  },
  {
   "ship": "内布利斯",
-  "name": "Lucky Bikini",
+  "name": "松散的救生员 · 尊爵",
   "painting": "char003392",
   "bundle": "char003392",
   "type": "spine",
@@ -1481,7 +1481,7 @@
  },
  {
   "ship": "内布利斯",
-  "name": "Lucky Bikini · Ultimate",
+  "name": "松散的救生员 · 尊爵 · Ultimate",
   "painting": "cutscene_char003392",
   "bundle": "cutscene_char003392",
   "type": "spine",
@@ -1697,7 +1697,7 @@
  },
  {
   "ship": "布莱德",
-  "name": "Tender Dream",
+  "name": "小公主 · 尊爵",
   "painting": "char003793",
   "bundle": "char003793",
   "type": "spine",
@@ -1705,7 +1705,7 @@
  },
  {
   "ship": "布莱德",
-  "name": "Tender Dream · Ultimate",
+  "name": "小公主 · 尊爵 · Ultimate",
   "painting": "cutscene_char003793",
   "bundle": "cutscene_char003793",
   "type": "spine",
@@ -1761,7 +1761,7 @@
  },
  {
   "ship": "黎维塔",
-  "name": "Hedonist",
+  "name": "温泉管理员 · 尊爵",
   "painting": "char003892",
   "bundle": "char003892",
   "type": "spine",
@@ -1769,7 +1769,7 @@
  },
  {
   "ship": "黎维塔",
-  "name": "Hedonist · 约会",
+  "name": "温泉管理员 · 尊爵 · 约会",
   "painting": "illust_dating14",
   "bundle": "illust_dating14",
   "type": "spine",
@@ -1777,7 +1777,7 @@
  },
  {
   "ship": "黎维塔",
-  "name": "Hedonist · Ultimate",
+  "name": "温泉管理员 · 尊爵 · Ultimate",
   "painting": "cutscene_char003892",
   "bundle": "cutscene_char003892",
   "type": "spine",
@@ -1785,7 +1785,7 @@
  },
  {
   "ship": "黎维塔",
-  "name": "Hedonist · 立绘",
+  "name": "温泉管理员 · 尊爵 · 立绘",
   "painting": "illust_char003892_190",
   "bundle": "illust_char003892_190",
   "type": "static",
@@ -1857,7 +1857,7 @@
  },
  {
   "ship": "达丽安",
-  "name": "Herald of Enlightenment",
+  "name": "启示之梦 · 尊爵",
   "painting": "char004091",
   "bundle": "char004091",
   "type": "spine",
@@ -1865,7 +1865,7 @@
  },
  {
   "ship": "达丽安",
-  "name": "Herald of Enlightenment · Ultimate",
+  "name": "启示之梦 · 尊爵 · Ultimate",
   "painting": "cutscene_char004091",
   "bundle": "cutscene_char004091",
   "type": "spine",
@@ -1913,7 +1913,7 @@
  },
  {
   "ship": "提尔",
-  "name": "Clumsy Wuff",
+  "name": "澄心无邪兔女郎 · 尊爵",
   "painting": "char004192",
   "bundle": "char004192",
   "type": "spine",
@@ -1921,7 +1921,7 @@
  },
  {
   "ship": "提尔",
-  "name": "Clumsy Wuff · Ultimate",
+  "name": "澄心无邪兔女郎 · 尊爵 · Ultimate",
   "painting": "cutscene_char004192",
   "bundle": "cutscene_char004192",
   "type": "spine",
@@ -1929,7 +1929,7 @@
  },
  {
   "ship": "提尔",
-  "name": "Clumsy Wuff · 立绘",
+  "name": "澄心无邪兔女郎 · 尊爵 · 立绘",
   "painting": "illust_char004192_227",
   "bundle": "illust_char004192_227",
   "type": "static",
@@ -2265,7 +2265,7 @@
  },
  {
   "ship": "出云天花",
-  "name": "Special Date",
+  "name": "天御鸟命 · 尊爵",
   "painting": "char021291",
   "bundle": "char021291",
   "type": "spine",
@@ -2273,7 +2273,7 @@
  },
  {
   "ship": "出云天花",
-  "name": "Special Date · Ultimate",
+  "name": "天御鸟命 · 尊爵 · Ultimate",
   "painting": "cutscene_char021291",
   "bundle": "cutscene_char021291",
   "type": "spine",
@@ -2297,7 +2297,7 @@
  },
  {
   "ship": "山城恋",
-  "name": "Role Reversal",
+  "name": "无限宇宙之全一 · 尊爵",
   "painting": "char021391",
   "bundle": "char021391",
   "type": "spine",
@@ -2305,7 +2305,7 @@
  },
  {
   "ship": "山城恋",
-  "name": "Role Reversal · Ultimate",
+  "name": "无限宇宙之全一 · 尊爵 · Ultimate",
   "painting": "cutscene_char021391",
   "bundle": "cutscene_char021391",
   "type": "spine",
@@ -2313,7 +2313,7 @@
  },
  {
   "ship": "山城恋",
-  "name": "Role Reversal · 立绘",
+  "name": "无限宇宙之全一 · 尊爵 · 立绘",
   "painting": "illust_char021391_219",
   "bundle": "illust_char021391_219",
   "type": "static",
@@ -2681,7 +2681,7 @@
  },
  {
   "ship": "海伦娜",
-  "name": "Rising Star",
+  "name": "B级偶像 · 尊爵",
   "painting": "char061092",
   "bundle": "char061092",
   "type": "spine",
@@ -2689,7 +2689,7 @@
  },
  {
   "ship": "海伦娜",
-  "name": "Rising Star · Ultimate",
+  "name": "B级偶像 · 尊爵 · Ultimate",
   "painting": "cutscene_char061092",
   "bundle": "cutscene_char061092",
   "type": "spine",
@@ -2697,7 +2697,7 @@
  },
  {
   "ship": "海伦娜",
-  "name": "Rising Star · 立绘",
+  "name": "B级偶像 · 尊爵 · 立绘",
   "painting": "illust_char061092_203",
   "bundle": "illust_char061092_203",
   "type": "static",
@@ -2833,7 +2833,7 @@
  },
  {
   "ship": "达非",
-  "name": "Butterfly Dream",
+  "name": "明月 · 尊爵",
   "painting": "char061392",
   "bundle": "char061392",
   "type": "spine",
@@ -2841,7 +2841,7 @@
  },
  {
   "ship": "达非",
-  "name": "Butterfly Dream · Ultimate",
+  "name": "明月 · 尊爵 · Ultimate",
   "painting": "cutscene_char061392",
   "bundle": "cutscene_char061392",
   "type": "spine",
@@ -2849,7 +2849,7 @@
  },
  {
   "ship": "达非",
-  "name": "Butterfly Dream · 立绘",
+  "name": "明月 · 尊爵 · 立绘",
   "painting": "illust_char061392_220",
   "bundle": "illust_char061392_220",
   "type": "static",
@@ -2897,7 +2897,7 @@
  },
  {
   "ship": "杰尼斯",
-  "name": "Stranger Bunny",
+  "name": "罗宾汉 · 尊爵",
   "painting": "char061492",
   "bundle": "char061492",
   "type": "spine",
@@ -2905,7 +2905,7 @@
  },
  {
   "ship": "杰尼斯",
-  "name": "Stranger Bunny · 约会",
+  "name": "罗宾汉 · 尊爵 · 约会",
   "painting": "illust_dating12",
   "bundle": "illust_dating12",
   "type": "spine",
@@ -2913,7 +2913,7 @@
  },
  {
   "ship": "杰尼斯",
-  "name": "Stranger Bunny · Ultimate",
+  "name": "罗宾汉 · 尊爵 · Ultimate",
   "painting": "cutscene_char061492",
   "bundle": "cutscene_char061492",
   "type": "spine",
@@ -3009,7 +3009,7 @@
  },
  {
   "ship": "尤里",
-  "name": "Forever Mascot",
+  "name": "回归偶像 · 尊爵",
   "painting": "char065193",
   "bundle": "char065193",
   "type": "spine",
@@ -3017,7 +3017,7 @@
  },
  {
   "ship": "尤里",
-  "name": "Forever Mascot · 约会",
+  "name": "回归偶像 · 尊爵 · 约会",
   "painting": "illust_dating21",
   "bundle": "illust_dating21",
   "type": "spine",
@@ -3025,7 +3025,7 @@
  },
  {
   "ship": "尤里",
-  "name": "Forever Mascot · Ultimate",
+  "name": "回归偶像 · 尊爵 · Ultimate",
   "painting": "cutscene_char065193",
   "bundle": "cutscene_char065193",
   "type": "spine",
@@ -3033,7 +3033,7 @@
  },
  {
   "ship": "尤里",
-  "name": "Forever Mascot · 立绘",
+  "name": "回归偶像 · 尊爵 · 立绘",
   "painting": "illust_char065193_224",
   "bundle": "illust_char065193_224",
   "type": "static",
@@ -3505,7 +3505,7 @@
  },
  {
   "ship": "米卡艾拉",
-  "name": "True Liberation",
+  "name": "海滨正义 · 尊爵",
   "painting": "char067491",
   "bundle": "char067491",
   "type": "spine",
@@ -3513,7 +3513,7 @@
  },
  {
   "ship": "米卡艾拉",
-  "name": "True Liberation · Ultimate",
+  "name": "海滨正义 · 尊爵 · Ultimate",
   "painting": "cutscene_char067491",
   "bundle": "cutscene_char067491",
   "type": "spine",

@@ -630,17 +630,17 @@
    "p": "yongchipaidui ",
    "i": "y"
   },
-  "Hot Summer Dream": {
-   "p": "hotsummerdream",
-   "i": "h"
+  "泳池派对 · 尊爵": {
+   "p": "yongchipaidui ",
+   "i": "y"
   },
-  "Hot Summer Dream · 约会": {
-   "p": "hotsummerdream",
-   "i": "h"
+  "泳池派对 · 尊爵 · 约会": {
+   "p": "yongchipaidui ",
+   "i": "y"
   },
-  "Hot Summer Dream · Ultimate": {
-   "p": "hotsummerdream",
-   "i": "h"
+  "泳池派对 · 尊爵 · Ultimate": {
+   "p": "yongchipaidui ",
+   "i": "y"
   },
   "苍蓝魔女": {
    "p": "canglanmonv",
@@ -672,18 +672,6 @@
   },
   "代号S · 立绘": {
    "p": "daihaos ",
-   "i": "d"
-  },
-  "Deliberate Ace": {
-   "p": "deliberateace",
-   "i": "d"
-  },
-  "Deliberate Ace · 约会": {
-   "p": "deliberateace",
-   "i": "d"
-  },
-  "Deliberate Ace · Ultimate": {
-   "p": "deliberateace",
    "i": "d"
   },
   "迷雾神射手": {
@@ -890,17 +878,17 @@
    "p": "bijinitegong ",
    "i": "b"
   },
-  "Crimson Lotus": {
-   "p": "crimsonlotus",
-   "i": "c"
+  "剑后 · 尊爵": {
+   "p": "jianhou ",
+   "i": "j"
   },
-  "Crimson Lotus · Ultimate": {
-   "p": "crimsonlotus",
-   "i": "c"
+  "剑后 · 尊爵 · Ultimate": {
+   "p": "jianhou ",
+   "i": "j"
   },
-  "Crimson Lotus · 立绘": {
-   "p": "crimsonlotus",
-   "i": "c"
+  "剑后 · 尊爵 · 立绘": {
+   "p": "jianhou ",
+   "i": "j"
   },
   "毁灭天使": {
    "p": "huimietianshi",
@@ -934,17 +922,17 @@
    "p": "haibintianshi ",
    "i": "h"
   },
-  "Milky Bikini": {
-   "p": "milkybikini",
-   "i": "m"
+  "海滨天使 · 尊爵": {
+   "p": "haibintianshi ",
+   "i": "h"
   },
-  "Milky Bikini · 约会": {
-   "p": "milkybikini",
-   "i": "m"
+  "海滨天使 · 尊爵 · 约会": {
+   "p": "haibintianshi ",
+   "i": "h"
   },
-  "Milky Bikini · Ultimate": {
-   "p": "milkybikini",
-   "i": "m"
+  "海滨天使 · 尊爵 · Ultimate": {
+   "p": "haibintianshi ",
+   "i": "h"
   },
   "罗戴夫之星": {
    "p": "luodaifuzhixing",
@@ -1066,13 +1054,13 @@
    "p": "xinjinyuangong ",
    "i": "x"
   },
-  "Lucky Bikini": {
-   "p": "luckybikini",
-   "i": "l"
+  "松散的救生员 · 尊爵": {
+   "p": "songsandejiushengyuan ",
+   "i": "s"
   },
-  "Lucky Bikini · Ultimate": {
-   "p": "luckybikini",
-   "i": "l"
+  "松散的救生员 · 尊爵 · Ultimate": {
+   "p": "songsandejiushengyuan ",
+   "i": "s"
   },
   "白日梦兔女郎": {
    "p": "bairimengtunvlang",
@@ -1154,13 +1142,13 @@
    "p": "xiaogongzhu ",
    "i": "x"
   },
-  "Tender Dream": {
-   "p": "tenderdream",
-   "i": "t"
+  "小公主 · 尊爵": {
+   "p": "xiaogongzhu ",
+   "i": "x"
   },
-  "Tender Dream · Ultimate": {
-   "p": "tenderdream",
-   "i": "t"
+  "小公主 · 尊爵 · Ultimate": {
+   "p": "xiaogongzhu ",
+   "i": "x"
   },
   "暗黑圣女": {
    "p": "anheishengnv",
@@ -1186,21 +1174,21 @@
    "p": "qijimeigui ",
    "i": "q"
   },
-  "Hedonist": {
-   "p": "hedonist",
-   "i": "h"
+  "温泉管理员 · 尊爵": {
+   "p": "wenquanguanliyuan ",
+   "i": "w"
   },
-  "Hedonist · 约会": {
-   "p": "hedonist",
-   "i": "h"
+  "温泉管理员 · 尊爵 · 约会": {
+   "p": "wenquanguanliyuan ",
+   "i": "w"
   },
-  "Hedonist · Ultimate": {
-   "p": "hedonist",
-   "i": "h"
+  "温泉管理员 · 尊爵 · Ultimate": {
+   "p": "wenquanguanliyuan ",
+   "i": "w"
   },
-  "Hedonist · 立绘": {
-   "p": "hedonist",
-   "i": "h"
+  "温泉管理员 · 尊爵 · 立绘": {
+   "p": "wenquanguanliyuan ",
+   "i": "w"
   },
   "潜藏的梦": {
    "p": "qiancangdemeng",
@@ -1234,13 +1222,13 @@
    "p": "bantangyuyuntunvlang ",
    "i": "b"
   },
-  "Herald of Enlightenment": {
-   "p": "heraldofenlightenment",
-   "i": "h"
+  "启示之梦 · 尊爵": {
+   "p": "qishizhimeng ",
+   "i": "q"
   },
-  "Herald of Enlightenment · Ultimate": {
-   "p": "heraldofenlightenment",
-   "i": "h"
+  "启示之梦 · 尊爵 · Ultimate": {
+   "p": "qishizhimeng ",
+   "i": "q"
   },
   "星光守护者": {
    "p": "xingguangshouhuzhe",
@@ -1262,16 +1250,16 @@
    "p": "chengxinwuxietunvlang ",
    "i": "c"
   },
-  "Clumsy Wuff": {
-   "p": "clumsywuff",
+  "澄心无邪兔女郎 · 尊爵": {
+   "p": "chengxinwuxietunvlang ",
    "i": "c"
   },
-  "Clumsy Wuff · Ultimate": {
-   "p": "clumsywuff",
+  "澄心无邪兔女郎 · 尊爵 · Ultimate": {
+   "p": "chengxinwuxietunvlang ",
    "i": "c"
   },
-  "Clumsy Wuff · 立绘": {
-   "p": "clumsywuff",
+  "澄心无邪兔女郎 · 尊爵 · 立绘": {
+   "p": "chengxinwuxietunvlang ",
    "i": "c"
   },
   "惊悚之梦": {
@@ -1438,13 +1426,13 @@
    "p": "tianyuniaoming ",
    "i": "t"
   },
-  "Special Date": {
-   "p": "specialdate",
-   "i": "s"
+  "天御鸟命 · 尊爵": {
+   "p": "tianyuniaoming ",
+   "i": "t"
   },
-  "Special Date · Ultimate": {
-   "p": "specialdate",
-   "i": "s"
+  "天御鸟命 · 尊爵 · Ultimate": {
+   "p": "tianyuniaoming ",
+   "i": "t"
   },
   "无限宇宙之全一": {
    "p": "wuxianyuzhouzhiquanyi",
@@ -1454,17 +1442,17 @@
    "p": "wuxianyuzhouzhiquanyi ",
    "i": "w"
   },
-  "Role Reversal": {
-   "p": "rolereversal",
-   "i": "r"
+  "无限宇宙之全一 · 尊爵": {
+   "p": "wuxianyuzhouzhiquanyi ",
+   "i": "w"
   },
-  "Role Reversal · Ultimate": {
-   "p": "rolereversal",
-   "i": "r"
+  "无限宇宙之全一 · 尊爵 · Ultimate": {
+   "p": "wuxianyuzhouzhiquanyi ",
+   "i": "w"
   },
-  "Role Reversal · 立绘": {
-   "p": "rolereversal",
-   "i": "r"
+  "无限宇宙之全一 · 尊爵 · 立绘": {
+   "p": "wuxianyuzhouzhiquanyi ",
+   "i": "w"
   },
   "毁灭之星": {
    "p": "huimiezhixing",
@@ -1634,17 +1622,17 @@
    "p": "kezhanqinghui ",
    "i": "k"
   },
-  "Rising Star": {
-   "p": "risingstar",
-   "i": "r"
+  "B级偶像 · 尊爵": {
+   "p": "bjiouxiang ",
+   "i": "b"
   },
-  "Rising Star · Ultimate": {
-   "p": "risingstar",
-   "i": "r"
+  "B级偶像 · 尊爵 · Ultimate": {
+   "p": "bjiouxiang ",
+   "i": "b"
   },
-  "Rising Star · 立绘": {
-   "p": "risingstar",
-   "i": "r"
+  "B级偶像 · 尊爵 · 立绘": {
+   "p": "bjiouxiang ",
+   "i": "b"
   },
   "穿透魔弓": {
    "p": "chuantoumogong",
@@ -1698,17 +1686,17 @@
    "p": "jizhilianren ",
    "i": "j"
   },
-  "Butterfly Dream": {
-   "p": "butterflydream",
-   "i": "b"
+  "明月 · 尊爵": {
+   "p": "mingyue ",
+   "i": "m"
   },
-  "Butterfly Dream · Ultimate": {
-   "p": "butterflydream",
-   "i": "b"
+  "明月 · 尊爵 · Ultimate": {
+   "p": "mingyue ",
+   "i": "m"
   },
-  "Butterfly Dream · 立绘": {
-   "p": "butterflydream",
-   "i": "b"
+  "明月 · 尊爵 · 立绘": {
+   "p": "mingyue ",
+   "i": "m"
   },
   "罗宾汉": {
    "p": "luobinhan",
@@ -1730,17 +1718,17 @@
    "p": "shuishangshouhuzhe ",
    "i": "s"
   },
-  "Stranger Bunny": {
-   "p": "strangerbunny",
-   "i": "s"
+  "罗宾汉 · 尊爵": {
+   "p": "luobinhan ",
+   "i": "l"
   },
-  "Stranger Bunny · 约会": {
-   "p": "strangerbunny",
-   "i": "s"
+  "罗宾汉 · 尊爵 · 约会": {
+   "p": "luobinhan ",
+   "i": "l"
   },
-  "Stranger Bunny · Ultimate": {
-   "p": "strangerbunny",
-   "i": "s"
+  "罗宾汉 · 尊爵 · Ultimate": {
+   "p": "luobinhan ",
+   "i": "l"
   },
   "忠直管家": {
    "p": "zhongzhiguanjia",
@@ -1786,21 +1774,21 @@
    "p": "huiguiouxiang ",
    "i": "h"
   },
-  "Forever Mascot": {
-   "p": "forevermascot",
-   "i": "f"
+  "回归偶像 · 尊爵": {
+   "p": "huiguiouxiang ",
+   "i": "h"
   },
-  "Forever Mascot · 约会": {
-   "p": "forevermascot",
-   "i": "f"
+  "回归偶像 · 尊爵 · 约会": {
+   "p": "huiguiouxiang ",
+   "i": "h"
   },
-  "Forever Mascot · Ultimate": {
-   "p": "forevermascot",
-   "i": "f"
+  "回归偶像 · 尊爵 · Ultimate": {
+   "p": "huiguiouxiang ",
+   "i": "h"
   },
-  "Forever Mascot · 立绘": {
-   "p": "forevermascot",
-   "i": "f"
+  "回归偶像 · 尊爵 · 立绘": {
+   "p": "huiguiouxiang ",
+   "i": "h"
   },
   "无名道士": {
    "p": "wumingdaoshi",
@@ -2010,13 +1998,13 @@
    "p": "shenshengzhe ",
    "i": "s"
   },
-  "True Liberation": {
-   "p": "trueliberation",
-   "i": "t"
+  "海滨正义 · 尊爵": {
+   "p": "haibinzhengyi ",
+   "i": "h"
   },
-  "True Liberation · Ultimate": {
-   "p": "trueliberation",
-   "i": "t"
+  "海滨正义 · 尊爵 · Ultimate": {
+   "p": "haibinzhengyi ",
+   "i": "h"
   },
   "印鉴掠夺者": {
    "p": "yinjianlveduozhe",

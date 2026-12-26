@@ -49,45 +49,84 @@
   #canvas { display: block; width: 100vw; height: 100vh; background: transparent; position: relative; z-index: 1; opacity: 0; transition: opacity .8s; }
   #canvas.ready { opacity: 1; }
   #bd2-hit-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 6; pointer-events: none; }
+  @keyframes bd2DockIn {
+    from { opacity: 0; transform: translate3d(0, -6px, 0) scale(0.92); }
+    to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+  }
+  @keyframes bd2ChipIn {
+    from { opacity: 0; transform: scale(0.82); }
+    to { transform: scale(1); }
+  }
   #bd2-dock-edge { display: none; }
   #bd2-dock-handle {
-    position: fixed; top: 18px; right: 0; z-index: 19;
-    width: 12px; height: 38px; padding: 0; margin: 0;
-    border-radius: 7px 0 0 7px;
-    border: 1px solid rgba(255, 255, 255, 0.08); border-right: none;
-    background: rgba(16, 12, 22, 0.26); color: rgba(240, 226, 236, 0.55);
-    font: 11px/1 -apple-system, "Microsoft YaHei", sans-serif; cursor: pointer;
+    position: fixed; top: 16px; right: 16px; z-index: 20;
+    width: 40px; height: 40px; padding: 0; margin: 0;
+    border-radius: 13px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: linear-gradient(165deg, rgba(24, 34, 58, 0.78), rgba(10, 14, 24, 0.68));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    color: rgba(240, 235, 227, 0.92);
+    cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     opacity: 0; pointer-events: none;
-    transition: opacity .18s ease, width .18s ease, background .18s ease, border-color .18s ease;
+    transition: opacity .18s ease, border-color .18s ease, box-shadow .18s ease;
   }
-  #bd2-dock-handle.visible { opacity: 0.18; pointer-events: auto; }
+  #bd2-dock-handle svg { width: 18px; height: 18px; display: block; }
+  #bd2-dock-handle.visible {
+    opacity: 0.62; pointer-events: auto;
+    animation: bd2ChipIn .2s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
   #bd2-dock-handle.visible:hover {
-    opacity: 0.90; width: 22px; background: rgba(20, 15, 30, 0.86);
-    border-color: rgba(244, 184, 202, 0.35); color: #ffeef4;
+    opacity: 1;
+    border-color: rgba(201, 168, 76, 0.55);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    color: #fff;
   }
   #bd2-dock {
-    position: fixed; top: 14px; right: 14px; transform: translateX(12px);
-    min-width: 196px; max-width: 252px; max-height: 75vh; overflow-y: auto; z-index: 19;
-    background: rgba(18, 14, 28, 0.88);
-    border: 1px solid rgba(244, 184, 202, 0.26);
-    box-shadow: 0 10px 28px rgba(4, 2, 10, 0.50);
-    border-radius: 14px; padding: 10px 12px; color: #f2e8f4;
-    font: 12px/1.35 -apple-system, "Microsoft YaHei", sans-serif;
+    position: fixed; top: 16px; right: 16px; z-index: 20;
+    transform-origin: top right;
+    transform: translate3d(0, -6px, 0) scale(0.92);
+    min-width: 224px; max-width: 256px; max-height: calc(100vh - 32px);
+    overflow-y: auto; overscroll-behavior: contain;
+    background: linear-gradient(165deg, rgba(24, 34, 58, 0.82), rgba(10, 14, 24, 0.72));
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(244, 184, 202, 0.24);
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    border-radius: 18px; padding: 12px 12px 10px; color: rgba(240, 235, 227, 0.94);
+    font: 12px/1.35 "Noto Serif SC", "Source Han Serif SC", "STSong", "Microsoft YaHei", serif;
     opacity: 0; pointer-events: none;
-    transition: transform .20s ease, opacity .20s ease;
+    transition: transform .22s cubic-bezier(.22, 1, .36, 1), opacity .18s ease;
   }
-  #bd2-dock.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+  #bd2-dock::-webkit-scrollbar { width: 4px; }
+  #bd2-dock::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 999px; }
+  #bd2-dock.open {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 1; pointer-events: auto;
+  }
   #bd2-dock .dock-head {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    padding-bottom: 6px; margin-bottom: 7px; border-bottom: 1px solid rgba(244, 184, 202, 0.14);
+    flex-wrap: nowrap; min-height: 24px;
+    padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   }
-  #bd2-dock .dock-brand { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #f6dce6; }
-  #bd2-dock .dock-brand b { color: #f5adc4; font-weight: 700; }
+  #bd2-dock .dock-brand {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 24px; line-height: 1; white-space: nowrap; flex-shrink: 0;
+    font-size: 12.5px; font-weight: 500; letter-spacing: 1.5px; color: rgba(240, 235, 227, 0.94);
+  }
+  #bd2-dock .dock-brand::before {
+    content: ""; display: block; flex-shrink: 0; width: 6px; height: 6px;
+    border-radius: 50%; background: #c9a84c; box-shadow: 0 0 8px rgba(201, 168, 76, 0.85);
+  }
+  #bd2-dock .dock-brand b { color: #f5adc4; font-weight: 500; }
   #bd2-dock .dock-close {
-    width: auto; margin: 0; padding: 1px 7px; border-radius: 7px; font-size: 11px; line-height: 1.2;
-    background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); color: #e2cfd9;
+    width: 24px; height: 24px; flex-shrink: 0; margin: 0; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 8px; font-size: 13px; line-height: 1;
+    background: rgba(0, 0, 0, 0.35); border: none; color: rgba(255, 255, 255, 0.78);
+    transition: background .18s ease, color .18s ease;
   }
+  #bd2-dock .dock-close:hover { background: rgba(255, 255, 255, 0.16); color: #fff; }
   #bd2-dock .dock-title { font-size: 10px; color: #c7b0be; letter-spacing: .08em; margin: 8px 0 4px; font-weight: 600; }
   #bd2-dock .dock-title:first-child { margin-top: 0; }
   #bd2-dock .dock-seg {
@@ -140,7 +179,7 @@
 <canvas id="canvas"></canvas>
 <canvas id="bd2-hit-layer"></canvas>
 <div id="bd2-dock-edge"></div>
-<button id="bd2-dock-handle" type="button" title="展开互动控制台" aria-label="展开互动控制台">‹</button>
+<button id="bd2-dock-handle" type="button" title="展开互动控制台" aria-label="展开互动控制台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <div id="bd2-dock"></div>
 <!-- Spine 运行时：按 skel 头版本号自动匹配 4.1 或 4.2（随壁纸项目一起导出，离线可用） -->
 <script src="{{SPINE_RUNTIME_FILE}}"></script>

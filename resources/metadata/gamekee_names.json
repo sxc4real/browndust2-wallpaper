@@ -1,7 +1,7 @@
 {
   "source": "https://www.gamekee.com/zsca2/role",
-  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261217194854.245718",
-  "fetched_at": 1797680754,
+  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261225185606.327526",
+  "fetched_at": 1798283773,
   "costumes": {
     "004202": {
       "char_cn": "帕莱特",
@@ -685,14 +685,14 @@
       "name_cn": "白雪公主",
       "kind": "normal"
     },
-    "000601": {
-      "char_cn": "奥尔施塔因",
-      "name_cn": "魔物学家",
-      "kind": "normal"
-    },
     "000604": {
       "char_cn": "奥尔施塔因",
       "name_cn": "青云道士",
+      "kind": "normal"
+    },
+    "000601": {
+      "char_cn": "奥尔施塔因",
+      "name_cn": "魔物学家",
       "kind": "normal"
     },
     "061402": {

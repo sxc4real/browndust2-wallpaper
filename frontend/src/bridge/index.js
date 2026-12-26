@@ -22,6 +22,7 @@ const API_ACTIONS = {
   openExtractedDir: { path: '/api/open/extracted-dir', method: 'POST' },
   openWallpapersDir: { path: '/api/open/wallpapers-dir', method: 'POST' },
   listDownloaded: { path: '/api/library/downloaded', method: 'GET' },
+  metadataStatus: { path: '/api/metadata/status', method: 'GET' },
   updateMetadata: { path: '/api/metadata/update', method: 'POST' },
   exportWallpaper: { path: '/api/export', method: 'POST' },
   exportImage: { path: '/api/export-image', method: 'POST' },

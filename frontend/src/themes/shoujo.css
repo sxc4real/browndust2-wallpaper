@@ -1,4 +1,4 @@
-/* =========================================================
+﻿/* =========================================================
    少女漫画风主题（Shoujo Manga）— body.theme-shoujo 覆盖层
    樱花粉主调 · 网点纹理 · 花朵框线 · 缎带标题 · 柔焦粉影
    覆盖：全局背景 / wc-btn 按钮体系 / 卡片 / 筛选胶囊 /
@@ -391,13 +391,15 @@ body.theme-shoujo .n-button[disabled] {
   background-image: linear-gradient(135deg, #ffd9e1, #ffc9d4) !important;
   box-shadow: none !important;
 }
-body.theme-shoujo .n-button--secondary-type {
+body.theme-shoujo .n-button--secondary,
+.n-button--secondary-type {
   background-image: linear-gradient(180deg, #ffffff, #fff5f7) !important;
   border: 1.5px solid rgba(255, 183, 197, 0.45) !important;
   color: #f472a0 !important;
   box-shadow: 0 2px 10px rgba(255, 183, 197, 0.25) !important;
 }
-body.theme-shoujo .n-button--secondary-type:hover {
+body.theme-shoujo .n-button--secondary:hover,
+.n-button--secondary-type:hover {
   border-color: rgba(244, 114, 160, 0.65) !important;
   color: #e0527e !important;
   box-shadow: 0 8px 30px rgba(255, 183, 197, 0.4) !important;

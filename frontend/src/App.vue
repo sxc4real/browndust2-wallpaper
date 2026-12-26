@@ -205,13 +205,13 @@ const themeOverrides = computed(() => {
       textColor3: '#8a8a8a',
       borderColor: 'rgba(74, 111, 165, 0.2)',
       dividerColor: 'rgba(74, 111, 165, 0.16)',
-      fontFamily: '"Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif',
+      fontFamily: '"Noto Serif SC", "Source Han Serif SC", "STSong", "Songti SC", Georgia, serif',
     },
     Button: {
-      borderRadiusSmall: '12px',
-      borderRadiusMedium: '16px',
-      borderRadiusLarge: '18px',
-      fontWeight: '300',
+      borderRadiusSmall: '999px',
+      borderRadiusMedium: '999px',
+      borderRadiusLarge: '999px',
+      fontWeight: '400',
       // primary：水彩蓝（主操作）。注意：Naive 主题变量只接受纯色，不接受渐变字符串；
       // hover/pressed 键名是 colorHoverPrimary / colorPressedPrimary（词序在中间）。
       color: '#4a6fa5',
