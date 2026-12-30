@@ -853,7 +853,58 @@
               <button class="wc-btn gradient block" :disabled="!currentSkin.asset || applying" @click="doApply">
                 {{ applying ? '正在导出并应用…' : '导出并应用' }}
               </button>
+              <button
+                v-if="currentSkin.type !== 'static'"
+                class="wc-btn block"
+                :disabled="!currentSkin.asset"
+                @click="openMobileModal"
+              >
+                发送到手机（织影壁纸）
+              </button>
             </div>
+            <n-modal v-model:show="mobileModal" preset="card" title="发送到手机（织影壁纸）" style="width: 420px; max-width: 92vw;">
+              <div style="display: flex; flex-direction: column; gap: 10px;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+                  <span style="font-size: 12px; opacity: 0.75;">请先在手机打开「织影壁纸 → 配对」</span>
+                  <n-button size="small" :loading="scanningMobile" @click="scanMobile">
+                    {{ scanningMobile ? '扫描中…' : '自动发现' }}
+                  </n-button>
+                </div>
+                <div v-if="mobileDevices.length" style="display: flex; flex-direction: column; gap: 6px;">
+                  <n-button
+                    v-for="dev in mobileDevices"
+                    :key="`${dev.host}:${dev.port}`"
+                    size="small"
+                    :type="mobileHost === dev.host ? 'primary' : 'default'"
+                    block
+                    @click="selectMobileDevice(dev)"
+                  >
+                    {{ dev.name }}（{{ dev.host }}:{{ dev.port }}）
+                  </n-button>
+                </div>
+                <label style="font-size: 12px;">手机 IP 地址</label>
+                <n-input v-model:value="mobileHost" placeholder="例如 192.168.1.25" />
+                <label style="font-size: 12px;">端口</label>
+                <n-input v-model:value="mobilePort" placeholder="38470" />
+                <label style="font-size: 12px;">6 位配对码</label>
+                <n-input v-model:value="mobileCode" placeholder="输入手机上的 6 位配对码" maxlength="6" />
+                <div style="display: flex; align-items: center; justify-content: space-between;">
+                  <span style="font-size: 12px; opacity: 0.78;">同名壁纸覆盖更新（保留手机端参数）</span>
+                  <n-switch v-model:value="mobileReplace" />
+                </div>
+                <n-button type="primary" block :loading="pushingMobile" @click="doPushMobile">
+                  {{ pushingMobile ? '正在打包并推送…' : '一键推送到手机' }}
+                </n-button>
+                <template v-if="mobileDone">
+                  <n-alert v-if="mobileResult && mobileResult.ok" type="success" :show-icon="true">
+                    {{ mobileResult.replaced ? '已覆盖更新' : '已推送' }}：{{ mobileResult.title || currentSkin.name }}
+                  </n-alert>
+                  <n-alert v-else type="error" :show-icon="true">
+                    推送失败：{{ (mobileResult && mobileResult.error) || '未知错误' }}
+                  </n-alert>
+                </template>
+              </div>
+            </n-modal>
             <p v-if="currentSkin && !currentSkin.asset" class="panel-tip">请先下载该皮肤，再导出壁纸</p>
             <template v-if="applyDone">
               <n-alert v-if="applyResult && applyResult.ok" type="success" :show-icon="true" class="export-alert">
@@ -955,6 +1006,16 @@ const exporting = ref(false)
 const exportDone = ref(false)
 const exportResult = ref(null)
 const applying = ref(false)
+const mobileModal = ref(false)
+const scanningMobile = ref(false)
+const pushingMobile = ref(false)
+const mobileDone = ref(false)
+const mobileResult = ref(null)
+const mobileDevices = ref([])
+const mobileHost = ref(localStorage.getItem('loomwall_host') || '')
+const mobilePort = ref(localStorage.getItem('loomwall_port') || '38470')
+const mobileCode = ref(localStorage.getItem('loomwall_code') || '')
+const mobileReplace = ref(localStorage.getItem('loomwall_replace') !== '0')
 const applyDone = ref(false)
 const applyResult = ref(null)
 const downloading = ref(false)
@@ -2639,6 +2700,87 @@ async function doApply() {
     applyTimer = setTimeout(() => {
       applyDone.value = false
     }, 8000)
+  }
+}
+
+function openMobileModal() {
+  mobileModal.value = true
+  mobileDone.value = false
+  mobileResult.value = null
+  scanMobile()
+}
+
+function selectMobileDevice(dev) {
+  mobileHost.value = dev.host
+  mobilePort.value = String(dev.port || 38470)
+}
+
+async function scanMobile() {
+  scanningMobile.value = true
+  try {
+    const res = await bridge.discoverMobileDevices()
+    if (res && res.ok && Array.isArray(res.devices)) {
+      mobileDevices.value = res.devices
+      if (!mobileHost.value && res.devices.length) {
+        selectMobileDevice(res.devices[0])
+      }
+    }
+  } finally {
+    scanningMobile.value = false
+  }
+}
+
+async function doPushMobile() {
+  const skin = currentSkin.value
+  if (!skin) return
+  pushingMobile.value = true
+  mobileDone.value = false
+  mobileResult.value = null
+  try {
+    const host = mobileHost.value.trim()
+    const port = parseInt(mobilePort.value, 10) || 38470
+    const pairCode = mobileCode.value.trim()
+    localStorage.setItem('loomwall_host', host)
+    localStorage.setItem('loomwall_port', String(port))
+    localStorage.setItem('loomwall_code', pairCode)
+    localStorage.setItem('loomwall_replace', mobileReplace.value ? '1' : '0')
+    const cover2 = previewEl.value && typeof previewEl.value.capture === 'function'
+      ? previewEl.value.capture()
+      : null
+    mobileResult.value = await bridge.pushToMobile(
+      skin.ship,
+      skin.bundle,
+      skin.name,
+      {
+        previewImage: cover2 || undefined,
+        bg: bgStyle.value,
+        bgColor: bgStyle.value === 'solid' ? solidColor.value || undefined : undefined,
+        bgImage: bgStyle.value === 'image' ? selectedBgImage.value || undefined : undefined,
+        hideDefaultBg: hideDefaultBg.value,
+        scale: scale.value,
+        bgScale: bgScale.value,
+        offsetX: offsetX.value,
+        offsetY: offsetY.value,
+        charOffsetX: charOffsetX.value,
+        charOffsetY: charOffsetY.value,
+        bgOffsetX: bgOffsetX.value,
+        bgOffsetY: bgOffsetY.value,
+        rotation: rotation.value,
+        alignment: alignment.value,
+        animation: animation.value,
+        intro: introOn.value,
+        voice: voiceEnabled.value,
+        interact: true,
+        showHitAreas: showHitAreas.value,
+        presets: wpPresets.value,
+      },
+      { host, port, pairCode, replaceExisting: mobileReplace.value },
+    )
+  } catch (e) {
+    mobileResult.value = { ok: false, error: e.message || '推送失败' }
+  } finally {
+    pushingMobile.value = false
+    mobileDone.value = true
   }
 }
 

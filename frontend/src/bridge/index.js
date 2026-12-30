@@ -28,6 +28,9 @@ const API_ACTIONS = {
   exportImage: { path: '/api/export-image', method: 'POST' },
   exportImageData: { path: '/api/export-image-data', method: 'POST' },
   applyWallpaper: { path: '/api/apply', method: 'POST' },
+  discoverMobileDevices: { path: '/api/mobile/discover', method: 'GET' },
+  checkMobileTitle: { path: '/api/mobile/check-title', method: 'GET' },
+  pushToMobile: { path: '/api/mobile/push', method: 'POST' },
   getPalette: { path: '/api/palette', method: 'POST' },
   getBackgrounds: { path: '/api/backgrounds', method: 'GET' },
   upscaleBackground: { path: '/api/backgrounds/upscale', method: 'POST' },
@@ -59,6 +62,19 @@ function bodyFor(name, args) {
   if (name === 'exportWallpaper' || name === 'applyWallpaper') {
     const [ship, bundle, skinName, options] = args
     return { ship: ship || '', bundle: bundle || '', name: skinName || '', options: options || {} }
+  }
+  if (name === 'pushToMobile') {
+    const [ship, bundle, skinName, options, target] = args
+    return {
+      ship: ship || '',
+      bundle: bundle || '',
+      name: skinName || '',
+      options: options || {},
+      host: (target && target.host) || '',
+      port: (target && target.port) || 38470,
+      pairCode: (target && target.pairCode) || '',
+      replaceExisting: !!(target && target.replaceExisting),
+    }
   }
   if (name === 'getPalette') {
     const [ship, bundle, skinName, opts] = args
@@ -123,6 +139,10 @@ async function callBackend(name, args) {
     opts.body = JSON.stringify(bodyFor(name, args))
   } else if (name === 'voiceStatus') {
     url += `?painting=${encodeURIComponent((args[0] || ''))}`
+  } else if (name === 'checkMobileTitle') {
+    const [host, title, port] = args
+    const params = new URLSearchParams({ host: host || '', title: title || '', port: String(port || 38470) })
+    url += `?${params.toString()}`
   }
   const resp = await fetch(url, opts)
   // 先检查 HTTP 状态再解析 JSON：后端返回错误页/空 body 时 json() 会抛
@@ -185,6 +205,9 @@ export const bridge = {
   exportWallpaper: (ship, bundle, name, options) => call('exportWallpaper', ship, bundle, name, options),
   exportImage: (ship, bundle, name) => call('exportImage', ship, bundle, name),
   applyWallpaper: (ship, bundle, name, options) => call('applyWallpaper', ship, bundle, name, options),
+  discoverMobileDevices: () => call('discoverMobileDevices'),
+  checkMobileTitle: (host, title, port) => call('checkMobileTitle', host, title, port),
+  pushToMobile: (ship, bundle, name, options, target) => call('pushToMobile', ship, bundle, name, options, target),
   getPalette: (ship, bundle, name, opts) => call('getPalette', ship, bundle, name, opts),
   getBackgrounds: (params) => call('getBackgrounds', params),
   upscaleBackground: (params) => call('upscaleBackground', params),

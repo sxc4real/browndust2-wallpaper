@@ -40,6 +40,7 @@ from core.registry import Registry  # noqa: E402
 from core.upscaler import ALGORITHMS as UPSCALE_ALGORITHMS, clean_preview_dir, upscale_background_image  # noqa: E402
 from core.voice import set_resolver as _voice_set_resolver  # noqa: E402
 from core.we_integration import apply_wallpaper  # noqa: E402
+from core.mobile_push import check_title_exists, discover_devices, push_project_to_phone  # noqa: E402
 from core.applog import setup_logging  # noqa: E402
 
 def _ensure_runtime_dirs() -> None:
@@ -756,6 +757,36 @@ def _cleanup_stale_exports(keep: str) -> int:
     return removed
 
 
+def push_to_mobile(
+    ship: str,
+    bundle: str,
+    name: str | None,
+    options: dict,
+    host: str,
+    port: int,
+    pair_code: str,
+    replace_existing: bool = False,
+) -> dict:
+    """导出壁纸并打包 ZIP，通过局域网推送到 LoomWall（织影壁纸）手机端。"""
+    try:
+        proj = _export_project(ship, bundle, name, options)
+    except ValueError as e:
+        return {"ok": False, "error": str(e)}
+    try:
+        res = push_project_to_phone(
+            proj,
+            host=host,
+            port=port,
+            pair_code=pair_code,
+            replace_existing=bool(replace_existing),
+        )
+    except Exception as e:  # noqa: BLE001
+        return {"ok": False, "error": f"推送失败: {e}"}
+    if res.get("ok"):
+        res["project"] = proj
+    return res
+
+
 def apply_skin(ship: str, bundle: str, name: str | None, options: dict) -> dict:
     """导出并直接应用到 Wallpaper Engine（新副本 + openWallpaper，绕开编辑器导入路径）。"""
     try:
@@ -1204,6 +1235,18 @@ class Handler(BaseHTTPRequestHandler):
                 _mig = Path(os.environ.get("APPDATA", str(Path.home()))) / "browndust2-wallpaper" / "migrated_5173.json"
                 _items = json.loads(_mig.read_text(encoding="utf-8")) if _mig.exists() else {}
                 self._send(200, {"ok": True, "items": _items})
+            elif self.path.startswith("/api/mobile/discover"):
+                self._send(200, {"ok": True, "devices": discover_devices()})
+            elif self.path.startswith("/api/mobile/check-title"):
+                qs = urllib.parse.parse_qs(urllib.parse.urlparse(self.path).query)
+                self._send(
+                    200,
+                    check_title_exists(
+                        (qs.get("host") or [""])[0],
+                        (qs.get("title") or [""])[0],
+                        int((qs.get("port") or ["38470"])[0] or 38470),
+                    ),
+                )
             elif self.path.startswith("/api/config"):
                 self._send(200, get_config())
             else:
@@ -1300,6 +1343,22 @@ class Handler(BaseHTTPRequestHandler):
                         data.get("bundle"),
                         data.get("name"),
                         data.get("options") or {},
+                    ),
+                )
+            elif self.path.startswith("/api/mobile/discover"):
+                self._send(200, {"ok": True, "devices": discover_devices()})
+            elif self.path.startswith("/api/mobile/push"):
+                self._send(
+                    200,
+                    push_to_mobile(
+                        data.get("ship"),
+                        data.get("bundle"),
+                        data.get("name"),
+                        data.get("options") or {},
+                        data.get("host") or "",
+                        int(data.get("port") or 38470),
+                        data.get("pairCode") or "",
+                        bool(data.get("replaceExisting", False)),
                     ),
                 )
             elif self.path.startswith("/api/apply"):
