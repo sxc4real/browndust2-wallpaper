@@ -1,8 +1,173 @@
 {
   "source": "https://www.gamekee.com/zsca2/role",
-  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261225185606.327526",
-  "fetched_at": 1798283773,
+  "data_url": "https://api-cdn.gamekee.com/wiki2.0/pro/50118/bd2roles/data.json?v=20261231170750.012878",
+  "fetched_at": 1798776853,
   "costumes": {
+    "103501": {
+      "char_cn": "比阿特丽丝",
+      "name_cn": "部族大战士",
+      "kind": "normal"
+    },
+    "100501": {
+      "char_cn": "威格",
+      "name_cn": "炸弹狂",
+      "kind": "normal"
+    },
+    "100502": {
+      "char_cn": "威格",
+      "name_cn": "炸弹帽衫",
+      "kind": "normal"
+    },
+    "103701": {
+      "char_cn": "阿里内斯",
+      "name_cn": "活力祭司",
+      "kind": "normal"
+    },
+    "101301": {
+      "char_cn": "艾玛",
+      "name_cn": "麻烦问题儿童",
+      "kind": "normal"
+    },
+    "101302": {
+      "char_cn": "艾玛",
+      "name_cn": "校园女王",
+      "kind": "normal"
+    },
+    "100401": {
+      "char_cn": "雷南特",
+      "name_cn": "战斗医生",
+      "kind": "normal"
+    },
+    "103201": {
+      "char_cn": "卡森",
+      "name_cn": "佣兵骑士",
+      "kind": "normal"
+    },
+    "103301": {
+      "char_cn": "黎迪雅",
+      "name_cn": "见习枪兵",
+      "kind": "normal"
+    },
+    "063301": {
+      "char_cn": "辛西亚",
+      "name_cn": "寒日温暖",
+      "kind": "normal"
+    },
+    "068001": {
+      "char_cn": "斐杰",
+      "name_cn": "叛夜",
+      "kind": "normal"
+    },
+    "100201": {
+      "char_cn": "弗雷德",
+      "name_cn": "卢戈卫队",
+      "kind": "normal"
+    },
+    "100101": {
+      "char_cn": "君特",
+      "name_cn": "卢戈猎人",
+      "kind": "normal"
+    },
+    "063401": {
+      "char_cn": "茱莉",
+      "name_cn": "恢复师",
+      "kind": "normal"
+    },
+    "103401": {
+      "char_cn": "莉兹内",
+      "name_cn": "小猎人",
+      "kind": "normal"
+    },
+    "103601": {
+      "char_cn": "玛丽亚",
+      "name_cn": "大魔法师",
+      "kind": "normal"
+    },
+    "062002": {
+      "char_cn": "安德鲁",
+      "name_cn": "专家",
+      "kind": "normal"
+    },
+    "062001": {
+      "char_cn": "安德鲁",
+      "name_cn": "忠直管家",
+      "kind": "normal"
+    },
+    "101201": {
+      "char_cn": "杰登",
+      "name_cn": "美少女信奉者",
+      "kind": "normal"
+    },
+    "101202": {
+      "char_cn": "杰登",
+      "name_cn": "漫画研究社",
+      "kind": "normal"
+    },
+    "003001": {
+      "char_cn": "蕾拉",
+      "name_cn": "创造铁砧",
+      "kind": "normal"
+    },
+    "100801": {
+      "char_cn": "维尔尼",
+      "name_cn": "侠盗少女",
+      "kind": "normal"
+    },
+    "100301": {
+      "char_cn": "莉西安",
+      "name_cn": "流浪神职者",
+      "kind": "normal"
+    },
+    "101501": {
+      "char_cn": "克莱",
+      "name_cn": "解放掠夺者",
+      "kind": "normal"
+    },
+    "101502": {
+      "char_cn": "克莱",
+      "name_cn": "粗暴学生",
+      "kind": "normal"
+    },
+    "101401": {
+      "char_cn": "莎美",
+      "name_cn": "深情解放者",
+      "kind": "normal"
+    },
+    "101402": {
+      "char_cn": "莎美",
+      "name_cn": "和善学生",
+      "kind": "normal"
+    },
+    "100601": {
+      "char_cn": "卢克雷齐亚",
+      "name_cn": "诱惑之翼",
+      "kind": "normal"
+    },
+    "003101": {
+      "char_cn": "厄尔比斯",
+      "name_cn": "救赎之手",
+      "kind": "normal"
+    },
+    "060707": {
+      "char_cn": "拉菲娜",
+      "name_cn": "巡逻战甲",
+      "kind": "normal"
+    },
+    "060701": {
+      "char_cn": "拉菲娜",
+      "name_cn": "钢铁引擎",
+      "kind": "normal"
+    },
+    "060702": {
+      "char_cn": "拉菲娜",
+      "name_cn": "代号A",
+      "kind": "normal"
+    },
+    "060706": {
+      "char_cn": "拉菲娜",
+      "name_cn": "游戏社",
+      "kind": "normal"
+    },
     "004202": {
       "char_cn": "帕莱特",
       "name_cn": "奇迹紫罗兰",
@@ -19,14 +184,29 @@
       "name_cn": "惊悚之梦",
       "kind": "normal"
     },
+    "067701": {
+      "char_cn": "葛拉娜德",
+      "name_cn": "净化巫女",
+      "kind": "normal"
+    },
+    "067702": {
+      "char_cn": "葛拉娜德",
+      "name_cn": "葛洛堤的女王",
+      "kind": "normal"
+    },
+    "060602": {
+      "char_cn": "莱克莉斯",
+      "name_cn": "机械人女王",
+      "kind": "normal"
+    },
+    "060601": {
+      "char_cn": "莱克莉斯",
+      "name_cn": "杀人娃娃",
+      "kind": "normal"
+    },
     "068002": {
       "char_cn": "斐杰",
       "name_cn": "禁忌圣诞",
-      "kind": "normal"
-    },
-    "068001": {
-      "char_cn": "英格利得",
-      "name_cn": "卡迪斯的子弹",
       "kind": "normal"
     },
     "065103": {
@@ -276,11 +456,6 @@
       "name_cn": "堕落之翼",
       "kind": "normal"
     },
-    "061003": {
-      "char_cn": "海伦娜",
-      "name_cn": "客栈晴晖",
-      "kind": "normal"
-    },
     "061002": {
       "char_cn": "海伦娜",
       "name_cn": "B级偶像",
@@ -291,6 +466,11 @@
       "name_cn": "B级偶像 · 尊爵",
       "base_name_cn": "B级偶像",
       "kind": "honor"
+    },
+    "061003": {
+      "char_cn": "海伦娜",
+      "name_cn": "客栈晴晖",
+      "kind": "normal"
     },
     "061001": {
       "char_cn": "海伦娜",
@@ -305,16 +485,6 @@
     "060302": {
       "char_cn": "艾瑞克",
       "name_cn": "破剑士",
-      "kind": "normal"
-    },
-    "060601": {
-      "char_cn": "莱克莉斯",
-      "name_cn": "杀人娃娃",
-      "kind": "normal"
-    },
-    "060602": {
-      "char_cn": "莱克莉斯",
-      "name_cn": "机械人女王",
       "kind": "normal"
     },
     "066907": {
@@ -362,6 +532,17 @@
       "name_cn": "复仇的誓言",
       "kind": "normal"
     },
+    "003303": {
+      "char_cn": "内布利斯",
+      "name_cn": "新进员工",
+      "kind": "normal"
+    },
+    "003393": {
+      "char_cn": "内布利斯",
+      "name_cn": "新进员工 · 尊爵",
+      "base_name_cn": "新进员工",
+      "kind": "honor"
+    },
     "003302": {
       "char_cn": "内布利斯",
       "name_cn": "松散的救生员",
@@ -372,11 +553,6 @@
       "name_cn": "松散的救生员 · 尊爵",
       "base_name_cn": "松散的救生员",
       "kind": "honor"
-    },
-    "003303": {
-      "char_cn": "内布利斯",
-      "name_cn": "新进员工",
-      "kind": "normal"
     },
     "003301": {
       "char_cn": "内布利斯",
@@ -428,21 +604,6 @@
     "061305": {
       "char_cn": "达非",
       "name_cn": "暑假",
-      "kind": "normal"
-    },
-    "060701": {
-      "char_cn": "拉菲娜",
-      "name_cn": "钢铁引擎",
-      "kind": "normal"
-    },
-    "060702": {
-      "char_cn": "拉菲娜",
-      "name_cn": "代号A",
-      "kind": "normal"
-    },
-    "060706": {
-      "char_cn": "拉菲娜",
-      "name_cn": "游戏社",
       "kind": "normal"
     },
     "060804": {
@@ -577,16 +738,6 @@
       "name_cn": "纯净之焰",
       "kind": "normal"
     },
-    "003803": {
-      "char_cn": "黎维塔",
-      "name_cn": "奇迹玫瑰",
-      "kind": "normal"
-    },
-    "003801": {
-      "char_cn": "黎维塔",
-      "name_cn": "暗黑圣女",
-      "kind": "normal"
-    },
     "003802": {
       "char_cn": "黎维塔",
       "name_cn": "温泉管理员",
@@ -597,6 +748,16 @@
       "name_cn": "温泉管理员 · 尊爵",
       "base_name_cn": "温泉管理员",
       "kind": "honor"
+    },
+    "003803": {
+      "char_cn": "黎维塔",
+      "name_cn": "奇迹玫瑰",
+      "kind": "normal"
+    },
+    "003801": {
+      "char_cn": "黎维塔",
+      "name_cn": "暗黑圣女",
+      "kind": "normal"
     },
     "001002": {
       "char_cn": "席比雅",
@@ -658,16 +819,6 @@
     "003702": {
       "char_cn": "布莱德",
       "name_cn": "温泉剑客",
-      "kind": "normal"
-    },
-    "067701": {
-      "char_cn": "葛拉娜德",
-      "name_cn": "净化巫女",
-      "kind": "normal"
-    },
-    "067702": {
-      "char_cn": "葛拉娜德",
-      "name_cn": "葛洛堤的女王",
       "kind": "normal"
     },
     "067004": {
@@ -913,11 +1064,6 @@
       "name_cn": "代号S",
       "kind": "normal"
     },
-    "020201": {
-      "char_cn": "咏",
-      "name_cn": "温和的破坏者",
-      "kind": "normal"
-    },
     "060501": {
       "char_cn": "安娜塔西亚",
       "name_cn": "和善女仆",
@@ -926,6 +1072,11 @@
     "060502": {
       "char_cn": "安娜塔西亚",
       "name_cn": "热火涂鸦",
+      "kind": "normal"
+    },
+    "020201": {
+      "char_cn": "咏",
+      "name_cn": "温和的破坏者",
       "kind": "normal"
     },
     "020601": {
@@ -952,146 +1103,6 @@
       "char_cn": "鲁",
       "name_cn": "自然之爪",
       "kind": "normal"
-    },
-    "103501": {
-      "char_cn": "比阿特丽丝",
-      "name_cn": "部族大战士",
-      "kind": "normal"
-    },
-    "100501": {
-      "char_cn": "威格",
-      "name_cn": "炸弹狂",
-      "kind": "normal"
-    },
-    "100502": {
-      "char_cn": "威格",
-      "name_cn": "炸弹帽衫",
-      "kind": "normal"
-    },
-    "103701": {
-      "char_cn": "阿里内斯",
-      "name_cn": "活力祭司",
-      "kind": "normal"
-    },
-    "101301": {
-      "char_cn": "艾玛",
-      "name_cn": "麻烦问题儿童",
-      "kind": "normal"
-    },
-    "101302": {
-      "char_cn": "艾玛",
-      "name_cn": "校园女王",
-      "kind": "normal"
-    },
-    "100401": {
-      "char_cn": "雷南特",
-      "name_cn": "战斗医生",
-      "kind": "normal"
-    },
-    "103201": {
-      "char_cn": "卡森",
-      "name_cn": "佣兵骑士",
-      "kind": "normal"
-    },
-    "103301": {
-      "char_cn": "黎迪雅",
-      "name_cn": "见习枪兵",
-      "kind": "normal"
-    },
-    "063301": {
-      "char_cn": "辛西亚",
-      "name_cn": "寒日温暖",
-      "kind": "normal"
-    },
-    "100201": {
-      "char_cn": "弗雷德",
-      "name_cn": "卢戈卫队",
-      "kind": "normal"
-    },
-    "100101": {
-      "char_cn": "君特",
-      "name_cn": "卢戈猎人",
-      "kind": "normal"
-    },
-    "063401": {
-      "char_cn": "茱莉",
-      "name_cn": "恢复师",
-      "kind": "normal"
-    },
-    "103401": {
-      "char_cn": "莉兹内",
-      "name_cn": "小猎人",
-      "kind": "normal"
-    },
-    "103601": {
-      "char_cn": "玛丽亚",
-      "name_cn": "大魔法师",
-      "kind": "normal"
-    },
-    "062002": {
-      "char_cn": "安德鲁",
-      "name_cn": "专家",
-      "kind": "normal"
-    },
-    "062001": {
-      "char_cn": "安德鲁",
-      "name_cn": "忠直管家",
-      "kind": "normal"
-    },
-    "101201": {
-      "char_cn": "杰登",
-      "name_cn": "美少女信奉者",
-      "kind": "normal"
-    },
-    "101202": {
-      "char_cn": "杰登",
-      "name_cn": "漫画研究社",
-      "kind": "normal"
-    },
-    "003001": {
-      "char_cn": "蕾拉",
-      "name_cn": "创造铁砧",
-      "kind": "normal"
-    },
-    "100801": {
-      "char_cn": "维尔尼",
-      "name_cn": "侠盗少女",
-      "kind": "normal"
-    },
-    "100301": {
-      "char_cn": "莉西安",
-      "name_cn": "流浪神职者",
-      "kind": "normal"
-    },
-    "101501": {
-      "char_cn": "克莱",
-      "name_cn": "解放掠夺者",
-      "kind": "normal"
-    },
-    "101502": {
-      "char_cn": "克莱",
-      "name_cn": "粗暴学生",
-      "kind": "normal"
-    },
-    "101401": {
-      "char_cn": "莎美",
-      "name_cn": "深情解放者",
-      "kind": "normal"
-    },
-    "101402": {
-      "char_cn": "莎美",
-      "name_cn": "和善学生",
-      "kind": "normal"
-    },
-    "100601": {
-      "char_cn": "卢克雷齐亚",
-      "name_cn": "诱惑之翼",
-      "kind": "normal"
-    },
-    "003101": {
-      "char_cn": "厄尔比斯",
-      "name_cn": "救赎之手",
-      "kind": "normal"
     }
   },
   "dating": {
@@ -1106,10 +1117,6 @@
     "illust_dating13": {
       "char_cn": "提尔",
       "name_cn": "澄心无邪兔女郎"
-    },
-    "illust_dating1": {
-      "char_cn": "内布利斯",
-      "name_cn": "新进员工"
     },
     "illust_dating4": {
       "char_cn": "泰瑞丝",

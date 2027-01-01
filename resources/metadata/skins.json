@@ -3982,5 +3982,61 @@
   "bundle": "cutscene_char068092",
   "type": "spine",
   "sort": 237
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新服装 003383",
+  "painting": "char003383",
+  "bundle": "char003383",
+  "type": "spine",
+  "sort": 242
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新进员工 · 尊爵",
+  "painting": "char003393",
+  "bundle": "char003393",
+  "type": "spine",
+  "sort": 241
+ },
+ {
+  "ship": "内布利斯",
+  "name": "新进员工 · 尊爵 · Ultimate",
+  "painting": "cutscene_char003393",
+  "bundle": "cutscene_char003393",
+  "type": "spine",
+  "sort": 241
+ },
+ {
+  "ship": "莱克莉斯",
+  "name": "新服装 060603",
+  "painting": "char060603",
+  "bundle": "char060603",
+  "type": "spine",
+  "sort": 244
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "巡逻战甲",
+  "painting": "char060707",
+  "bundle": "char060707",
+  "type": "spine",
+  "sort": 243
+ },
+ {
+  "ship": "拉菲娜",
+  "name": "巡逻战甲 · Ultimate",
+  "painting": "cutscene_char060707",
+  "bundle": "cutscene_char060707",
+  "type": "spine",
+  "sort": 243
+ },
+ {
+  "ship": "莱维亚",
+  "name": "新服装 067393",
+  "painting": "char067393",
+  "bundle": "char067393",
+  "type": "spine",
+  "sort": 240
  }
 ]

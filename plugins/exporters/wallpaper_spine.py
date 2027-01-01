@@ -109,6 +109,24 @@ class WallpaperSpineExporter(ExporterPlugin):
                 "textures": textures,
             })
 
+        # 交互区域/点击规则：有 Prefab 提取结果（interact.json）时直接注入并开启 WE 热区调试开关；
+        # 其余皮肤由 bd2-interact.js 按骨架动画启发式接管。
+        hit_areas = []
+        interact_rules = []
+        prefab_interact = None
+        interact_rel = skin["asset"].get("interact")
+        interact_file = (src_dir / interact_rel) if interact_rel else (src_dir / "interact.json")
+        if interact_file.is_file():
+            try:
+                prefab_interact = json.loads(interact_file.read_text(encoding="utf-8"))
+                shutil.copy2(interact_file, assets / "interact.json")
+            except Exception:  # noqa: BLE001
+                prefab_interact = None
+
+        # 实际互动能力判定：纯展示型演出（如 Ultimate 的 cutscene_*，无 interact.json
+        # 且无互动动画）不导出互动开关、不导出通用 Foley 音效、也不导出互动面板。
+        has_interact = _has_interact_capability(skin, options, prefab_interact)
+
         # 互动语音与动作音效：开关开启且本地有对应资产时复制进壁纸并注入运行时配置
         voice_on = bool(options.get("voice", True))
         voice_cfg = None
@@ -123,37 +141,29 @@ class WallpaperSpineExporter(ExporterPlugin):
                     voice_cfg = voice_mod.export_voice(ship_id, proj / "assets" / "voice")
             except Exception:  # noqa: BLE001
                 voice_cfg = None
-            try:
-                from core import sfx as sfx_mod
-                sfx_cfg = sfx_mod.export_sfx(skin.get("painting", ""), proj / "assets" / "sfx", voice_id=ship_id)
-            except Exception:  # noqa: BLE001
-                sfx_cfg = None
+            # 仅在确实存在角色语音或互动能力时才拷贝通用 Foley 音效，避免 Ultimate 塞入无用 wav
+            if prefab_interact is not None or voice_cfg is not None or has_interact:
+                try:
+                    from core import sfx as sfx_mod
+                    sfx_cfg = sfx_mod.export_sfx(skin.get("painting", ""), proj / "assets" / "sfx", voice_id=ship_id)
+                except Exception:  # noqa: BLE001
+                    sfx_cfg = None
 
+        # 实际具备语音/音效、互动能力才向 WE 导出对应开关属性与默认值
+        has_voice = bool(voice_cfg or sfx_cfg)
+        voice_flag = bool(voice_on and has_voice)
         # 开场动画：仅皮肤有 login 动画时提供（自动检测）；关闭时不播入场直接待机
         intro_on = bool(options.get("intro", True)) and has_login
-        # 互动开关（点击/拖拽触发动画反应）
-        interact_on = bool(options.get("interact", True))
+        # 互动开关（点击/拖拽触发动画反应）：仅具备互动能力时导出
+        interact_flag = bool(options.get("interact", True)) and has_interact
 
-        # 交互区域/点击规则：有 Prefab 提取结果（interact.json）时直接注入并开启 WE 热区调试开关；
-        # 其余皮肤由 bd2-interact.js 按骨架动画启发式接管。
-        hit_areas = []
-        interact_rules = []
-        prefab_interact = None
-        interact_rel = skin["asset"].get("interact")
-        interact_file = (src_dir / interact_rel) if interact_rel else (src_dir / "interact.json")
-        if interact_file.is_file():
-            try:
-                prefab_interact = json.loads(interact_file.read_text(encoding="utf-8"))
-                shutil.copy2(interact_file, assets / "interact.json")
-            except Exception:  # noqa: BLE001
-                prefab_interact = None
         show_hit_areas = bool(options.get("showHitAreas", False))
         show_interact_panel = bool(options.get("showInteractPanel", True))
-        # 仅在确实存在 Prefab 互动热区或语音/音效时才提供「互动控制台」面板与开关；
+        # 仅在确实存在 Prefab 互动热区或互动语音/音效时才提供「互动控制台」面板与开关；
         # 纯展示型壁纸（如无互动/无语音的 Ultimate 演出）完全隐藏悬浮控制台与边缘拉手。
         has_interact_panel = bool(
             prefab_interact is not None
-            or (voice_on and (voice_cfg or sfx_cfg))
+            or (voice_flag and has_interact)
         )
 
         # 背景图导出：官方(background) / 扩图导入(custom) / 临时超分(preview) 三处统一解析
@@ -244,9 +254,9 @@ class WallpaperSpineExporter(ExporterPlugin):
             ),
             VOICE_JSON=json.dumps(voice_cfg, ensure_ascii=False) if voice_cfg else "null",
             SFX_JSON=json.dumps(sfx_cfg, ensure_ascii=False) if sfx_cfg else "null",
-            VOICE="true" if voice_on else "false",
+            VOICE="true" if voice_flag else "false",
             INTRO="true" if intro_on else "false",
-            INTERACT="true" if interact_on else "false",
+            INTERACT="true" if interact_flag else "false",
             HIDE_DEFAULT_BG="true" if (custom_bg_active and not presets_need_default) else "false",
             HIT_AREAS_JSON=json.dumps(hit_areas, ensure_ascii=False),
             INTERACT_RULES_JSON=json.dumps(interact_rules, ensure_ascii=False),
@@ -268,9 +278,9 @@ class WallpaperSpineExporter(ExporterPlugin):
                     alignment=int(base_opts.get("alignment", 0) or 0),
                     animations=base_opts.get("animations") or [],
                     animation=base_opts.get("animation") or "",
-                    voice=voice_on,
+                    voice=voice_flag,
                     intro=intro_on,
-                    interact=bool(base_opts.get("interact", True)),
+                    interact=interact_flag,
                     interact_panel=show_interact_panel if has_interact_panel else None,
                     hitareas=show_hit_areas if prefab_interact is not None else None,
                     presets=[p["name"] for p in wp_presets],
@@ -283,6 +293,35 @@ class WallpaperSpineExporter(ExporterPlugin):
         )
         generate_preview_image(proj, bg_file if bg_img_css_ref else None)
         return str(proj)
+
+
+def _has_interact_capability(skin: dict, options: dict, prefab_interact) -> bool:
+    """判定皮肤是否具备实际互动能力（区分纯展示 Ultimate 与互动立绘）。
+
+    - 有 Prefab 互动规则（interact.json，如约会立绘）直接视为可互动；
+    - 有传入真实动画名列表时，按 bd2-interact.js 同款规则判定；
+    - 无动画名列表时，cutscene_*（Ultimate 演出）默认无互动，其余皮肤保留互动。
+    """
+    if prefab_interact is not None:
+        return True
+    raw_anims = options.get("animations")
+    if isinstance(raw_anims, list) and any(isinstance(a, str) and a.strip() for a in raw_anims):
+        names = [a.strip() for a in raw_anims if isinstance(a, str) and a.strip()]
+        if any(re.fullmatch(r"_face\d+", n, re.I) for n in names):
+            return True
+        if any(re.match(r"^mix\d+_\d+", n) for n in names):
+            return True
+        if any(re.match(r"^motion(\d+(_\d+)?)?$", n) for n in names):
+            return True
+        if any(n in ("touch_body", "touch_head", "touch_special") for n in names):
+            return True
+        if any(n.startswith("drag") for n in names) and any(n.startswith("ex") for n in names):
+            return True
+        return False
+    painting = (skin.get("painting") or "").lower()
+    if painting.startswith("cutscene_"):
+        return False
+    return True
 
 
 def _sanitize_presets(raw) -> list[dict]:
